@@ -2726,9 +2726,1151 @@ export const REFERENSDOMAR = [
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
   },
+  {
+    id: "RH 2012:51",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:51",
+    domstol: "Svea hovrätt (mål B 824-12, 2012-05-30)",
+    brott_sammanfattning:
+      "FRIVILLIG ANGIVELSE - en man med strumpa över huvudet och kniv rånade ett apotek på " +
+      "15 700 kr. Polisen saknade spår, men han ringde själv efteråt och angav " +
+      "sig. Hovrätten: angivelsen (29 kap. 5 § BrB) ska ge en tydligt större sänkning " +
+      "än tingsrätten gett.",
+    straffvarde_text:
+      "Rån: straffvärde 2 år, straffet blev fängelse 1 år (tingsrätten: 1 år 8 månader). " +
+      "Annan påföljd än fängelse kom inte i fråga.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2011:22",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2011:22",
+    domstol: "Svea hovrätt (mål B 10004-10, 2011-01-20)",
+    brott_sammanfattning:
+      "En man rånade en bank på 51 700 kr med en luftpistol som liknade ett skarpt vapen. " +
+      "Försvårande: banken, beloppet, vapnet och dödshotet. Förmildrande: kort förlopp, " +
+      "inget fysiskt våld och ingen visad planering. Hovrätten: lagändringen 2010 om " +
+      "allvarliga angrepp på någons trygghet är ingen schablon, utan domstolen ska väga " +
+      "alla omständigheter.",
+    straffvarde_text:
+      "Rån: fängelse 2 år 6 månader (tingsrätten: 1 år 9 månader). Tidigare brott beaktades " +
+      "genom att villkorligt medgiven frihet förverkades.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2005:37",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2005:37",
+    domstol: "Hovrätten för Västra Sverige (mål B 2053-05, 2005-06-21)",
+    brott_sammanfattning:
+      "FÖRSÖK TILL RÅN - en tidigare ostraffad 20-åring och en kamrat angrep en " +
+      "spårvagnsförare på natten med ett hårt tag om halsen och dödshot, men föraren slet sig loss. " +
+      "Hovrätten: brottets art talar för fängelse, men skyddstillsyn med samhällstjänst " +
+      "räckte. Fängelse ihop med skyddstillsyn kräver att det är oundgängligen påkallat, " +
+      "och då jämförs med straffet efter ungdomsreduktionen.",
+    straffvarde_text:
+      "Försök till rån: straffvärde 8 månader, 6 månader efter ungdomsreduktion. " +
+      "Skyddstillsyn med samhällstjänst 140 timmar (tingsrätten: skyddstillsyn och fängelse " +
+      "2 månader). Reglerna om ungdomsreduktion för 18-20-åringar har skärpts sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1991 s. 444",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1991s444",
+    domstol: "Högsta domstolen (mål B 573-91, 1991-07-15) - \"Gaturånet\"",
+    brott_sammanfattning:
+      "En 18-åring och en kamrat följde efter en äldre man på natten, misshandlade honom " +
+      "och tog plånboken. 18-åringen dömdes också för en cykelstöld. HD: ungdomen sänker " +
+      "straffet men inte brottets straffvärde, så det finns en presumtion för fängelse. " +
+      "Hans behov av stöd talade ändå för skyddstillsyn, men samhällstjänst räckte inte som " +
+      "tillägg.",
+    straffvarde_text:
+      "Rån och stöld: skyddstillsyn och fängelse 2 månader, där redan utförd samhällstjänst " +
+      "räknades av (tingsrätten: fängelse 8 månader, hovrätten: skyddstillsyn med " +
+      "samhällstjänst 200 timmar). Minimistraffet för rån var då 1 år.",
+    brottstyper: ["ran", "stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1999 s. 25",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1999s25",
+    domstol: "Högsta domstolen (mål B 3942-98, 1999-02-15)",
+    brott_sammanfattning:
+      "GRÄNSEN MOT GROVT RÅN - fyra män tog sig in i en villa för att stjäla ett kassaskåp. " +
+      "En ensam 18-åring var hemma. Han hotades med en gas- och signalpistol, som inte visats vara laddad, och bands till " +
+      "händer och fötter. HD: våldet var varken livsfarligt eller synnerligen rått, och " +
+      "18-åringen var inte skyddslös i lagens mening. Brottet var därför inte grovt, men " +
+      "allvarligt.",
+    straffvarde_text:
+      "Rån: fängelse 4 år för var och en (tingsrätten: grovt rån, 5 år, hovrätten: rån, 3 " +
+      "år). Två justitieråd ville stanna vid 3 år. Straffskalorna för rån och grovt rån har " +
+      "skärpts sedan dess.",
+    brottstyper: ["ran", "grovt_ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2010:78",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2010:78",
+    domstol: "Svea hovrätt (mål B 7128-10, 2010-10-15)",
+    brott_sammanfattning:
+      "RÅN ELLER STÖLD - fyra personer misshandlade en man, och en av dem tog hans telefon. " +
+      "Tillgreppet var inte planerat eller gemensamt. Hovrätten: våldet före tillgreppet " +
+      "bestraffas redan genom den grova misshandeln, så telefonen ska bedömas som stöld och " +
+      "inte som rån. Samma våld räknas alltså inte två gånger.",
+    straffvarde_text:
+      "Grov misshandel och stöld: fängelse 1 år 2 månader (tingsrätten: grov misshandel och " +
+      "rån, 1 år 7 månader). Straffet omfattar även brotten i två tidigare domar.",
+    brottstyper: ["grov_misshandel", "stold", "ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:77",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:77",
+    domstol: "Svea hovrätt (mål B 7551-12, 2012-10-17)",
+    brott_sammanfattning:
+      "PÅSTÅTT TVÅNG - en 19-åring rånade en guldbutik på smycken för cirka 200 000 kr med " +
+      "ett vapenliknande föremål och sa att han pressats till det. Hovrätten trodde inte på " +
+      "det. Rädsla för repressalier från kamrater räcker normalt inte för sänkt straff " +
+      "enligt 23 kap. 5 § BrB, och han hade varit mycket aktiv i rånet.",
+    straffvarde_text:
+      "Rån och flera mindre brott: straffvärde cirka 3 år. Fängelse 2 år efter " +
+      "ungdomsreduktion. Straffet omfattar även brotten i en undanröjd skyddstillsyn, bland " +
+      "annat ett tidigare rån.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2014:29",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2014:29",
+    domstol: "Svea hovrätt (mål B 2361-14, 2014-05-09)",
+    brott_sammanfattning:
+      "NÖD - en ung man rånade en butik med kniv sedan kriminella hotat honom med pistol " +
+      "och hotat hans mamma. Hovrätten godtog att han var i en nödsituation men dömde honom " +
+      "ändå: utrymmet för att anse ett rån försvarligt är ytterst begränsat, särskilt när " +
+      "han själv bidragit till läget genom att vara med i en kriminell gruppering. Tvånget " +
+      "sänkte inte heller straffvärdet.",
+    straffvarde_text:
+      "Rån: straffvärde 2 år 6 månader, fängelse 1 år 8 månader efter ungdomsreduktion " +
+      "(tingsrätten friade). Snabbt återfall efter en dom för bland annat medhjälp till " +
+      "rån.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2007:62",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2007:62",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2960-06, 2007-03-12)",
+    brott_sammanfattning:
+      "FÖRSÖKSPUNKTEN - en man gick mot en kvinna för att råna henne men vek av på upp emot " +
+      "tio meters avstånd. Pistolen var hela tiden dold. Hovrätten: att gå mot någon räcker " +
+      "normalt inte för försök till rån, oavsett avsikt. Gärningsmannen ska i allmänhet ha " +
+      "nått fram till offret och gjort något för att sätta planen i verket.",
+    straffvarde_text:
+      "Åtalet för försök till rån ogillades, även mot den kamrat som ropat att han skulle " +
+      "råna kvinnan (tingsrätten: båda dömdes för försök till rån).",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2000:80",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2000:80",
+    domstol: "Svea hovrätt (mål B 4053/99, 1999-11-23)",
+    brott_sammanfattning:
+      "MEDHJÄLP - en man följde med två andra hem till en familj, där en av dem hotade " +
+      "familjen för att driva in hans fordran på 15 000 kr. Själv hotade han inte, men han " +
+      "pekade på en utbetalningsavi. Hovrätten: det stärkte de andra i deras avsikt och var " +
+      "medhjälp. Han var inte gärningsman, och utpressningen var inte grov. Två ledamöter " +
+      "ville fria.",
+    straffvarde_text:
+      "Medhjälp till utpressning: villkorlig dom med samhällstjänst 60 timmar, motsvarande fängelse 2 " +
+      "månader (tingsrätten friade).",
+    brottstyper: ["utpressning"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1995:80",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1995:80",
+    domstol: "Svea hovrätt (mål B 2070/95, 1995-09-06)",
+    brott_sammanfattning:
+      "HITTEGODS - en man tog hand om en låst cykel i en park, sågade av låset och cyklade " +
+      "på den. Han förstod att den var stulen. Hovrätten: tjuven hade lämnat cykeln, så den " +
+      "var hittegods, och att ta hand om hittegods är inte häleri. Det kunde inte uteslutas " +
+      "att han tänkt lämna den till polisen, och han hade inte dröjt oskäligt länge.",
+    straffvarde_text:
+      "Åtalet för häleri, olovligt förfogande och häleriförseelse ogillades helt. Cykeln " +
+      "var värd omkring 5 000 kr och togs i beslag dagen efter.",
+    brottstyper: ["haleri", "haleriforseelse", "olovligt_forfogande"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2003:21",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2003:21",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2519-02, 2003-04-15)",
+    brott_sammanfattning:
+      "UPPSÅT OM VÄRDET - en man tog en datormus för 599 kr och fodral till dataspel i en " +
+      "butik, men trodde att fodralen var värda 20-30 kr styck. Åklagaren värderade allt till 1 " +
+      "712 kr. Hovrätten: värdet avgör hur svårt brottet är, och då måste gärningsmannens " +
+      "uppsåt omfatta det. Brottet bedömdes därför efter det lägre värde han räknat med.",
+    straffvarde_text:
+      "Snatteri (i dag ringa stöld): 100 dagsböter (tingsrätten: stöld, fängelse 1 månad).",
+    brottstyper: ["stold", "ringa_stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1987 s. 704",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1987s704",
+    domstol: "Högsta domstolen (mål B 123-87, 1987-10-14)",
+    brott_sammanfattning:
+      "En nyss fylld 20-åring lät en bekant ställa in ett stort parti rånad tobak i en " +
+      "stuga. Han förstod vad det var först under inlastningen men hjälpte till ändå. " +
+      "Brottet var grovt. HD: det var en engångshändelse i en situation han inte klarade " +
+      "av, och för unga utan tidigare brott ska man vara återhållsam med fängelse vid " +
+      "enstaka förmögenhetsbrott.",
+    straffvarde_text:
+      "Grovt häleri: villkorlig dom och 80 dagsböter (hovrätten: fängelse 3 månader). " +
+      "Riksåklagaren höll med den dömde.",
+    brottstyper: ["grovt_haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2007:77",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2007:77",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 156-07, 2007-12-19)",
+    brott_sammanfattning:
+      "FRIVILLIG ANGIVELSE - en man hade köpt 95 gram kokain men angav sig själv och " +
+      "begränsade därmed skadan. Hovrätten gick under minimistraffet. Presumtionen för " +
+      "fängelse vid 1 år ska utgå från det straff som faktiskt skulle dömas ut, inte från " +
+      "straffvärdet. Hans förbättrade livssituation blev ett särskilt skäl mot fängelse.",
+    straffvarde_text:
+      "Grovt narkotikabrott m.m.: straffvärde 3 år. Villkorlig dom med samhällstjänst 160 " +
+      "timmar, motsvarande fängelse 6 månader (tingsrätten: narkotikabrott, fängelse 6 " +
+      "månader).",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1984 s. 922",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1984s922",
+    domstol: "Högsta domstolen (mål B 646-84, 1984-12-27)",
+    brott_sammanfattning:
+      "MEDHJÄLP - en 18-årig förare stannade bilen två gånger på en väns begäran, och " +
+      "vännerna misshandlade fotgängare. HD friade för första gången, eftersom han inte " +
+      "förstod vad som skulle hända, men dömde för den andra. En passagerare som stått " +
+      "utanför händelserna friades helt. Den som bara ser på utan att påverka brottet " +
+      "medverkar inte.",
+    straffvarde_text:
+      "Medhjälp till misshandel: 75 dagsböter, eftersom han medverkat i mindre mån och var " +
+      "under 19 år (hovrätten: fängelse 2 månader för både föraren och passageraren).",
+    brottstyper: ["misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2020:2",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2020:2",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 3382-18, 2020-02-12)",
+    brott_sammanfattning:
+      "HOT OM POLISANMÄLAN - en kvinna fick en man att föra över 305 275 kr genom sms där " +
+      "hon antydde att han annars skulle polisanmälas. Hovrätten: hotet kan vara " +
+      "underförstått, och det är olaga tvång även om mannen inte hade begått något brott.",
+    straffvarde_text:
+      "Utpressning: straffvärde 5 månader. Villkorlig dom och 80 dagsböter (tingsrätten " +
+      "friade).",
+    brottstyper: ["utpressning"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2006:14",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2006:14",
+    domstol: "Svea hovrätt (mål B 7087-05, 2005-11-25)",
+    brott_sammanfattning:
+      "En man skickade brev där han krävde 7 miljoner euro av ett läkemedelsbolag och 12 " +
+      "miljoner euro av en länsstyrelse. Han hotade med förgiftade produkter och sprängning " +
+      "och lade ut bombattrapper i en hamn. Hovrätten: brevet räckte för att försökspunkten " +
+      "var passerad, även om hotet inte gick att genomföra. Utpressningen och sabotaget är " +
+      "skilda brott som båda ska bestraffas.",
+    straffvarde_text:
+      "Försök till grov utpressning i tre fall och sabotage: fängelse 3 år 6 månader (samma " +
+      "som i tingsrätten). Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_utpressning"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2004:70",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2004:70",
+    domstol: "Svea hovrätt (mål B 7774-04, 2004-11-22)",
+    brott_sammanfattning:
+      "KLÄDSEL SOM HOT - en man i jacka med mc-klubbens märke krävde en företagare på 500 " +
+      "000 kr i hans hem och kom tillbaka två gånger. Hovrätten: klädseln var i sig ett " +
+      "hotfullt budskap, så även besöken utan uttalade hot var försök till utpressning.",
+    straffvarde_text:
+      "Försök till utpressning, rattfylleri och narkotikabrott: fängelse 1 år. Dessutom " +
+      "förverkades 6 månader av villkorligt medgiven frihet.",
+    brottstyper: ["utpressning"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2018:22",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2018:22",
+    domstol: "Svea hovrätt (mål B 11857-17, 2018-09-18)",
+    brott_sammanfattning:
+      "FULLMAKT ÄR INTE EN FÖRMÅN - en man fick en äldre kvinna med nedsatt omdöme att " +
+      "skriva en bankfullmakt och tog sedan ut pengar åt sig själv. Hovrätten: han " +
+      "utnyttjade hennes oförstånd för att få fullmakten, men en fullmakt är ingen förmån i " +
+      "ockerbestämmelsens mening. Uttagen var missbruk av fullmakten, vilket åtalet inte " +
+      "gällde.",
+    straffvarde_text:
+      "Åtalet för grovt ocker ogillades (tingsrätten: villkorlig dom och dagsböter).",
+    brottstyper: ["grovt_ocker"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1987 s. 215",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1987s215",
+    domstol: "Högsta domstolen (mål B 1111-84, 1987-04-14)",
+    brott_sammanfattning:
+      "Fyra delgivningsmän hos polisen utförde uppdrag privat mot betalning i stället för " +
+      "att diarieföra dem. HD: de skötte inte någon ekonomisk angelägenhet åt polisen, och " +
+      "då kan de inte dömas för trolöshet mot huvudman.",
+    straffvarde_text:
+      "Inte trolöshet mot huvudman. De dömdes i stället för myndighetsmissbruk (dagens " +
+      "tjänstefel) till 40-50 dagsböter.",
+    brottstyper: ["troloshet_mot_huvudman"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1997:77",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1997:77",
+    domstol: "Svea hovrätt (mål B 2332-96, 1997-04-04)",
+    brott_sammanfattning:
+      "En kontorschef på en bank beviljade en stor kredit utan tillräcklig säkerhet och " +
+      "använde en betydande del för egen vinning. Hovrätten: skadan på knappt 10 miljoner " +
+      "kr gjorde inte ensam brottet grovt, men tillsammans med den egna vinningen var det " +
+      "grovt.",
+    straffvarde_text:
+      "Grov trolöshet mot huvudman: villkorlig dom och 150 dagsböter. Normalt hade det " +
+      "blivit ett längre fängelsestraff, men han hade förlorat sitt yrke och målet hade " +
+      "dragit ut mycket på tiden. Skadestånd 9 978 360 kr. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_troloshet_mot_huvudman"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1992 s. 763",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1992s763",
+    domstol: "Högsta domstolen (mål B 1192-92, 1992-12-10)",
+    brott_sammanfattning:
+      "FELAKTIG INSÄTTNING - 427 590 kr sattes av misstag in på en mc-klubbs konto. " +
+      "Klubbens vice ordförande lurade två andra att ta ut 427 000 kr och ge honom " +
+      "pengarna. HD: det är bedrägeri, eftersom de två lurades att lämna över pengar som " +
+      "tillhörde någon annan. En ledamot ville döma för olovligt förfogande till fängelse 1 " +
+      "år.",
+    straffvarde_text:
+      "Grovt bedrägeri: fängelse 1 år 6 månader. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grovt_bedrageri", "olovligt_forfogande"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1985 s. 58",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1985s58",
+    domstol: "Högsta domstolen (mål B 958-83, 1985-01-10)",
+    brott_sammanfattning:
+      "En man sa sig ha hittat gamla handskrifter, som var stulna, och sålde dem för 300 " +
+      "kr. Köparen försökte sälja dem vidare. HD: för häleriförseelse krävs att köparen " +
+      "haft skäl att misstänka brott. Det kravet är inte detsamma som kravet på god tro i " +
+      "civilrätten.",
+    straffvarde_text:
+      "Säljaren: olovligt förfogande, 30 dagsböter (tingsrätten). Köparen friades helt i " +
+      "HD.",
+    brottstyper: ["olovligt_forfogande", "haleriforseelse"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2008:86",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2008:86",
+    domstol: "Svea hovrätt (mål B 7996-07, 2008-04-16)",
+    brott_sammanfattning:
+      "MÅLVAKTSKONTO - en man lånade ut sitt bankkonto efter ett mejl från en okänd, och " +
+      "pengar från ett bedrägeri fördes dit. Hovrätten: han måste ha misstänkt att pengarna " +
+      "kom från brott men ställde ändå upp, och det räcker för uppsåt.",
+    straffvarde_text:
+      "Penninghäleri: villkorlig dom och 100 dagsböter (tingsrätten friade). Sådana " +
+      "gärningar bedöms i dag enligt penningtvättslagen.",
+    brottstyper: ["haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1992 s. 37",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1992s37",
+    domstol: "Högsta domstolen (mål B 140-91, 1992-02-05)",
+    brott_sammanfattning:
+      "LÖSENSUMMA FÖR STULEN KONST - två män tog emot stulna målningar värda cirka 4 " +
+      "miljoner kr för att lämna tillbaka dem mot 3 miljoner kr. HD: den som kräver lösen " +
+      "försvårar ett lagligt återställande, även om ägaren faktiskt får tillbaka sakerna.",
+    straffvarde_text:
+      "Grovt häleri: fängelse 1 år 6 månader för båda (tingsrätten: 2 år 6 månader). Den " +
+      "ene dömdes också för olovlig sprittillverkning. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grovt_haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2011:57",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2011:57",
+    domstol: "Svea hovrätt (mål B 8925-08, B 566-09, B 7238-09, 2010-11-08)",
+    brott_sammanfattning:
+      "INFÄRGADE SEDLAR - flera personer hade på olika sätt befattning med falska pengar " +
+      "eller sedlar som färgats av värdetransporters säkerhetsfärg. Hovrätten: häleri med " +
+      "sådana sedlar bidrar till värdetransportrån och bör normalt ge fängelse, även när " +
+      "straffvärdet ligger under 1 år.",
+    straffvarde_text:
+      "Från 7 månader till 2 år 9 månader för de olika tilltalade. Två dömdes till 1 år där " +
+      "grovt häleri var huvudbrottet. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["haleri", "grovt_haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1981 s. 318",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1981s318",
+    domstol: "Högsta domstolen (mål B 307-80, 1981-02-18)",
+    brott_sammanfattning:
+      "En man köpte under nästan ett år stulna däck och bilstereor och sålde dem vidare, " +
+      "för minst 100 000 kr. HD: många mindre affärer under lång tid gjorde häleriet grovt, " +
+      "även om han mest var förmedlare. Hans psykiska hälsa talade starkt mot ett långt " +
+      "fängelsestraff.",
+    straffvarde_text:
+      "Grovt häleri: skyddstillsyn och fängelse 3 månader (hovrätten: fängelse 1 år). " +
+      "Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grovt_haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1993:143",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1993:143",
+    domstol: "Svea hovrätt (mål B 3217-92, 1993-11-23)",
+    brott_sammanfattning:
+      "BYTT PRISLAPP - en man bytte prislapp på tre cd-skivor och tjänade 200 kr. " +
+      "Hovrätten: gärningen är mer förslagen än ett vanligt snatteri, så värdegränsen för " +
+      "snatteri kan inte användas rakt av. Brottet var ändå ringa.",
+    straffvarde_text:
+      "Bedrägligt beteende (i dag ringa bedrägeri): 50 dagsböter.",
+    brottstyper: ["ringa_bedrageri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1994:96",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1994:96",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 1126-93, 1994-10-18)",
+    brott_sammanfattning:
+      "BYTT PRISLAPP - en man satte en realapp på ett par jeans och tjänade 300 kr. " +
+      "Hovrätten: det är inte mer förslaget än att ta bort ett larm för hand och smuggla ut " +
+      "varan, och det syntes inte ha planerats.",
+    straffvarde_text:
+      "Bedrägligt beteende (i dag ringa bedrägeri): 40 dagsböter (tingsrätten: bedrägeri, " +
+      "villkorlig dom och 40 dagsböter).",
+    brottstyper: ["ringa_bedrageri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1996:160",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1996:160",
+    domstol: "Svea hovrätt (mål B 1666-96, 1996-12-27)",
+    brott_sammanfattning:
+      "MYNT I SNÖRE - en person lurade en parkeringsautomat på en biljett för 10 kr med ett " +
+      "mynt i ett snöre. Hovrätten: viss planering krävdes, men tillvägagångssättet var " +
+      "inte så förslaget att brottet blev bedrägeri av normalgraden.",
+    straffvarde_text:
+      "Bedrägligt beteende (i dag ringa bedrägeri): 30 dagsböter.",
+    brottstyper: ["ringa_bedrageri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2009:81",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2009:81",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2075-08, 2009-03-16)",
+    brott_sammanfattning:
+      "LITET BYTE ÄR ÄNDÅ RÅN - en maskerad man hotade kassörskan med en rörtång, fick inga " +
+      "kontanter och tog varor för 61 kr. På väg ut hotade han butiksägaren. Hovrätten: " +
+      "båda momenten är rån. Det låga värdet hindrar inte det, eftersom hotet var " +
+      "allvarligt och planen gällde mer pengar.",
+    straffvarde_text:
+      "Rån, försök till biltillgrepp, trafikbrott med mera: samlat straffvärde 1 år 2 " +
+      "månader, fängelse 1 år 2 månader (tingsrätten: olaga hot och snatteri, 3 månader). " +
+      "Straffskalan har skärpts sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2006:26",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2006:26",
+    domstol: "Hovrätten för Västra Sverige (mål B 3745-05, 2006-02-16)",
+    brott_sammanfattning:
+      "INTE MOTVÄRNSRÅN - en man tog telefon, kort och 1 000 kr och slog sedan ägaren när " +
+      "denne ville ta tillbaka sakerna. Hovrätten: han hade troligen redan gömt bytet, så " +
+      "våldet användes inte för att behålla det. Då är det stöld och misshandel, inte rån.",
+    straffvarde_text:
+      "Stöld och misshandel: villkorlig dom med samhällstjänst 120 timmar (tingsrätten: " +
+      "rån, fängelse 1 år). Straffskalan för rån har skärpts sedan dess.",
+    brottstyper: ["ran", "stold", "misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2016:43",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2016:43",
+    domstol: "Hovrätten för Västra Sverige (mål B 3309-16, 2016-08-23)",
+    brott_sammanfattning:
+      "MOTVÄRNSRÅN - en man stal en jacka på en bar och slog ägaren flera gånger när denne " +
+      "kom ikapp honom. Hovrätten: ägaren hade följt efter direkt och utan avbrott, så " +
+      "tjuven påträffades på bar gärning och gärningen var rån.",
+    straffvarde_text:
+      "Rån och försök till stöld: straffvärde drygt 1 år, fängelse 7 månader eftersom han " +
+      "räknades som 18 år (tingsrätten: 10 månader). Utvisning. Straffskalorna och reglerna " +
+      "för unga har ändrats sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1999:116",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1999:116",
+    domstol: "Göta hovrätt (mål B 842-99, 1999-08-23)",
+    brott_sammanfattning:
+      "MOTVÄRNSRÅN - en man tog kläder för 1 397 kr i en butik och slog en väktare tre " +
+      "gånger när denne ville ta tillbaka dem. Hovrätten: upprepade slag, delvis mot " +
+      "ansiktet, gör att gärningen inte är av mindre allvarlig art. En ledamot ville döma " +
+      "för stöld och misshandel till 10 månader.",
+    straffvarde_text:
+      "Rån med mera: fängelse 1 år 2 månader. Straffet omfattar även brotten i en undanröjd " +
+      "skyddstillsyn. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1992 s. 357",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1992s357",
+    domstol: "Högsta domstolen (mål B 1601-92, 1992-06-17)",
+    brott_sammanfattning:
+      "OLIKA ANSVAR FÖR SAMMA RÅN - två män trängde sig in hos en blind man och tog pengar " +
+      "och saker för cirka 20 000 kr. Den ene hotade med kniv och skar honom lätt i " +
+      "ansiktet. HD: han utnyttjade hänsynslöst mannens skyddslöshet och begick grovt rån. " +
+      "Den andre hade inte uppsåt till kniven och dömdes för rån.",
+    straffvarde_text:
+      "Grovt rån och olovlig körning: fängelse 4 år (dåvarande minimum). Den andre: rån och " +
+      "grov skadegörelse, fängelse 3 år. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grovt_ran", "ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1989 s. 829",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1989s829",
+    domstol: "Högsta domstolen (mål B 1027-89, 1989-12-22)",
+    brott_sammanfattning:
+      "GRÄNSEN MOT GROVT RÅN - två män rånade ett postkontor med en ensam kassörska på 97 " +
+      "667 kr. Vapnen var inte skarpladdade och planeringen var amatörmässig. HD: " +
+      "domstolarna ska vara återhållsamma med att kalla rån grova, så brottet var rån, men " +
+      "straffvärdet var högt.",
+    straffvarde_text:
+      "Rån: fängelse 3 år för båda (tingsrätten: grovt rån, 4 år, hovrätten: 2 år 6 " +
+      "månader). Straffskalan har skärpts sedan dess.",
+    brottstyper: ["ran", "grovt_ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1988 s. 321",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1988s321",
+    domstol: "Högsta domstolen (mål B 432-88, 1988-06-02)",
+    brott_sammanfattning:
+      "GRÄNSEN MOT GROVT RÅN - en man tryckte en trasig flaska mot en kassörskas bröst och " +
+      "tog sedlar ur kassan. HD: flaskan var farlig, men rånet var närmast en " +
+      "impulshandling, skadorna var lindriga och flera personer fanns i butiken. Rånet var " +
+      "därför inte grovt.",
+    straffvarde_text:
+      "Rån: fängelse 2 år 6 månader (hovrätten: grovt rån, 4 år 6 månader). Straffskalan " +
+      "har skärpts sedan dess.",
+    brottstyper: ["ran", "grovt_ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1995 s. 405",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1995s405",
+    domstol: "Högsta domstolen (mål B 1469-95, 1995-06-26) - \"Getingerånet\"",
+    brott_sammanfattning:
+      "FÖRBEREDELSE ELLER FÖRSÖK - rånare körde flera gånger mot en bank i stulen bil med " +
+      "rånarkläder och automatkarbin men vek av. HD: bilfärden till platsen är inte försök " +
+      "till rån utan förberedelse till rån, även om bilen var stulen och vapnet olagligt.",
+    straffvarde_text:
+      "Den ene: grovt rån, förberedelse till rån, fyra biltillgrepp med mera, fängelse 5 år " +
+      "4 månader (tidigare 5 år 6 månader). Den andre: 1 år 6 månader (tidigare 1 år 8 " +
+      "månader). Straffskalan har skärpts sedan dess.",
+    brottstyper: ["ran", "grovt_ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1981 s. 335",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1981s335",
+    domstol: "Högsta domstolen (mål B 1067-80, 1981-02-25)",
+    brott_sammanfattning:
+      "MÅNGA GROVA BROTT AV EN 18-ÅRING - brotten var bland annat ett grovt rån, ett rån, " +
+      "åtta grova stölder och nio stölder. HD: skyddstillsyn hade varit bäst för honom " +
+      "själv, men brotten var så många och så allvarliga att fängelse inte gick att " +
+      "undvika.",
+    straffvarde_text:
+      "Grovt rån, rån, grov stöld, stöld med mera: fängelse 1 år 6 månader (hovrätten: " +
+      "skyddstillsyn). Straffet låg under minimum för grovt rån på grund av hans ålder. " +
+      "Straffskalorna och reglerna för unga har ändrats sedan dess.",
+    brottstyper: ["grovt_ran", "ran", "grov_stold", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1990 s. 622",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1990s622",
+    domstol: "Högsta domstolen (mål B 773-90, 1990-10-26)",
+    brott_sammanfattning:
+      "Två 16-åringar dömdes för rån, försök till rån, stölder och andra brott. HD: skälen " +
+      "mot fängelse är starkare ju närmare 15 år den unge är, men vård inom socialtjänsten " +
+      "räckte inte för så allvarliga brott.",
+    straffvarde_text:
+      "Skyddstillsyn och fängelse 3 respektive 2 månader (tingsrätten gav den ene fängelse " +
+      "7 månader). Påföljderna för unga har ändrats sedan dess.",
+    brottstyper: ["ran", "stold", "grov_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1993 s. 456",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1993s456",
+    domstol: "Högsta domstolen (mål B 2860-93, 1993-09-15)",
+    brott_sammanfattning:
+      "En 16-åring dömdes för tre rån, tio stölder och två biltillgrepp. HD: för en vuxen " +
+      "hade straffet legat klart över 1 års fängelse, men han hade utvecklats mycket väl i " +
+      "familjehem och det fanns inte synnerliga skäl för fängelse.",
+    straffvarde_text:
+      "Skyddstillsyn utan fängelse (tingsrätten: 8 månader, hovrätten: 10 månader). " +
+      "Påföljderna för unga har ändrats sedan dess.",
+    brottstyper: ["ran", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1990 s. 578",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1990s578",
+    domstol: "Högsta domstolen (mål B 744-90, 1990-10-05)",
+    brott_sammanfattning:
+      "En 17-åring slog ned en man i en busskur medan en kamrat tog plånboken. HD: brottet " +
+      "var så allvarligt att enbart skyddstillsyn inte räckte, men hans situation talade " +
+      "för skyddstillsyn i kombination med ett kort fängelsestraff.",
+    straffvarde_text:
+      "Rån: skyddstillsyn och fängelse 1 månad (tingsrätten: fängelse 6 månader). Två " +
+      "ledamöter ville ha enbart skyddstillsyn. Straffskalorna och reglerna för unga har " +
+      "ändrats sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1989 s. 870",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1989s870",
+    domstol: "Högsta domstolen (mål B 798-89, 1989-11-28)",
+    brott_sammanfattning:
+      "Två unga män, 17 och 18 år, försökte råna någon på gatan nattetid med kniv. HD: att " +
+      "brottet stannade vid försök berodde närmast på en slump och påverkade knappt " +
+      "straffvärdet. Det fanns skäl för fängelse trots deras ålder.",
+    straffvarde_text:
+      "Försök till rån: straffvärde cirka 2 år för en vuxen, fängelse 6 månader för båda " +
+      "(tidigare villkorlig dom och 120 dagsböter). Två ledamöter var skiljaktiga. " +
+      "Straffskalorna och reglerna för unga har ändrats sedan dess.",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1990 s. 159",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1990s159",
+    domstol: "Högsta domstolen (mål B 129-90, 1990-03-20)",
+    brott_sammanfattning:
+      "MÅNGA BROTT AV EN 17-ÅRING - åtalet gällde bland annat 15 stölder och 9 " +
+      "biltillgrepp. HD: det stora antalet brott gav ett högt samlat straffvärde, och det " +
+      "räckte tillsammans med tidigare brott för synnerliga skäl för fängelse.",
+    straffvarde_text:
+      "Stöld, biltillgrepp, häleri med mera: fängelse 8 månader (tidigare vård inom " +
+      "socialtjänsten). Reglerna för unga har ändrats sedan dess.",
+    brottstyper: ["stold", "haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2006:68",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2006:68",
+    domstol: "Hovrätten för Västra Sverige (mål B 3630-06, 2006-10-02)",
+    brott_sammanfattning:
+      "47 GROVA STÖLDER - en 16-17-åring stal under ett år från äldre och personer med " +
+      "funktionsnedsättning, ofta i deras hem. Hovrätten: straffvärdet var så högt att " +
+      "ungdomsvård och ungdomstjänst inte räckte, trots att han skött sin behandling väl.",
+    straffvarde_text:
+      "Grov stöld i 47 fall med mera: straffvärde 3 år 6 månader för en vuxen, över 1 år " +
+      "efter ungdomsreduktion. Sluten ungdomsvård 9 månader. Straffskalorna och reglerna " +
+      "för unga har ändrats sedan dess.",
+    brottstyper: ["grov_stold", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2011:70",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2011:70",
+    domstol: "Hovrätten för Övre Norrland (mål B 223-11, 2011-05-05)",
+    brott_sammanfattning:
+      "TVÅ VILLAINBROTT - tre män gjorde två inbrott tillsammans. Hovrätten: straffvärdet 9 " +
+      "månader räcker inte ensamt för fängelse, men två av dem hade nyligen dömts för " +
+      "liknande brott. Återfallet användes för att välja fängelse och får då inte också " +
+      "höja straffet.",
+    straffvarde_text:
+      "Grov stöld i två fall: straffvärde 9 månader. Fängelse 9 månader för de två " +
+      "återfallen, villkorlig dom för den tredje. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2010:55",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2010:55",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 1615-10, 2010-11-16)",
+    brott_sammanfattning:
+      "DELAD PÅFÖLJD - en man dömdes för två bedrägerier, häleri och grov olovlig körning. " +
+      "Hovrätten: det vore för strängt att ge fängelse efter hela straffvärdet när bara " +
+      "trafikbrottet krävde fängelse. Därför delades påföljden upp enligt 30 kap. 3 § BrB.",
+    straffvarde_text:
+      "Samlat straffvärde 4 månader. Fängelse 1 månad för körningen och skyddstillsyn för " +
+      "bedrägerierna och häleriet (tingsrätten: fängelse 4 månader).",
+    brottstyper: ["bedrageri", "haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2020:12",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2020:12",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2913-19, 2020-05-05)",
+    brott_sammanfattning:
+      "ELVA BÖTESBROTT - en man köpte små mängder cannabis vid elva tillfällen. Hovrätten: " +
+      "för bötesbrott läggs halva antalet dagsböter för övriga brott till det grövsta " +
+      "brottet (50-procentsmodellen). Avtrappningen för fängelsestraff gör sig inte " +
+      "gällande lika starkt, och summan låg under taket 200 dagsböter.",
+    straffvarde_text:
+      "Ringa narkotikabrott i elva fall: 30 dagsböter per brott, sammanlagt 180 dagsböter " +
+      "(30 + 50 procent av 300). Tingsrätten friade.",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2004:87",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2004:87",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2239-04, 2004-11-03)",
+    brott_sammanfattning:
+      "NYA BROTT EFTER EN DOM - en man begick två misshandlar innan han börjat avtjäna ett " +
+      "tidigare fängelsestraff på 6 månader. Hovrätten: utrymmet för mängdrabatt mellan " +
+      "domarna är mycket litet när de nya brotten begåtts efter den första domen.",
+    straffvarde_text:
+      "Misshandel i två fall: fängelse 6 månader (tingsrätten: 8 månader). Dessutom " +
+      "förverkades 6 månader av villkorligt medgiven frihet.",
+    brottstyper: ["misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2021:52",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2021:52",
+    domstol: "Göta hovrätt (mål B 3137-21, 2021-12-06)",
+    brott_sammanfattning:
+      "HOT MOT FÖRÄLDER INFÖR BARN - en man hotade en kvinna och deras sexåriga dotter med " +
+      "yxa vid ett tält. Hovrätten: han ska dömas för ett hotbrott per person och dessutom " +
+      "för barnfridsbrott, eftersom brotten skyddar olika intressen.",
+    straffvarde_text:
+      "Grovt olaga hot i två fall och barnfridsbrott: samlat straffvärde 1 år 3 månader, " +
+      "fängelse 1 år 3 månader.",
+    brottstyper: ["grovt_olaga_hot"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1990 s. 776",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1990s776",
+    domstol: "Högsta domstolen (mål B 334-90, 1990-12-18)",
+    brott_sammanfattning:
+      "En man slog sin sambo, kastade henne i en å och höll hennes huvud under vatten. " +
+      "Senare hotade han henne i bostaden. HD: misshandeln var allvarlig men inte grov, " +
+      "bland annat för att hennes liv inte varit i fara och skadorna var lindriga. Hoten " +
+      "efteråt är ett eget brott och ingår inte i misshandeln.",
+    straffvarde_text:
+      "Misshandel och olaga hot: fängelse 8 månader (hovrätten: grov misshandel, samma " +
+      "straff). Synen på våld i nära relationer har skärpts sedan dess.",
+    brottstyper: ["misshandel", "olaga_hot"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2004:19",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2004:19",
+    domstol: "Hovrätten för Västra Sverige (mål B 4770-03, 2004-02-02)",
+    brott_sammanfattning:
+      "HUND SOM VAPEN - en man hetsade sin stora hund mot en förbipasserande, som blev " +
+      "biten, och sedan mot en polis. Hovrätten: att använda hunden så är jämförbart med " +
+      "ett tillhygge och särskilt hänsynslöst.",
+    straffvarde_text:
+      "Grov misshandel, försök till grov misshandel, misshandel, stöld med mera: fängelse 1 " +
+      "år 6 månader. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2008:54",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2008:54",
+    domstol: "Hovrätten för Västra Sverige (mål B 1660-07, 2007-05-15)",
+    brott_sammanfattning:
+      "En man fördes bort i bil, misshandlades av flera personer och krävdes på pengar. " +
+      "Hovrätten: misshandeln bestraffas för sig och ska därför inte också göra " +
+      "människorovet grövre. Den som medvetet deltar i en gemensam plan svarar även för de " +
+      "andras våld.",
+    straffvarde_text:
+      "Människorov (mindre grovt) och grov misshandel: fängelse 3 år 6 månader för den " +
+      "drivande och 3 år för den andre, som även dömdes för två andra brott. Straffskalan " +
+      "har skärpts sedan dess.",
+    brottstyper: ["grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1982 s. 719",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1982s719",
+    domstol: "Högsta domstolen (mål B 875-81, 1982-11-25)",
+    brott_sammanfattning:
+      "STÖLDER PÅ JOBBET - en fabriksarbetare stal under flera år varor för drygt 25 000 " +
+      "kr. HD: det var illojalt och systematiskt, men han hade ingen förtroendeställning " +
+      "och tillvägagångssättet var enkelt. Stölden var inte grov.",
+    straffvarde_text:
+      "Stöld och snatteri: villkorlig dom och 60 dagsböter.",
+    brottstyper: ["stold", "ringa_stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1982 s. 645",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1982s645",
+    domstol: "Högsta domstolen (mål B 512-82, 1982-10-25)",
+    brott_sammanfattning:
+      "STÖLDER PÅ JOBBET - en anställd tog möbler för omkring 100 000 kr och drog in många " +
+      "andra. HD: brotten var systematiska och ett missbruk av arbetsgivarens förtroende, " +
+      "så villkorlig dom räckte inte trots goda personliga förhållanden. Att han försökte " +
+      "betala tillbaka sänkte straffet.",
+    straffvarde_text:
+      "Grov stöld och grovt bedrägeri: fängelse 10 månader (tingsrätten: 1 år 4 månader, " +
+      "hovrätten: villkorlig dom). Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_stold", "grovt_bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2000:92",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2000:92",
+    domstol: "Hovrätten för Västra Sverige (mål B 2809-00, 2000-11-09)",
+    brott_sammanfattning:
+      "KAFFEKASSAN - en anställd tog 480 kr och sedan 30-40 kr vid tre tillfällen ur " +
+      "arbetskamraternas kassor. Hovrätten: varje tillgrepp är stöld trots de låga " +
+      "beloppen, eftersom han svek ett förtroende och agerade systematiskt.",
+    straffvarde_text:
+      "Stöld i fyra fall. Rubriceringen avgjorde målet: som snatterier hade brotten varit " +
+      "preskriberade, vilket tingsrätten ansåg.",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2014:17",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2014:17",
+    domstol: "Hovrätten för Nedre Norrland (mål B 1053-13, 2014-02-05)",
+    brott_sammanfattning:
+      "En sjuksköterska med ansvar för läkemedelsförrådet tog en ampull morfin vid två " +
+      "tillfällen. Hovrätten: narkotikan och förtroendet gjorde brotten allvarliga, men " +
+      "mängden var liten och inget skulle spridas. Stölderna var därför inte grova.",
+    straffvarde_text:
+      "Stöld i två fall: straffvärde 4 månader. Villkorlig dom och 30 dagsböter, få " +
+      "eftersom hon riskerade sin legitimation (tingsrätten: grov stöld, skyddstillsyn).",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2019:49",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2019:49",
+    domstol: "Göta hovrätt (mål B 3125-18, 2019-10-21)",
+    brott_sammanfattning:
+      "En butiksanställd tog hörlurar för 90 kr. Hovrätten: att stjäla från arbetsgivaren " +
+      "är försvårande, men han hade ingen särskild förtroendeställning och gärningen var " +
+      "varken planerad eller förslagen.",
+    straffvarde_text:
+      "Ringa stöld (tingsrätten: stöld).",
+    brottstyper: ["ringa_stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1995:67",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1995:67",
+    domstol: "Hovrätten för Västra Sverige (mål B 1227-94, 1995-04-24)",
+    brott_sammanfattning:
+      "OLÅST VILLA - en man gick in genom en olåst dörr och tog en cd-spelare och en flaska " +
+      "sprit som betalning för en skuld. Hovrätten: stöld efter intrång i en bostad är i " +
+      "allmänhet grov, även utan inbrott, planering eller högt värde.",
+    straffvarde_text:
+      "Grov stöld. Referatet anger inte påföljden. Straffskalan har skärpts sedan dess.",
+    brottstyper: ["grov_stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2013:62",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2013:62",
+    domstol: "Svea hovrätt (mål B 5889-13, 2013-12-13)",
+    brott_sammanfattning:
+      "AVBITARTÅNG - en person tog skor för 699 kr efter att ha klippt bort larmet med en " +
+      "medhavd tång. Hovrätten: verktyget gjorde att gärningen var stöld, fast värdet låg " +
+      "under gränsen för snatteri. En ledamot var skiljaktig.",
+    straffvarde_text:
+      "Stöld: villkorlig dom och 40 dagsböter (tingsrätten: snatteri).",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1996:51",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1996:51",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 492-96, 1996-05-29)",
+    brott_sammanfattning:
+      "STÖLDTURNÉ - en 19-åring på besök i Sverige stal i ett tiotal butiker och ur två " +
+      "bilar för cirka 40 000 kr. Hovrätten: att godset skulle föras ur landet gör inte " +
+      "brotten till sådana som kräver fängelse.",
+    straffvarde_text:
+      "Stöld i flera fall: villkorlig dom utan böter, eftersom han suttit frihetsberövad i " +
+      "40 dagar och utvisades (tingsrätten: fängelse 3 månader).",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "NJA 1984 s. 889",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1984s889",
+    domstol: "Högsta domstolen (mål B 183-84, 1984-12-07)",
+    brott_sammanfattning:
+      "KOPIERADE SEDLAR - en man tankade bensin för 520 kr med 52 fotokopierade tior i en " +
+      "automat. HD: det är stöld. Eftersom tillgreppen var systematiska och i viss mån " +
+      "förslagna är varje tillgrepp stöld, även om värdet var lågt varje gång.",
+    straffvarde_text:
+      "Stöld, försök till stöld och förberedelse till stöld med mera: villkorlig dom och 60 " +
+      "dagsböter.",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2009:20",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2009:20",
+    domstol: "Svea hovrätt (mål B 2843-09, 2009-05-08)",
+    brott_sammanfattning:
+      "ENVARSGRIPANDE - en väktare grep en man cirka tio minuter efter en skostöld, och " +
+      "mannen slog honom. Hovrätten: en kollega hade följt tjuven utan avbrott, så " +
+      "gripandet var lagligt och mannen hade ingen rätt till nödvärn.",
+    straffvarde_text:
+      "Stöld, snatteri, brott mot knivlagen och misshandel: fängelse 2 månader " +
+      "(tingsrätten: 1 månad utan misshandeln).",
+    brottstyper: ["stold", "misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2010:69",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2010:69",
+    domstol: "Svea hovrätt (mål B 9305-09, 2009-12-23)",
+    brott_sammanfattning:
+      "NÖD - en ung man stal en tröja sedan några andra slagit och hotat honom. Hovrätten: " +
+      "faran måste vara tämligen akut, och han hade tid att fly eller be om hjälp. Han " +
+      "kunde därför inte gå fri på grund av nöd.",
+    straffvarde_text:
+      "Stöld: ungdomstjänst 20 timmar. Reglerna för unga har ändrats sedan dess.",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
 ];
 
 export const FORKLARANDE_KALLOR = [
+  {
+    id: "rh-2010-8",
+    kalla: "Hovrätten över Skåne och Blekinge (mål B 2931-09, 2010-01-21)",
+    titel: "Mängdrabatt när samma mängd narkotika förs in vid två resor",
+    kalla_url: "https://lagen.nu/dom/rh/2010:8",
+    sammanfattning:
+      "En kurir smugglade 54 respektive 70 kg kat vid två resor. Hovrätten: den vanliga " +
+      "avtrappningen gav ett något lägre straffvärde än om allt förts in på en gång, men " +
+      "enbart uppdelningen på två resor ska inte ge ett lägre straff. Straffvärdet sattes " +
+      "därför till 1 år 4 månader, samma som för hela mängden. Visar att mängdrabatten " +
+      "måste kontrolleras mot ett rimligt helhetsresultat.",
+    brottstyper: [], // principdom, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2011-s-524",
+    kalla: "Högsta domstolen (mål B 1661-10, 2011-08-30)",
+    titel: "Fullmakt till bankkonto: inte förskingring",
+    kalla_url: "https://lagen.nu/dom/nja/2011s524",
+    sammanfattning:
+      "En ekonomichef förde över cirka 15,5 miljoner kr från arbetsgivarens konto till sitt " +
+      "eget. HD: en fullmakt att använda kontot innebär inte att man fått hand om pengarna " +
+      "på det sätt som förskingring kräver. Målet skickades tillbaka för prövning av " +
+      "trolöshet mot huvudman. Viktig för gränsen mellan förskingring, trolöshet mot " +
+      "huvudman och olovligt förfogande.",
+    brottstyper: [], // principdom, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "rh-2005-56",
+    kalla: "Göta hovrätt",
+    titel: "Att filma ett brott kan vara medhjälp (RH 2005:56)",
+    kalla_url: "https://lagen.nu/dom/rh/2005:56",
+    sammanfattning:
+      "En ung man filmade när en kamrat krossade rutor på en skola och en vårdcentral. De " +
+      "hade inte planerat det tillsammans, så han var inte gärningsman. Hovrätten: genom " +
+      "att filma styrkte han kamraten i uppsåtet, och det är medhjälp till skadegörelse. " +
+      "Domstolen var inte enig.",
+    brottstyper: [], // principdom om medverkan, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "rh-2021-20",
+    kalla: "Hovrätten för Västra Sverige",
+    titel: "Ringa medverkan ger inget ansvar (RH 2021:20)",
+    kalla_url: "https://lagen.nu/dom/rh/2021:20",
+    sammanfattning:
+      "En man lät motvilligt en vän ta ett metallföremål ur hans ryggsäck och förstod att " +
+      "en ruta skulle krossas. Det var medhjälp till skadegörelse, för gränsen för " +
+      "medverkan är låg. Men insatsen var passiv och så liten att den var ett ringa fall " +
+      "enligt 23 kap. 5 § BrB. Hovrätten friade honom. Tingsrätten hade dömt till " +
+      "villkorlig dom och böter.",
+    brottstyper: [], // principdom om medverkan, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "rh-2020-33",
+    kalla: "Svea hovrätt",
+    titel: "Dömd för medhjälp utan att åklagaren påstått det (RH 2020:33)",
+    kalla_url: "https://lagen.nu/dom/rh/2020:33",
+    sammanfattning:
+      "Två personer åtalades som gärningsmän för grov misshandel och försök till grov " +
+      "utpressning men dömdes för medhjälp. Hovrätten: det var inget rättegångsfel som " +
+      "krävde en ny prövning i tingsrätten, eftersom de kunde räkna med att åtalet även " +
+      "omfattade medhjälp. Tingsrätten borde dock ha tagit upp frågan. Jämför NJA 2003 s. " +
+      "645.",
+    brottstyper: [], // principdom om medverkan, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
   {
     id: "nja-2005s674",
     kalla: "Högsta domstolen",

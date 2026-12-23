@@ -1,6 +1,66 @@
 {
   "forklarande_kallor": [
     {
+      "id": "rh-2010-8",
+      "kalla": "Hovrätten över Skåne och Blekinge (mål B 2931-09, 2010-01-21)",
+      "titel": "Mängdrabatt när samma mängd narkotika förs in vid två resor",
+      "kalla_url": "https://lagen.nu/dom/rh/2010:8",
+      "sammanfattning": "En kurir smugglade 54 respektive 70 kg kat vid två resor. Hovrätten: den vanliga avtrappningen gav ett något lägre straffvärde än om allt förts in på en gång, men enbart uppdelningen på två resor ska inte ge ett lägre straff. Straffvärdet sattes därför till 1 år 4 månader, samma som för hela mängden. Visar att mängdrabatten måste kontrolleras mot ett rimligt helhetsresultat.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T18:45:04.826Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2011-s-524",
+      "kalla": "Högsta domstolen (mål B 1661-10, 2011-08-30)",
+      "titel": "Fullmakt till bankkonto: inte förskingring",
+      "kalla_url": "https://lagen.nu/dom/nja/2011s524",
+      "sammanfattning": "En ekonomichef förde över cirka 15,5 miljoner kr från arbetsgivarens konto till sitt eget. HD: en fullmakt att använda kontot innebär inte att man fått hand om pengarna på det sätt som förskingring kräver. Målet skickades tillbaka för prövning av trolöshet mot huvudman. Viktig för gränsen mellan förskingring, trolöshet mot huvudman och olovligt förfogande.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T18:45:04.826Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2005-56",
+      "kalla": "Göta hovrätt",
+      "titel": "Att filma ett brott kan vara medhjälp (RH 2005:56)",
+      "kalla_url": "https://lagen.nu/dom/rh/2005:56",
+      "sammanfattning": "En ung man filmade när en kamrat krossade rutor på en skola och en vårdcentral. De hade inte planerat det tillsammans, så han var inte gärningsman. Hovrätten: genom att filma styrkte han kamraten i uppsåtet, och det är medhjälp till skadegörelse. Domstolen var inte enig.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T18:26:44.436Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2021-20",
+      "kalla": "Hovrätten för Västra Sverige",
+      "titel": "Ringa medverkan ger inget ansvar (RH 2021:20)",
+      "kalla_url": "https://lagen.nu/dom/rh/2021:20",
+      "sammanfattning": "En man lät motvilligt en vän ta ett metallföremål ur hans ryggsäck och förstod att en ruta skulle krossas. Det var medhjälp till skadegörelse, för gränsen för medverkan är låg. Men insatsen var passiv och så liten att den var ett ringa fall enligt 23 kap. 5 § BrB. Hovrätten friade honom. Tingsrätten hade dömt till villkorlig dom och böter.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T18:26:44.436Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2020-33",
+      "kalla": "Svea hovrätt",
+      "titel": "Dömd för medhjälp utan att åklagaren påstått det (RH 2020:33)",
+      "kalla_url": "https://lagen.nu/dom/rh/2020:33",
+      "sammanfattning": "Två personer åtalades som gärningsmän för grov misshandel och försök till grov utpressning men dömdes för medhjälp. Hovrätten: det var inget rättegångsfel som krävde en ny prövning i tingsrätten, eftersom de kunde räkna med att åtalet även omfattade medhjälp. Tingsrätten borde dock ha tagit upp frågan. Jämför NJA 2003 s. 645.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T18:26:44.436Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
       "id": "nja-2005s674",
       "kalla": "Högsta domstolen",
       "titel": "Samlat straffvärde vid flera brott (NJA 2005 s. 674)",

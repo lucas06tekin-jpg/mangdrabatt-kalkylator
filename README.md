@@ -999,6 +999,22 @@ Brottsdatumet avgör nu vilka ungdomsregler som används. De strängare reglerna
 - All text från datafilerna escapas innan den visas. Tabellen `kallstatus` i `cache.db`
   användes aldrig och är borttagen.
 
+### Medverkan, rån och frivillig angivelse (2026-12-23)
+
+Årslistorna på lagen.nu för NJA 1981-2004 och RH 1993-2025 söktes igenom efter rubriker om
+medhjälp, rån, häleri, angivelse och påföljd för unga. 18 domar lästes i fulltext. Tillagda: 15
+referensdomar och tre principdomar om medverkan. Det är ett urval, inte en fullständig genomgång
+av de åren.
+
+### Flera brott och tunna brottstyper (2026-12-23)
+
+Samma årslistor gav ytterligare 51 avgöranden, med fokus på flera brott och på brottstyper som
+hade få domar: utpressning, ocker, trolöshet, olovligt förfogande, häleri och ringa bedrägeri.
+Domstol, målnummer och datum är kontrollerade mot lagen.nu. Tillagda: 49 referensdomar och två
+principdomar. Många är från 1980- och 90-talen. De passar för gränsdragning, men straffnivåerna
+har ofta ändrats, vilket anges i posterna. Ringa utpressning och grovt olovligt förfogande saknar
+fortfarande domar. RH 2020:12 visar 50-procentsmodellen för bötesbrott, som kalkylatorn inte räknar.
+
 ## Testa
 
 ```bash
