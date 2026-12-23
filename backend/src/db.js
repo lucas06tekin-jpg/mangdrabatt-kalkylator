@@ -112,8 +112,3 @@ export function fetchAll(table) {
   const db = getDb();
   return db.prepare(`SELECT * FROM ${table}`).all();
 }
-
-export function countRows(table) {
-  const db = getDb();
-  return db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
-}

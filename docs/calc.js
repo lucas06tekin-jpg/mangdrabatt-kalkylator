@@ -2,8 +2,12 @@
 // och Node-testerna i backend/test/calc.test.js, så att modellen kan testas utan webbläsare.
 
 export function formatManader(m) {
-  const rounded = Math.round(m * 10) / 10;
-  return `${rounded} mån`;
+  return `${formatTal(m)} mån`;
+}
+
+// Högst en decimal, med svenskt decimalkomma.
+export function formatTal(tal) {
+  return String(Math.round(tal * 10) / 10).replace('.', ',');
 }
 
 export function skalaFor(straffskalor, typId) {
@@ -15,6 +19,17 @@ export function skalaFor(straffskalor, typId) {
 export function skalaForBrott(straffskalor, { typId, foreReform }) {
   const skala = skalaFor(straffskalor, typId);
   return foreReform && skala && skala.aldre ? { ...skala, ...skala.aldre } : skala;
+}
+
+// Sparade brott från en tidigare version av appen kan ha en brottstyp som inte finns längre
+// eller ett straffvärde utanför dagens skala. Okända typer sorteras bort, värden begränsas.
+export function giltigaBrott(brott, straffskalor) {
+  return brott
+    .filter((b) => b && Number.isFinite(b.manader) && skalaFor(straffskalor, b.typId))
+    .map((b) => {
+      const skala = skalaForBrott(straffskalor, b);
+      return { ...b, manader: Math.min(skala.max_manader, Math.max(skala.min_manader, b.manader)) };
+    });
 }
 
 // 26 kap. 2 § BrB i lydelsen före 1 aug 2026: svåraste maxstraffet + 1, 2 eller 4 år.
@@ -36,6 +51,12 @@ export const ANDELSMODELL_TROSKEL_MANADER = 18; // 1 år 6 månader
 export const ANDELSMODELL_ANDEL_UNDER_TROSKEL = 0.5;
 export const ANDELSMODELL_ANDEL_OVER_TROSKEL = 1 / 3;
 
+// Halveringsmodellens vikt i procent för brottet på plats i (0 = svåraste). `manuell` är
+// användarens egen vikt, null/undefined betyder automatisk halvering. Golvet gäller båda.
+export function viktProcent(i, manuell, golvProcent) {
+  return Math.min(100, Math.max(golvProcent, manuell ?? Math.pow(0.5, i) * 100));
+}
+
 function viktaBrott(sorterade, { modell, vikter, golvProcent }) {
   if (modell === "andelsmodell") {
     const svarasteManader = sorterade.length > 0 ? sorterade[0].manader : 0;
@@ -47,9 +68,8 @@ function viktaBrott(sorterade, { modell, vikter, golvProcent }) {
       return { ...b, vikt, viktatVarde: b.manader * vikt };
     });
   }
-  const golv = golvProcent / 100;
   return sorterade.map((b, i) => {
-    const vikt = i < vikter.length ? vikter[i] / 100 : Math.max(golv, Math.pow(0.5, i));
+    const vikt = viktProcent(i, vikter[i], golvProcent) / 100;
     return { ...b, vikt, viktatVarde: b.manader * vikt };
   });
 }
@@ -67,7 +87,11 @@ function viktaBrott(sorterade, { modell, vikter, golvProcent }) {
 // för 15-17 år - men eftersom lagen bara varit i kraft i några dagar (10 sep 2026) finns
 // ÄNNU INGEN fastställd domstolspraxis som bekräftar dessa exakta tal; det enskilda fallets
 // omständigheter kan alltid motivera avvikelse uppåt eller nedåt, mer än tidigare.
+//
+// 14 år: straffbart bara för brott med minst 4 års fängelse i skalan, begångna från den
+// 10 sep 2026 (1 kap. 6 § andra stycket BrB, gäller i fem år) - se straffbarVidAlder().
 export const UNGDOMSREDUKTION_TABELL = [
+  { alder: 14, fraktion: 1 / 5 },
   { alder: 15, fraktion: 2 / 5 },
   { alder: 16, fraktion: 3 / 5 },
   { alder: 17, fraktion: 4 / 5 },
@@ -77,6 +101,15 @@ export function ungdomsfraktion(alderVidBrott) {
   if (alderVidBrott == null || alderVidBrott >= 18) return 1;
   const rad = UNGDOMSREDUKTION_TABELL.find((r) => r.alder === Math.floor(alderVidBrott));
   return rad ? rad.fraktion : 1;
+}
+
+const LAGSTA_MINIMUM_FOR_14_ARING = 48; // 4 år
+
+// 1 kap. 6 § BrB: 15 år är huvudregeln, 14 år gäller för de allvarligaste brotten.
+export function straffbarVidAlder(alderVidBrott, brott, straffskalor) {
+  if (alderVidBrott == null || alderVidBrott >= 15) return true;
+  if (alderVidBrott < 14 || brott.foreReform || brott.foreUngdomsreform) return false;
+  return skalaForBrott(straffskalor, brott).min_manader >= LAGSTA_MINIMUM_FOR_14_ARING;
 }
 
 export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantManader, allmantGolvManader, modell = "halvering", alderVidBrott = null }) {
@@ -113,6 +146,9 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
       // Äldre golv: 14 dagar, och det svåraste av de lägsta straffen får inte underskridas.
       golvManader = Math.max(0.5, ...typerMedd.map((s) => s.min_manader));
     }
+    // Golvet gäller fängelse. Har alla brott böter i skalan kan straffet stanna vid böter,
+    // och då ska ett lågt straffvärde inte höjas till en månads fängelse.
+    if (typerMedd.every((s) => s.min_manader === 0)) golvManader = 0;
   }
 
   const justeratResultat = sorterade.length > 0
@@ -126,12 +162,13 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
   // tak/golv-justerade resultatet - inte på de enskilda brottens straffvärden var för sig.
   const ungdomsfraktionVarde = ungdomsfraktion(alderVidBrott);
   const straffmatningsvarde = justeratResultat * ungdomsfraktionVarde;
+  const ejStraffbara = sorterade.filter((b) => !straffbarVidAlder(alderVidBrott, b, straffskalor));
 
   return {
     sorterade, viktade, renKumulation, halveringssumma,
     golvManader, takManader, takRegel, svarasteTyp, justeratResultat,
     mangdrabattManader, mangdrabattProcent, modell,
-    alderVidBrott, ungdomsfraktion: ungdomsfraktionVarde, straffmatningsvarde,
+    alderVidBrott, ungdomsfraktion: ungdomsfraktionVarde, straffmatningsvarde, ejStraffbara,
   };
 }
 

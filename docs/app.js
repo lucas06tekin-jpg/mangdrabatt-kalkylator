@@ -1,4 +1,7 @@
-import { formatManader, skalaFor, skalaForBrott, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, ungdomsfraktion } from './calc.js';
+import {
+  formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna,
+  avrundaMangdrabatt, relevansPoang, analyseraTackning,
+} from './calc.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
 
@@ -6,9 +9,9 @@ const state = {
   straffskalor: [],
   takAllmantManader: 216,
   allmantGolvManader: 1,
-  brott: [], // { instId, typId, manader }
+  brott: [], // { instId, typId, manader, foreReform, foreUngdomsreform }
   golvProcent: 3,
-  vikter: [], // procent per rangordning, editerbar (gäller bara modell "halvering")
+  vikter: [], // egna vikter i procent per rangordning, null = automatisk (bara modell "halvering")
   modell: 'halvering', // 'halvering' | 'andelsmodell'
   alderVidBrott: null, // år vid gärningstillfället - 29 kap. 7 § BrB, null = ingen ungdomsreduktion
   referensdomar: [], // laddas en gång, sorteras om vid varje omräkning
@@ -32,12 +35,16 @@ function sparaState() {
       STORAGE_KEY,
       JSON.stringify({
         brott: state.brott, golvProcent: state.golvProcent, vikter: state.vikter,
-        modell: state.modell, alderVidBrott: state.alderVidBrott, nextInstId,
+        modell: state.modell, alderVidBrott: state.alderVidBrott, nextInstId, version: 2,
       })
     );
   } catch (e) {
     // localStorage kan vara blockerat (privat läge m.m.) - inte kritiskt, hoppa bara över.
   }
+}
+
+function begransaGolv(procent) {
+  return Math.min(50, Math.max(1, procent));
 }
 
 function laddaSparadState() {
@@ -46,8 +53,15 @@ function laddaSparadState() {
     if (!raw) return;
     const sparat = JSON.parse(raw);
     if (Array.isArray(sparat.brott)) state.brott = sparat.brott;
-    if (typeof sparat.golvProcent === 'number') state.golvProcent = sparat.golvProcent;
-    if (Array.isArray(sparat.vikter)) state.vikter = sparat.vikter;
+    if (typeof sparat.golvProcent === 'number') state.golvProcent = begransaGolv(sparat.golvProcent);
+    if (Array.isArray(sparat.vikter)) {
+      // Före version 2 sparades även de automatiska vikterna som tal. De ska följa golvet
+      // och räknas därför om till null - bara vikter användaren själv ändrat behålls.
+      state.vikter = sparat.vikter.map((v, i) => {
+        const automatisk = sparat.version !== 2 && v === Math.max(sparat.golvProcent, Math.pow(0.5, i) * 100);
+        return typeof v === 'number' && !automatisk ? v : null;
+      });
+    }
     if (sparat.modell === 'halvering' || sparat.modell === 'andelsmodell') state.modell = sparat.modell;
     if (typeof sparat.alderVidBrott === 'number') state.alderVidBrott = sparat.alderVidBrott;
     if (typeof sparat.nextInstId === 'number') nextInstId = sparat.nextInstId;
@@ -70,6 +84,8 @@ async function init() {
   state.straffskalor = skalorResp.straffskalor;
   state.takAllmantManader = skalorResp.tak_allmant_manader;
   state.allmantGolvManader = skalorResp.allmant_golv_manader;
+  state.brott = giltigaBrott(state.brott, state.straffskalor);
+  nextInstId = Math.max(nextInstId, ...state.brott.map((b) => b.instId + 1));
 
   renderStraffskalorFakta();
   fyllBrottstypDropdown();
@@ -78,9 +94,11 @@ async function init() {
   const golvInput = document.getElementById('golv-procent');
   golvInput.value = state.golvProcent;
   golvInput.addEventListener('input', (e) => {
-    state.golvProcent = Math.max(0.5, Number(e.target.value) || 0);
+    if (e.target.value === '') return; // mitt i en ändring - behåll senaste golvet
+    state.golvProcent = begransaGolv(Number(e.target.value));
     rakenOmOchRendera();
   });
+  golvInput.addEventListener('change', () => { golvInput.value = state.golvProcent; });
 
   const modellVal = document.getElementById('modell-val');
   modellVal.value = state.modell;
@@ -150,9 +168,10 @@ function fyllBrottstypDropdown() {
   sokInput.addEventListener('focus', () => {
     sokInput.select();
   });
+  // Fältet innehåller redan namnet på det valda brottet. Därför visas hela listan när den
+  // öppnas - filtreras den på det namnet syns bara det brott som redan är valt.
   sokInput.addEventListener('click', () => {
-    renderBrottstypLista(sokInput.value);
-    oppnaBrottstypLista();
+    if (lista.hidden) visaHelaBrottstypListan();
   });
   sokInput.addEventListener('input', () => {
     renderBrottstypLista(sokInput.value);
@@ -223,6 +242,14 @@ function oppnaBrottstypLista() {
   document.getElementById('brottstyp-sok').setAttribute('aria-expanded', 'true');
 }
 
+function visaHelaBrottstypListan() {
+  renderBrottstypLista('');
+  oppnaBrottstypLista();
+  const lista = document.getElementById('brottstyp-lista');
+  const vald = lista.querySelector('[aria-selected="true"]');
+  if (vald) lista.scrollTop = vald.offsetTop - lista.clientHeight / 2;
+}
+
 function stangBrottstypLista() {
   document.getElementById('brottstyp-lista').hidden = true;
   document.getElementById('brottstyp-sok').setAttribute('aria-expanded', 'false');
@@ -234,6 +261,7 @@ function valjBrottstyp(id) {
   document.getElementById('brottstyp').value = id;
   const skala = skalaFor(state.straffskalor, id);
   document.getElementById('brottstyp-sok').value = skala ? skala.namn : '';
+  stangBrottstypLista();
   uppdateraSkalaHint();
 }
 
@@ -243,18 +271,22 @@ function hanteraBrottstypTangent(e) {
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     if (lista.hidden) {
-      renderBrottstypLista(document.getElementById('brottstyp-sok').value);
-      oppnaBrottstypLista();
+      visaHelaBrottstypListan();
       return;
     }
     brottstypAktivIndex = Math.min(brottstypAktivIndex + 1, alternativ.length - 1);
     markeraAktivtBrottstypAlternativ(alternativ);
   } else if (e.key === 'ArrowUp') {
     e.preventDefault();
+    if (lista.hidden) {
+      visaHelaBrottstypListan();
+      return;
+    }
     brottstypAktivIndex = Math.max(brottstypAktivIndex - 1, 0);
     markeraAktivtBrottstypAlternativ(alternativ);
   } else if (e.key === 'Enter') {
     e.preventDefault();
+    if (lista.hidden) return;
     if (brottstypAktivIndex >= 0 && alternativ[brottstypAktivIndex]) {
       valjBrottstyp(alternativ[brottstypAktivIndex].dataset.id);
       document.getElementById('brottstyp-sok').blur();
@@ -288,6 +320,11 @@ function arForeReform() {
   return document.getElementById('brottsdatum').value === 'aldre';
 }
 
+function datumText(b) {
+  if (b.foreReform) return ' · före 1 aug 2026';
+  return b.foreUngdomsreform ? ' · 1 aug–9 sep 2026' : '';
+}
+
 function uppdateraSkalaHint() {
   const typId = document.getElementById('brottstyp').value;
   const skala = skalaForBrott(state.straffskalor, { typId, foreReform: arForeReform() });
@@ -297,10 +334,11 @@ function uppdateraSkalaHint() {
     hint.textContent = `Tillåtet intervall: ${String(skala.min_manader).replace('.', ',')}–${skala.max_manader} månader`;
     input.min = skala.min_manader;
     input.max = skala.max_manader;
+    // Ett felmeddelande från den förra brottstypen får inte ligga kvar och spärra formuläret.
+    input.setCustomValidity('');
     if (!input.value || input.value === forifylltStraffvarde) {
       input.value = skala.min_manader;
       forifylltStraffvarde = input.value;
-      input.setCustomValidity('');
     }
   }
 }
@@ -344,7 +382,8 @@ function bindForm() {
     let manader = Number(input.value);
     if (Number.isNaN(manader)) return;
     manader = Math.min(skala.max_manader, Math.max(skala.min_manader, manader));
-    state.brott.push({ instId: nextInstId++, typId, manader, foreReform });
+    const foreUngdomsreform = document.getElementById('brottsdatum').value !== 'ny';
+    state.brott.push({ instId: nextInstId++, typId, manader, foreReform, foreUngdomsreform });
     input.value = '';
     rakenOmOchRendera();
     // Flytta fokus tillbaka till brottstyp-sökningen, redo för nästa brott - annars
@@ -395,7 +434,9 @@ function renderModellVal() {
     ? 'Enligt SOU 2023:1 (s. 130), som beskriver detta som redan etablerad domstolspraxis: ' +
       'hälften av varje ytterligare brotts straffvärde läggs till om det svåraste brottets ' +
       'straffvärde är högst 1 år 6 månader, annars en tredjedel. Vikterna går inte att ' +
-      'justera för hand i detta läge - de följer regeln automatiskt.'
+      'justera för hand i detta läge - de följer regeln automatiskt. Tänk på gränsen vid 18 ' +
+      'månader: när det svåraste brottet passerar den minskar tillägget för de andra brotten, ' +
+      'så summan kan bli lägre trots att ett brott är grövre.'
     : 'Vikterna är en förenklad illustration, inte en lagfäst formel – justera fritt.';
 }
 
@@ -416,7 +457,7 @@ function renderBrottLista({ viktade }) {
     li.innerHTML = `
       <span><span class="brott-rank">${i + 1}</span>
         <span class="brott-namn">${skala.namn}</span>
-        <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})${b.foreReform ? ' · före 1 aug 2026' : ''}</span>
+        <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})${datumText(b)}</span>
         ${b.vikt < 1 ? `<span class="brott-meta"> · räknas med ${formatManader(b.viktatVarde)} (${Math.round(b.vikt * 100)} %)</span>` : ''}
       </span>
     `;
@@ -430,38 +471,49 @@ function renderBrottLista({ viktade }) {
 }
 
 function renderVikter() {
-  const container = document.getElementById('vikt-lista');
-  container.innerHTML = '';
   if (state.modell === 'andelsmodell') return; // vikterna styrs automatiskt i detta läge
+  const container = document.getElementById('vikt-lista');
   const antal = Math.max(state.brott.length, 1);
   document.getElementById('vikt-lista-summary').textContent =
     `Justera vikter manuellt (avancerat) — ${antal} brott`;
-  const golv = state.golvProcent;
-  while (state.vikter.length < antal) {
-    const i = state.vikter.length;
-    state.vikter.push(Math.max(golv, Math.pow(0.5, i) * 100));
-  }
+  while (state.vikter.length < antal) state.vikter.push(null);
   state.vikter.length = antal;
 
-  for (let i = 0; i < antal; i++) {
-    const item = document.createElement('div');
-    item.className = 'vikt-item';
-    const label = document.createElement('label');
-    label.textContent = `Brott #${i + 1}`;
-    const input = document.createElement('input');
-    input.type = 'number';
-    input.min = '0';
-    input.max = '100';
-    input.step = '0.5';
-    input.value = Math.round(state.vikter[i] * 10) / 10;
-    input.addEventListener('input', (e) => {
-      state.vikter[i] = Math.max(state.golvProcent, Number(e.target.value) || 0);
-      rakenOmOchRendera();
-    });
-    item.appendChild(label);
-    item.appendChild(input);
-    container.appendChild(item);
+  // Fälten byggs bara om när antalet ändras. Annars försvinner fokus efter varje siffra.
+  if (container.children.length !== antal) {
+    container.innerHTML = '';
+    for (let i = 0; i < antal; i++) container.appendChild(byggViktfalt(i));
   }
+  container.querySelectorAll('input').forEach((input, i) => {
+    if (input !== document.activeElement) input.value = visadVikt(i);
+  });
+}
+
+function visadVikt(i) {
+  return Math.round(viktProcent(i, state.vikter[i], state.golvProcent) * 10) / 10;
+}
+
+function byggViktfalt(i) {
+  const item = document.createElement('div');
+  item.className = 'vikt-item';
+  const label = document.createElement('label');
+  label.textContent = `Brott #${i + 1}`;
+  label.htmlFor = `vikt-${i}`;
+  const input = document.createElement('input');
+  input.id = `vikt-${i}`;
+  input.type = 'number';
+  input.min = '0';
+  input.max = '100';
+  input.step = '0.5';
+  input.addEventListener('input', () => {
+    // Tomt fält = tillbaka till automatisk vikt.
+    state.vikter[i] = input.value === '' ? null : Math.min(100, Math.max(0, Number(input.value)));
+    rakenOmOchRendera();
+  });
+  input.addEventListener('change', () => { input.value = visadVikt(i); });
+  item.appendChild(label);
+  item.appendChild(input);
+  return item;
 }
 
 function renderTrappa(res) {
@@ -478,9 +530,9 @@ function renderTrappa(res) {
     stapel.className = 'trappa-stapel';
     const hojdProcentUrsprung = (b.manader / maxVarde) * 100;
     stapel.style.height = `${Math.max(hojdProcentUrsprung, 6)}%`;
-    stapel.title = `${skala.namn}: ${formatManader(b.manader)} × ${Math.round(b.vikt * 1000) / 10}% = ${formatManader(b.viktatVarde)}`;
+    stapel.title = `${skala.namn}: ${formatManader(b.manader)} × ${formatTal(b.vikt * 100)} % = ${formatManader(b.viktatVarde)}`;
     stapel.innerHTML = `
-      <span>${Math.round(b.vikt * 1000) / 10}%</span>
+      <span>${formatTal(b.vikt * 100)} %</span>
       <span class="stapel-label">#${i + 1} ${formatManader(b.viktatVarde)}</span>
     `;
     container.appendChild(stapel);
@@ -510,16 +562,36 @@ function renderResultat(res) {
   // Ungdomsreduktionen (29 kap. 7 § BrB) visas bara som en extra rad när den faktiskt slår
   // till (ålder ifylld och under 18, sedan SFS 2026:1528) - annars är faktorn 1 och raden
   // vore bara brus.
-  const ungdomsRad = res.ungdomsfraktion !== 1
+  const visaUngdomsRad = res.ungdomsfraktion !== 1 && res.ejStraffbara.length === 0;
+  const ungdomsRad = visaUngdomsRad
     ? `<div class="resultat-rad highlight ungdom">
         <span class="label">e) Straffmätningsvärde efter ungdomsreduktion (29 kap. 7 § BrB,
-          ${res.alderVidBrott} år vid gärningstillfället — faktor ${Math.round(res.ungdomsfraktion * 100)}%)</span>
+          ${res.alderVidBrott} år vid gärningstillfället — faktor ${Math.round(res.ungdomsfraktion * 100)} %)</span>
         <span class="varde">${formatManader(res.straffmatningsvarde)}</span>
       </div>`
     : '';
+  const bara14 = res.alderVidBrott >= 14;
+  const alderNotis = res.ejStraffbara.length > 0
+    ? `<p class="resultat-notis-golv"><strong>Observera:</strong> ${bara14
+        ? `en 14-åring kan inte dömas till påföljd för ${[...new Set(res.ejStraffbara.map((b) =>
+            skalaFor(state.straffskalor, b.typId).namn.toLowerCase() + datumText(b)))].join(', ')}. 14 år räcker bara
+          för brott med minst 4 års fängelse i straffskalan, begångna från den 10 september 2026
+          (1 kap. 6 § BrB). Ta bort de andra brotten för att se rätt resultat.`
+        : 'den som var under 14 år vid brottet kan inte dömas till påföljd (1 kap. 6 § BrB). Resultatet ovan gäller en vuxen.'}</p>`
+    : '';
+  const botesNotis = res.golvManader === 0 && res.justeratResultat < state.allmantGolvManader
+    ? `<p class="resultat-notis-golv"><strong>Bötesnivå:</strong> straffvärdet är under en månad. Fängelse kan inte
+        dömas ut på kortare tid än så, så det motsvarar böter.</p>`
+    : '';
+  // Skrivs ut bara när schablonen sannolikt är för mild: prop. 2025/26:293 s. 268.
+  const grovtBrottNotis = visaUngdomsRad && res.sorterade.some((b) => skalaForBrott(state.straffskalor, b).max_manader >= 144)
+    ? `<p class="resultat-notis-golv"><strong>Observera:</strong> för brott med minst 12 års fängelse som maxstraff ska
+        ungdomsreduktionen ofta vara mindre än schablonen. Straffet kan därför bli längre än rad e visar.</p>`
+    : '';
   // SFS 2026:1528 (10 sep 2026) skärpte ungdomsreduktionen. För äldre brott gäller den
   // mildare, tidigare ordningen, som appen inte räknar på.
-  const ungdomsNotis = res.alderVidBrott != null && res.alderVidBrott < 21 && res.sorterade.some((b) => b.foreReform)
+  const ungdomsNotis = res.alderVidBrott != null && res.alderVidBrott >= 15 && res.alderVidBrott < 21
+    && res.sorterade.some((b) => b.foreReform || b.foreUngdomsreform)
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> ungdomsreduktionen räknas här enbart enligt
         reglerna från 10 september 2026. För brott begångna dessförinnan ska normalt de äldre, mildare
         reglerna användas (reduktion upp till 21 år) – räkna den delen manuellt.</p>`
@@ -536,21 +608,24 @@ function renderResultat(res) {
     <div class="resultat-rad warn">
       <span class="label">c) Tak enligt 26 kap. 2 § BrB (${res.takRegel === 'aldre'
         ? 'äldre lydelse: svåraste maxstraffet plus 1, 2 eller 4 år'
-        : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, golv ${formatManader(res.golvManader)}
+        : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, ${res.golvManader > 0 ? `golv ${formatManader(res.golvManader)}` : 'inget golv eftersom böter ingår i skalan'}
         (svåraste brott: ${res.svarasteTyp ? res.svarasteTyp.namn : '–'})</span>
       <span class="varde">${formatManader(res.justeratResultat)}</span>
     </div>
     <div class="resultat-rad highlight">
       <span class="label">d) Mängdrabatt (ren kumulation → justerat resultat)</span>
-      <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1)}%)</span>
+      <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1).replace('.', ',')} %)</span>
     </div>
     ${ungdomsRad}
+    ${botesNotis}
+    ${alderNotis}
     ${ungdomsNotis}
+    ${grovtBrottNotis}
     ${golvNotis}
     <p class="resultat-not">Justerat resultat = ${modellLabelGenitiv} summa, begränsat till intervallet [golv, tak].
       Mängdrabatten (d) är a) minus c) räknat på de avrundade talen ovan, så att siffrorna går ihop
       vid kontrollräkning. Förenklad modell — den faktiska straffmätningen görs av domstolen utifrån
-      samtliga omständigheter i det enskilda fallet.${res.ungdomsfraktion !== 1
+      samtliga omständigheter i det enskilda fallet.${visaUngdomsRad
         ? ' Ungdomsreduktionen (e) är en vägledande praxis-skala, inte en lagfäst tabell — det enskilda fallet kan motivera avvikelse.'
         : ''}</p>
   `;
@@ -740,7 +815,11 @@ async function laddaForklaringar() {
   }
 }
 
-init();
+init().catch((e) => {
+  console.error(e);
+  document.getElementById('resultat').innerHTML =
+    '<p class="tom-lista">Kalkylatorn kunde inte laddas. Kontrollera anslutningen och ladda om sidan.</p>';
+});
 
 // Litet felsökningsfönster för manuell testning i webbläsarkonsolen - type="module" gör att
 // dessa symboler annars inte skulle vara nåbara utanför modulen.

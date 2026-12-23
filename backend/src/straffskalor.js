@@ -484,7 +484,3 @@ export const STRAFFSKALOR = [
 // golvet i 26 kap. 1 § BrB - fängelse på viss tid får inte understiga en månad.
 export const TAK_ALLMANT_MANADER = 216; // 18 år
 export const ALLMANT_GOLV_MANADER = 1; // 26 kap. 1 § BrB
-
-export function takManader(summaMaxManader, svarasteMaxManader) {
-  return Math.min(summaMaxManader, svarasteMaxManader * 2, TAK_ALLMANT_MANADER);
-}

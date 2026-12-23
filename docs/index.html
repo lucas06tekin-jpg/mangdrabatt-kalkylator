@@ -41,7 +41,8 @@
       <div class="field field-bred">
         <label for="brottsdatum">Brottet begånget</label>
         <select id="brottsdatum">
-          <option value="ny">1 augusti 2026 eller senare</option>
+          <option value="ny">10 september 2026 eller senare</option>
+          <option value="mellan">1 augusti–9 september 2026</option>
           <option value="aldre">Före 1 augusti 2026 (äldre straffskala)</option>
         </select>
         <span class="field-hint">Väljs per brott. Ange alltid brottets fulla straffvärde – appen drar av mängdrabatten själv. De äldre skalorna gäller brott från 1 juli 2023 –
@@ -115,7 +116,7 @@
 
     <div class="model-controls">
       <label for="alder-brott">Ålder vid brottstillfället (frivilligt)</label>
-      <input type="number" id="alder-brott" min="15" max="100" step="1" placeholder="t.ex. 16">
+      <input type="number" id="alder-brott" min="14" max="100" step="1" placeholder="t.ex. 16">
     </div>
     <p class="panel-note">Under 18 år vid gärningstillfället ska
       straffet enligt 29 kap. 7 § BrB sättas lägre än brottets straffvärde annars motiverar.
@@ -123,7 +124,8 @@
       2026:1528, i kraft 10 sep 2026) – ungdomsreduktionen för 18-20-åringar är helt
       avskaffad genom samma reform. Eftersom lagen är mycket ny finns ännu ingen fastställd
       domstolspraxis som bekräftar de exakta kvottalen. Lämna fältet tomt för att bortse
-      från ungdomsreduktionen helt.</p>
+      från ungdomsreduktionen helt. En 14-åring kan bara dömas för brott med minst 4 års fängelse i
+      straffskalan (1 kap. 6 § BrB).</p>
 
     <details id="vikt-lista-details" class="bakgrund-details">
       <summary id="vikt-lista-summary">Justera vikter manuellt (avancerat)</summary>

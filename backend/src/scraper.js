@@ -11,6 +11,8 @@
 // att User-agent: * tillåts. Den här scrapern rör därför ALDRIG lawline.se automatiskt -
 // se hanteringen av FORKLARANDE_KALLOR nedan.
 
+import { pathToFileURL } from "node:url";
+
 import {
   getDb,
   upsertReferensdom,
@@ -180,6 +182,6 @@ export async function uppdateraCache() {
   return resultat;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   uppdateraCache().then((r) => console.log(JSON.stringify(r, null, 2)));
 }

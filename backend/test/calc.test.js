@@ -9,17 +9,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion } from "../../docs/calc.js";
+import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent } from "../../docs/calc.js";
 
 const ANDELSMODELL = "andelsmodell";
 
 const STRAFFSKALOR = [
   { id: "ringa_stold", namn: "Ringa stöld", paragraf: "8 kap. 2 § BrB", min_manader: 0, max_manader: 6 },
-  { id: "stold", namn: "Stöld", paragraf: "8 kap. 1 § BrB", min_manader: 0, max_manader: 24 },
+  { id: "stold", namn: "Stöld", paragraf: "8 kap. 1 § BrB", min_manader: 1, max_manader: 24, aldre: { min_manader: 0.5 } },
   { id: "grov_stold", namn: "Grov stöld", paragraf: "8 kap. 4 § BrB", min_manader: 12, max_manader: 72 },
   { id: "inbrottsstold", namn: "Inbrottsstöld", paragraf: "8 kap. 4 a § BrB", min_manader: 12, max_manader: 72 },
   { id: "ringa_bedrageri", namn: "Ringa bedrägeri", paragraf: "9 kap. 2 § BrB", min_manader: 0, max_manader: 6 },
-  { id: "bedrageri", namn: "Bedrägeri", paragraf: "9 kap. 1 § BrB", min_manader: 0, max_manader: 24 },
+  { id: "bedrageri", namn: "Bedrägeri", paragraf: "9 kap. 1 § BrB", min_manader: 1, max_manader: 24, aldre: { min_manader: 0.5 } },
   { id: "grovt_bedrageri", namn: "Grovt bedrägeri", paragraf: "9 kap. 3 § BrB", min_manader: 12, max_manader: 72 },
 ];
 const TAK_ALLMANT = 216;
@@ -142,8 +142,8 @@ test("berakna: taket enligt 26 kap. 2 § BrB (dubblerat maxstraff) klipper resul
 
 test("berakna: golvet (1 månad, 26 kap. 1 § BrB) höjer ett artificiellt lågt viktat resultat", () => {
   const res = berakning({
-    brott: [brott("ringa_stold", 0.5)],
-    vikter: [50], // ovanligt låg vikt för ett enda brott, satt manuellt för att pröva golvet
+    brott: [brott("stold", 1)],
+    vikter: [25], // ovanligt låg vikt för ett enda brott, satt manuellt för att pröva golvet
   });
   assert.equal(res.halveringssumma, 0.25);
   assert.equal(res.golvManader, 1);
@@ -169,7 +169,58 @@ test("ungdomsfraktion: 18 år eller äldre ger ingen reduktion (ungdomsreduktion
   assert.equal(ungdomsfraktion(35), 1);
 });
 
-test("ungdomsfraktion: 15-17 år följer författningskommentarens kvotdelar (29 kap. 7 § BrB efter SFS 2026:1528)", () => {
+test("berakna: bötesbrott höjs inte till en månads fängelse av golvet", () => {
+  for (const foreReform of [false, true]) {
+    const noll = berakning({ brott: [{ ...brott("ringa_stold", 0), foreReform }] });
+    assert.deepEqual([noll.justeratResultat, noll.mangdrabattManader, noll.golvManader], [0, 0, 0]);
+  }
+  const lagt = berakning({ brott: [brott("ringa_stold", 0.5, 1), brott("ringa_bedrageri", 0, 2)] });
+  assert.equal(lagt.justeratResultat, 0.5);
+  // Ett brott utan böter i skalan räcker för att golvet ska gälla.
+  assert.equal(berakning({ brott: [brott("ringa_stold", 0.5, 1), brott("stold", 1, 2)] }).golvManader, 1);
+});
+
+test("viktProcent: automatiska vikter följer golvet, egna vikter hålls mellan golvet och 100", () => {
+  assert.deepEqual([0, 1, 2, 3].map((i) => viktProcent(i, null, 3)), [100, 50, 25, 12.5]);
+  assert.deepEqual([0, 1, 2, 3].map((i) => viktProcent(i, undefined, 40)), [100, 50, 40, 40]);
+  assert.equal(viktProcent(1, 500, 3), 100);
+  assert.equal(viktProcent(1, 0, 3), 3);
+  assert.equal(viktProcent(1, 70, 3), 70);
+});
+
+test("berakna: ändrat golv per brott slår igenom på redan tillagda brott", () => {
+  const fyra = [1, 2, 3, 4].map((i) => brott("stold", 10, i));
+  const vikter = [null, null, null, null];
+  assert.equal(berakning({ brott: fyra, vikter }).halveringssumma, 18.75);
+  assert.equal(berakning({ brott: fyra, vikter, golvProcent: 40 }).halveringssumma, 23);
+});
+
+test("giltigaBrott: okända brottstyper och trasiga värden sorteras bort, värden utanför skalan begränsas", () => {
+  const sparade = [brott("borttagen_typ", 10, 1), brott("stold", 99, 2), brott("grov_stold", 12, 3), brott("stold", null, 4), null];
+  const kvar = giltigaBrott(sparade, STRAFFSKALOR);
+  assert.deepEqual(kvar.map((b) => [b.instId, b.manader]), [[2, 24], [3, 12]]);
+  assert.doesNotThrow(() => berakning({ brott: kvar }));
+});
+
+test("formatManader: svenskt decimalkomma", () => {
+  assert.equal(formatManader(41.75), "41,8 mån");
+  assert.equal(formatManader(12), "12 mån");
+});
+
+test("berakna: 14-åringar kan bara dömas för brott med minst 4 års fängelse från 10 sep 2026", () => {
+  const skalor = [...STRAFFSKALOR, { id: "grovt_ran", namn: "Grovt rån", min_manader: 60, max_manader: 120 }];
+  const rakna = (alderVidBrott, ...b) => berakning({ straffskalor: skalor, brott: b, alderVidBrott });
+  const ran = brott("grovt_ran", 60, 1);
+  assert.deepEqual([rakna(14, ran).straffmatningsvarde, rakna(14, ran).ejStraffbara.length], [12, 0]);
+  assert.deepEqual(rakna(14, ran, brott("stold", 5, 2)).ejStraffbara.map((b) => b.typId), ["stold"]);
+  assert.equal(rakna(14, { ...ran, foreUngdomsreform: true }).ejStraffbara.length, 1);
+  assert.equal(rakna(13, ran).ejStraffbara.length, 1);
+  assert.equal(rakna(15, brott("stold", 5)).ejStraffbara.length, 0);
+  assert.equal(rakna(null, brott("stold", 5)).ejStraffbara.length, 0);
+});
+
+test("ungdomsfraktion: 14-17 år följer författningskommentarens kvotdelar (29 kap. 7 § BrB efter SFS 2026:1528)", () => {
+  assert.equal(ungdomsfraktion(14), 1 / 5);
   assert.equal(ungdomsfraktion(15), 2 / 5);
   assert.equal(ungdomsfraktion(16), 3 / 5);
   assert.equal(ungdomsfraktion(17), 4 / 5);

@@ -1,8 +1,10 @@
 # Mängdrabatt-kalkylator för förmögenhetsbrott
 
 Ett lokalt körande verktyg som uppskattar det samlade straffvärdet vid flerfaldig
-förmögenhetsbrottslighet (för närvarande stöld, bedrägeri och häleri) enligt en
-förenklad, icke lagfäst modell av asperationsprincipen.
+förmögenhetsbrottslighet enligt en förenklad, icke lagfäst modell av
+asperationsprincipen. Utöver förmögenhetsbrotten (stöld, bedrägeri, häleri, rån,
+utpressning, ocker, olovligt förfogande och trolöshet mot huvudman) finns misshandel,
+olaga hot och narkotikabrott.
 
 **Detta är ett uppskattningsverktyg, inte en förutsägelse av domstolens utfall.** Se
 disclaimern i appen.
@@ -498,7 +500,9 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
 - **Viktningen - två väljarbara lägen** (väljare i panel 2, `docs/calc.js`s
   `berakna({ modell })`-parameter):
   - **Halveringsmodell** (standard): brott 1 = 100 %, brott 2 = 50 %, brott 3 = 25 % osv.,
-    med ett redigerbart golv per brott (default 3 %). Vikterna kan justeras fritt i appen.
+    med ett redigerbart golv per brott (default 3 %, 1-50). Vikterna kan justeras i appen upp
+    till 100 %. En vikt som inte ändrats för hand följer golvet, och ett tömt fält går
+    tillbaka till automatisk vikt.
   - **Andelsmodell (SOU 2023:1)**: brott 1 = 100 %, alla ytterligare brott får samma
     fasta andel - 50 % om det svåraste brottets straffvärde är högst 1 år 6 månader
     (18 månader), annars en tredjedel. Vikterna går inte att justera för hand i detta
@@ -508,7 +512,8 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
 - **Tak/golv enligt 26 kap. 2 § BrB**, i lydelsen efter SFS 2026:1318 (prop. 2025/26:218),
   i kraft sedan den 1 augusti 2026: taket är det svåraste maximistraffet bland de ingående
   brotten, dubblerat, men aldrig mer än summan av maximistraffen och aldrig mer än 18 år.
-  Golvet är det allmänna golvet på 1 månad enligt 26 kap. 1 § BrB – den äldre regeln om att
+  Golvet är det allmänna golvet på 1 månad enligt 26 kap. 1 § BrB (gäller inte när alla brott
+  har böter i skalan, eftersom straffet då kan stanna vid böter) – den äldre regeln om att
   straffet inte fick underskrida det strängaste minimistraffet bland brotten avskaffades i
   samma reform. (Innan denna kontroll byggdes verifierades lagtexten mot den promulgerade
   SFS-texten, inte bara mot allmän kunskap om äldre rätt – se `backend/src/straffskalor.js`.)
@@ -906,6 +911,24 @@ Alla rättsfall på lagen.nu för åren (456 stycken, varav 102 brottmål) jämf
 ### HD:s domar 2005-2009 kontrollerade (2026-12-23)
 
 Alla rättsfall på lagen.nu för åren (521 stycken, varav 128 brottmål) jämfördes med databasen. Åtta fanns redan. Tillagda: 21 referensdomar och fyra principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
+### Kodgranskning (2026-12-23)
+
+All kod gicks igenom. Rättat, med tester för beräkningsfelen:
+
+- Bötesbrott höjdes till en månads fängelse av golvet.
+- 14-åringar räknades som vuxna. Sedan den 10 september 2026 kan de dömas för brott med minst
+  4 års fängelse i skalan (1 kap. 6 § BrB), med en femtedel som riktmärke (prop. 2025/26:293
+  s. 267). För övriga brott, och för den som är yngre, visas i stället en varning.
+- Brottsdatumet har ett tredje val, 1 augusti-9 september 2026, eftersom de äldre
+  ungdomsreglerna gäller då. Appen varnar men räknar inte på de äldre reglerna.
+- Vikter över 100 % godtogs, och ett ändrat golv per brott påverkade inte tillagda brott.
+- Ett gammalt felmeddelande spärrade formuläret efter byte av brottstyp, viktfälten tappade
+  fokus, och brottstypslistan visade bara det redan valda brottet.
+- Sparade brott med en brottstyp som inte finns längre stoppade beräkningen.
+- `npm run export-static` och `npm run refresh-cache` gjorde ingenting på Windows. Exporten
+  avbryts nu också om `cache.db` är äldre än `seedSources.js`, så att den inte skriver över
+  nyare domar.
 
 ## Testa
 

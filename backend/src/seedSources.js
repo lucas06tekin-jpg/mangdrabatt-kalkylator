@@ -3,8 +3,8 @@
 // Kategori A (REFERENSDOMAR): varje post är kontrollerad genom att den faktiska domstexten
 // (via lagen.nu) eller ett officiellt pressmeddelande (domstol.se) har lästs innan den lades
 // till här. Sammanfattningarna är egenformulerade - inga citat ur domarna.
-// autoUppdateras=true innebär att scraper.js periodiskt kontrollerar att URL:en fortfarande
-// svarar (lagen.nu och domstol.se tillåter detta enligt deras robots.txt).
+// scraper.js kontrollerar varje vecka att URL:en fortfarande svarar (lagen.nu och domstol.se
+// tillåter detta enligt deras robots.txt).
 // Ett enda undantag: verifieringsstatus "manuell_nyhetsartikel" markerar en post där varken
 // domstexten eller ett domstolspressmeddelande gick att hitta/läsa - bara en lokaltidnings
 // referat, utan målnummer. Används bara för brottstyper där ingen bättre källa hittats
@@ -12,7 +12,7 @@
 //
 // Kategori B (FÖRKLARANDE KÄLLOR): Lawline-artiklar. VIKTIGT: lawline.se/robots.txt nekar
 // uttryckligen "ClaudeBot" (även om User-agent: * tillåter allt). Dessa poster är därför
-// manuellt granskade en gång och auto_uppdateras=false - scraper.js rör aldrig lawline.se.
+// manuellt granskade en gång - scraper.js rör aldrig lawline.se.
 // Om innehållet behöver verifieras på nytt måste det göras manuellt av en människa.
 
 export const REFERENSDOMAR = [
@@ -35,7 +35,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2016 s. 1143",
@@ -54,7 +53,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2015:26",
@@ -72,7 +70,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2006:49",
@@ -92,7 +89,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "grov_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2019 s. 951",
@@ -110,7 +106,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_stold", "stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025:67",
@@ -128,7 +123,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_stold", "stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2021:17",
@@ -147,7 +141,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["inbrottsstold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2024:2",
@@ -167,7 +160,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "grov_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 524",
@@ -188,7 +180,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_stold", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 1998:101",
@@ -208,7 +199,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 970",
@@ -228,7 +218,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 1993:201",
@@ -249,7 +238,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["bedrageri", "grovt_bedrageri", "haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "Svea hovrätt B 8808-25",
@@ -269,7 +257,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     id: "RH 2021:25",
@@ -294,7 +281,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["haleri", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 1995:249",
@@ -312,7 +298,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 1993:130",
@@ -332,7 +317,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1994 s. 732",
@@ -351,7 +335,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2006:31",
@@ -370,7 +353,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025:12",
@@ -391,7 +373,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "grov_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 300",
@@ -413,7 +394,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_utpressning"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2018:44",
@@ -433,7 +413,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["utpressning"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     // Ett av de tydligaste flerfaldighetsexemplen i hela databasen: hovrätten dömde
@@ -459,7 +438,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_troloshet_mot_huvudman"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2020 s. 564",
@@ -480,7 +458,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grov_misshandel", "misshandel", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2003:11",
@@ -498,7 +475,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "ringa_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2011:9",
@@ -515,7 +491,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olaga_hot", "haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "Hovrätten över Skåne och Blekinge B 206-22",
@@ -538,7 +513,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_olaga_hot"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     id: "RH 2005:57",
@@ -558,7 +532,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "Hovrätten för Övre Norrland B 379-26",
@@ -579,7 +552,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grovt_narkotikabrott", "utpressning"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     id: "HD B 8157-25 (2026-05-08)",
@@ -603,7 +575,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott_forsaljning", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2005:6",
@@ -622,7 +593,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_ocker"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1986 s. 374",
@@ -642,7 +612,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["haleriforseelse"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "RH 2011:64",
@@ -663,7 +632,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2018 s. 767",
@@ -683,7 +651,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "grovt_ran"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1995 s. 430",
@@ -703,7 +670,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ocker"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1994 s. 480",
@@ -723,7 +689,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olovligt_forfogande"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 675",
@@ -745,7 +710,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "grovt_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 466",
@@ -768,7 +732,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_ran", "ran", "misshandel", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2000 s. 652",
@@ -788,7 +751,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["haleriforseelse"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     // Hittad via bredare websökning (bortom lagen.nu) efter att lagen.nu:s begreppsindex
@@ -819,7 +781,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["troloshet_mot_huvudman"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     // Hittad via bredare websökning (lokaltidning, inte lagen.nu/domstol.se) efter att
@@ -847,7 +808,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["inbrottsstold", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_nyhetsartikel",
-    autoUppdateras: true,
   },
   {
     // Hittad via bredare websökning efter att en AI-sammanfattning av sökträffar (felaktigt)
@@ -871,7 +831,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "grov_misshandel", "olovligt_forfogande"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     id: "Stockholms tingsrätt B 2798-23",
@@ -890,7 +849,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["utpressning"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2013 s. 1130",
@@ -913,7 +871,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ocker", "grovt_ocker"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2013 s. 654",
@@ -932,7 +889,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_haleri", "haleri"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1990 s. 351",
@@ -949,7 +905,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_haleri", "haleri"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1985 s. 444",
@@ -969,7 +924,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold", "stold", "grovt_haleri", "haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2003 s. 295",
@@ -988,7 +942,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_utpressning"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1997 s. 507",
@@ -1006,7 +959,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["utpressning", "ran"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 73",
@@ -1026,7 +978,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel", "synnerligen_grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 89",
@@ -1045,7 +996,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grov_misshandel", "grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 139",
@@ -1062,7 +1012,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 1129",
@@ -1079,7 +1028,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_misshandel", "misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2024 s. 335",
@@ -1097,7 +1045,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olaga_hot", "grovt_olaga_hot", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2020 s. 510",
@@ -1115,7 +1062,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olaga_hot"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2008 s. 1010",
@@ -1135,7 +1081,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olaga_hot", "grovt_olaga_hot", "misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2002 s. 270",
@@ -1154,7 +1099,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_ran"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 814",
@@ -1173,7 +1117,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "synnerligen_grovt_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 528",
@@ -1191,7 +1134,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1981 s. 718",
@@ -1209,7 +1151,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ocker"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1996 s. 152",
@@ -1227,7 +1168,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["troloshet_mot_huvudman", "grov_troloshet_mot_huvudman"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2007 s. 973",
@@ -1245,7 +1185,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["bedrageri", "grovt_bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 560",
@@ -1262,7 +1201,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "grov_misshandel", "olaga_hot"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 510",
@@ -1280,7 +1218,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "grovt_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 535",
@@ -1298,7 +1235,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 357",
@@ -1316,7 +1252,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 650",
@@ -1335,7 +1270,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 849",
@@ -1352,7 +1286,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2008 s. 653",
@@ -1368,7 +1301,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 415",
@@ -1385,7 +1317,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 3",
@@ -1401,7 +1332,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2019 s. 1032",
@@ -1419,7 +1349,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 525",
@@ -1438,7 +1367,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2019 s. 553",
@@ -1456,7 +1384,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2016 s. 763",
@@ -1474,7 +1401,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grov_misshandel", "grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2018 s. 574",
@@ -1493,7 +1419,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel", "misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2013 s. 922",
@@ -1510,7 +1435,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025 s. 1408",
@@ -1527,7 +1451,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "ringa_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025 s. 530",
@@ -1544,7 +1467,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["olaga_hot"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 559",
@@ -1561,7 +1483,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 740",
@@ -1578,7 +1499,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 9",
@@ -1595,7 +1515,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "grov_stold", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2003 s. 121",
@@ -1612,7 +1531,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "grov_stold", "inbrottsstold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1981 s. 273",
@@ -1630,7 +1548,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "stold", "olaga_hot"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2008 s. 900",
@@ -1648,7 +1565,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "ringa_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 540",
@@ -1665,7 +1581,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 177",
@@ -1682,7 +1597,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1989 s. 810",
@@ -1699,7 +1613,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri", "bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2016 s. 39",
@@ -1715,7 +1628,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["bedrageri"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2024 s. 763",
@@ -1731,7 +1643,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri", "bedrageri"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2003 s. 414",
@@ -1747,7 +1658,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_troloshet_mot_huvudman", "troloshet_mot_huvudman"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 1984 s. 564",
@@ -1765,7 +1675,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "HD B 3736-25 (2026-11-04)",
@@ -1785,7 +1694,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_bedrageri", "bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025 s. 992",
@@ -1804,7 +1712,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_olaga_hot", "olaga_hot"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2025 s. 1203",
@@ -1823,7 +1730,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "ringa_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2020 s. 615",
@@ -1841,7 +1747,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "narkotikabrott_forsaljning", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2021 s. 1102",
@@ -1858,7 +1763,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2022 s. 656",
@@ -1877,7 +1781,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2022 s. 703",
@@ -1895,7 +1798,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["bedrageri", "grovt_bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2022 s. 1094",
@@ -1914,7 +1816,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 265",
@@ -1932,7 +1833,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 1086",
@@ -1949,7 +1849,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2023 s. 1118",
@@ -1968,7 +1867,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2024 s. 293",
@@ -1986,7 +1884,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2026 s. 117",
@@ -2005,7 +1902,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2026 s. 185",
@@ -2023,7 +1919,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2015 s. 386",
@@ -2042,7 +1937,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2015 s. 405",
@@ -2058,7 +1952,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2016 s. 279",
@@ -2078,7 +1971,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott", "narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2016 s. 719",
@@ -2096,7 +1988,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 45",
@@ -2114,7 +2005,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "narkotikabrott_forsaljning"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 531",
@@ -2133,7 +2023,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2017 s. 872",
@@ -2150,7 +2039,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2018 s. 150",
@@ -2169,7 +2057,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grovt_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2018 s. 591",
@@ -2186,7 +2073,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2018 s. 677",
@@ -2203,7 +2089,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2019 s. 492",
@@ -2222,7 +2107,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2019 s. 544",
@@ -2239,7 +2123,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "ringa_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2010 s. 485",
@@ -2257,7 +2140,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2010 s. 592",
@@ -2274,7 +2156,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 563",
@@ -2293,7 +2174,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2011 s. 799",
@@ -2313,7 +2193,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 16",
@@ -2330,7 +2209,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 45",
@@ -2348,7 +2226,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["synnerligen_grov_misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 70",
@@ -2366,7 +2243,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 115",
@@ -2384,7 +2260,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 144",
@@ -2403,7 +2278,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 614",
@@ -2421,7 +2295,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2012 s. 968",
@@ -2438,7 +2311,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel", "olaga_hot"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2013 s. 321",
@@ -2455,7 +2327,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2013 s. 1155",
@@ -2473,7 +2344,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2014 s. 415",
@@ -2489,7 +2359,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2014 s. 658",
@@ -2504,7 +2373,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 283",
@@ -2523,7 +2391,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 348",
@@ -2539,7 +2406,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 661",
@@ -2556,7 +2422,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 690",
@@ -2576,7 +2441,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel", "stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 712",
@@ -2594,7 +2458,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 833",
@@ -2611,7 +2474,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2005 s. 878",
@@ -2628,7 +2490,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 103",
@@ -2646,7 +2507,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["haleri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 375",
@@ -2663,7 +2523,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "ringa_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 388",
@@ -2681,7 +2540,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold", "inbrottsstold", "ringa_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 491",
@@ -2698,7 +2556,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 535",
@@ -2716,7 +2573,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_ran"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2006 s. 577",
@@ -2734,7 +2590,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_stold", "inbrottsstold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2007 s. 180",
@@ -2753,7 +2608,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grovt_bedrageri"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2007 s. 533",
@@ -2769,7 +2623,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["stold", "ringa_stold"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2007 s. 636",
@@ -2787,7 +2640,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2008 s. 626",
@@ -2804,7 +2656,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 34",
@@ -2822,7 +2673,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 121",
@@ -2840,7 +2690,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 485",
@@ -2861,7 +2710,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ran", "grovt_bedrageri", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
   {
     id: "NJA 2009 s. 586",
@@ -2877,7 +2725,6 @@ export const REFERENSDOMAR = [
     brottstyper: ["ringa_stold"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
-    autoUppdateras: true,
   },
 ];
 
