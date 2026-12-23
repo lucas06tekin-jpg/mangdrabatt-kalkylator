@@ -895,6 +895,10 @@ Alla rättsfall på lagen.nu för åren (497 stycken, varav 152 brottmål) jämf
 
 Varje post jämfördes med domens originaltext (för sju domar finns bara pressmeddelande eller nyhetsartikel). 38 texter ändrades, varav ungefär hälften innehöll sakfel. De allvarligaste: NJA 1986 s. 374 (HD friade, posten angav 60 dagsböter), NJA 2018 s. 767 (4 år, inte 4 år 8 månader, som var föredragandens förslag), RH 2006:49 (1 år 3 månader, inte 13 månader) och hovrättens dom B 379-26 (posten angav tingsrättens straff).
 
+### HD:s domar 2015-2019 kontrollerade (2026-12-23)
+
+Alla rättsfall på lagen.nu för åren (490 stycken, varav 128 brottmål) jämfördes med databasen. 16 fanns redan. Tillagda: tolv referensdomar och tre principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
 ## Testa
 
 ```bash

@@ -1,6 +1,42 @@
 {
   "forklarande_kallor": [
     {
+      "id": "nja-2016s540",
+      "kalla": "Högsta domstolen",
+      "titel": "Samband mellan olika brott (NJA 2016 s. 540)",
+      "kalla_url": "https://lagen.nu/dom/nja/2016s540",
+      "sammanfattning": "Nära samband mellan olika brott sänker det samlade straffvärdet. En man förmedlade hyresrätter olagligt (10 månader) och bokförde inte betalningarna (grovt bokföringsbrott, något över 6 månader). Eftersom brotten gällde samma transaktioner och låg nära i tid stannade det samlade straffvärdet vid 1 år. Straffet blev fängelse 10 månader på grund av näringsförbud och att lång tid hade gått.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:13:39.380Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2017s138",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Sjuttioåringen\" (NJA 2017 s. 138)",
+      "kalla_url": "https://lagen.nu/dom/nja/2017s138",
+      "sammanfattning": "Samma försvårande omständighet får inte räknas fullt ut två gånger. Om den är gemensam för flera brott ska det märkas när det samlade straffvärdet bestäms. En berusad man körde cirka två mil mot trafiken: grov vårdslöshet i trafik och grovt rattfylleri gav samlat fängelse 6 månader. Åldern, 70 år, sänkte inte ett så kort straff.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:13:39.380Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2018s456",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Hundsmugglingen\" (NJA 2018 s. 456)",
+      "kalla_url": "https://lagen.nu/dom/nja/2018s456",
+      "sammanfattning": "Räkneexempel från HD: tre likadana brott på minimistraffet. Tre insmugglingar av hundar från Serbien under tre månader var tre grova smugglingsbrott, inte ett, eftersom varje resa var en avgränsad händelse. Varje brott: 6 månader. Samlat: 9 månader. Straffet stannade vid hovrättens 6 månader, där även stöld ingick. Bara de tilltalade hade överklagat.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:13:39.380Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
       "id": "nja-2021s341",
       "kalla": "Högsta domstolen",
       "titel": "\"Ett eller två vapenbrott\" (NJA 2021 s. 341)",
