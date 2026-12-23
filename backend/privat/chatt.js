@@ -59,18 +59,18 @@ async function anropa(vag, data) {
   return svar;
 }
 
-const uppskatta = (text) => (text.length / 3 * 40 / 1e6 + (samtalsId ? 0.5 : 2.5));
+const kostnadText = (kronor) => (kronor < 1 ? 'under 1 kr' : `ca ${Math.round(kronor)} kr`);
 
 // Anonymiserar texten och visar den. Följdfrågor där inget behövde ändras skickas direkt.
 async function granska() {
   const fore = el('ai-text').value;
-  const { text, osakra } = await (await anropa('api/anonymisera', { text: fore, tidigare: skickat })).json();
+  const { text, osakra, kronor } = await (await anropa('api/anonymisera', { text: fore, tidigare: skickat, id: samtalsId })).json();
   const oandrad = text === fore && osakra.length === 0;
   el('ai-text').value = text;
   // Läses tillbaka ur rutan, eftersom webbläsaren kan ändra radbrytningar.
   granskad = el('ai-text').value;
   if (samtalsId && oandrad) return skicka();
-  status(`Läs igenom texten och ta bort allt som kan peka ut någon.${osakra.length > 0 ? ` Kan vara namn: ${osakra.join(', ')}.` : ''} Uppskattad kostnad: ca ${uppskatta(text).toFixed(0)} kr.`);
+  status(`Läs igenom texten och ta bort allt som kan peka ut någon.${osakra.length > 0 ? ` Kan vara namn: ${osakra.join(', ')}.` : ''} Uppskattad kostnad: ${kostnadText(kronor)}.`);
   el('ai-text').focus();
 }
 

@@ -13,6 +13,9 @@ const MAX_SAMTAL = 20;
 // Dollar per miljon tokens för MODELL (december 2026) och en ungefärlig växelkurs.
 const PRIS = { input: 4, cacheSkriv: 5, cacheLas: 0.2, output: 20 };
 const KRONOR_PER_DOLLAR = 10;
+// Till uppskattningen före sändning. Hellre lite för högt än för lågt.
+const TECKEN_PER_TOKEN = 2.5;
+const CACHETID_MS = 5 * 60 * 1000;
 
 const INSTRUKTION = `Du hjälper en svensk brottmålsadvokat att hitta relevanta avgöranden. Du får en anonymiserad beskrivning av ett fall och svarar utifrån databasen nedan, som innehåller sammanfattningar av domar och förklarande källor.
 
@@ -66,6 +69,18 @@ export function kostnadKronor(u) {
   return dollar * KRONOR_PER_DOLLAR;
 }
 
+// Uppskattar vad nästa fråga kostar. databas, historik och fraga anges i tecken. varm: databasen
+// ligger kvar i Anthropics cache sedan en fråga de senaste fem minuterna.
+export function uppskattaKronor({ databas, historik = 0, fraga, varm }) {
+  const tokens = (tecken) => tecken / TECKEN_PER_TOKEN;
+  return kostnadKronor({
+    input_tokens: 0,
+    cache_read_input_tokens: varm ? tokens(databas + historik) : 0,
+    cache_creation_input_tokens: tokens(varm ? fraga : databas + historik + fraga),
+    output_tokens: historik > 0 ? 2000 : 4000,
+  });
+}
+
 // Efter ett byte till reservmodellen får den första modellens tankeblock inte skickas tillbaka.
 export function tillHistorik(innehall) {
   const byte = innehall.findLastIndex((b) => b.type === "fallback");
@@ -89,6 +104,7 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
   // Samtalen ligger bara i minnet och försvinner när servern stängs.
   const samtal = new Map();
   let klient;
+  let senasteFraga = -Infinity;
 
   // Anropar skicka({ typ: "text" | "klar" | "fel", ... }) allt eftersom svaret kommer.
   async function fraga({ id, text, skicka, signal }) {
@@ -98,6 +114,7 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
       return;
     }
     const meddelanden = [...historik, { role: "user", content: text }];
+    const start = Date.now();
     try {
       klient ??= skapaKlient();
       const strom = klient.beta.messages.stream({
@@ -114,6 +131,7 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
       }, { signal });
       strom.on("text", (del) => skicka({ typ: "text", text: del }));
       const svar = await strom.finalMessage();
+      senasteFraga = start;
       if (svar.stop_reason === "refusal") {
         skicka({ typ: "fel", text: "AI:n avböjde att svara på frågan. Prova att formulera om den." });
         return;
@@ -133,5 +151,13 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
     }
   }
 
-  return { fraga, glom: (id) => samtal.delete(id) };
+  function uppskatta({ id, text }) {
+    const historik = (samtal.get(id) ?? []).flatMap((m) => (typeof m.content === "string" ? [m.content] : m.content.map((b) => b.text ?? "")));
+    return uppskattaKronor({
+      databas: INSTRUKTION.length + databas.text.length, historik: historik.join("").length, fraga: text.length,
+      varm: Date.now() - senasteFraga < CACHETID_MS,
+    });
+  }
+
+  return { fraga, uppskatta, glom: (id) => samtal.delete(id) };
 }

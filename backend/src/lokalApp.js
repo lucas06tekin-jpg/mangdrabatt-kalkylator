@@ -36,7 +36,8 @@ export function skapaApp(val) {
   app.post("/api/anonymisera", (req, res) => {
     if (typeof req.body?.text !== "string") return res.status(400).json({ fel: "Text saknas." });
     const tidigare = typeof req.body.tidigare === "string" ? req.body.tidigare : "";
-    res.json(anonymisera(req.body.text.replace(/\r\n?/g, "\n"), [], tidigare));
+    const svar = anonymisera(req.body.text.replace(/\r\n?/g, "\n"), [], tidigare);
+    res.json({ ...svar, kronor: chatt.uppskatta({ id: req.body.id, text: svar.text }) });
   });
   app.post("/api/chatt", async (req, res) => {
     const { id, text } = req.body ?? {};

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import http from "node:http";
 
 import Anthropic from "@anthropic-ai/sdk";
-import { kostnadKronor, lasDatabas, MODELL, okandaHanvisningar, tillHistorik } from "../src/chatt.js";
+import { kostnadKronor, lasDatabas, MODELL, okandaHanvisningar, tillHistorik, uppskattaKronor } from "../src/chatt.js";
 import { skapaApp } from "../src/lokalApp.js";
 import { tillHtml } from "../privat/format.js";
 import { nastaSteg } from "../privat/granskning.js";
@@ -15,6 +15,7 @@ import { escapaHtml } from "../../docs/calc.js";
 const anrop = [];
 let lage = { typ: "svar", text: "" };
 let bas;
+let ai;
 const servrar = [];
 
 const strom = (text, stop) => [
@@ -32,7 +33,7 @@ const strom = (text, stop) => [
 const lyssna = (s) => new Promise((klar) => { servrar.push(s); s.listen(0, "127.0.0.1", () => klar(`http://127.0.0.1:${s.address().port}`)); });
 
 before(async () => {
-  const ai = await lyssna(http.createServer((req, res) => {
+  ai = await lyssna(http.createServer((req, res) => {
     let kropp = "";
     req.on("data", (d) => { kropp += d; }).on("end", () => {
       anrop.push({ vag: req.url, beta: req.headers["anthropic-beta"], kropp: JSON.parse(kropp) });
@@ -137,4 +138,29 @@ test("nya namn i en redan granskad text får nya nummer", async () => {
   assert.equal(await anon({ text: forst }), forst);
   assert.equal(await anon({ text: `${forst} Anna Testberg såg det.` }), `${forst} [PERSON 3] såg det.`);
   assert.equal(await anon({ text: "Vad sa Anna Testberg?", tidigare: forst }), "Vad sa [PERSON 3]?");
+});
+
+test("uppskattaKronor: följer databasens storlek, textens längd och cachen", () => {
+  const k = (v) => uppskattaKronor({ databas: 150000, fraga: 1000, varm: false, ...v });
+  // 60 000 tokens till cachen och 4 000 tokens svar: 3 kr + 0,8 kr.
+  assert.equal(k({ fraga: 0 }).toFixed(2), "3.80");
+  assert.ok(k({ databas: 300000 }) > k({}) + 2.9);
+  assert.ok(k({ fraga: 50000 }) > k({}) + 0.9);
+  assert.ok(k({ varm: true, historik: 5000 }) < 1);
+  assert.ok(k({ historik: 5000 }) > 3); // följdfråga efter en lång paus
+});
+
+test("uppskattningen före sändning: första frågan, följdfråga och efter cachetiden", async (t) => {
+  lage = { typ: "svar", text: "Svar." };
+  const ny = await lyssna(http.createServer(skapaApp({ skapaKlient: () => new Anthropic({ apiKey: "test", baseURL: ai, maxRetries: 0 }) })));
+  const skicka = (vag, data) => fetch(ny + vag, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  const kronor = async (id) => (await (await skicka("/api/anonymisera", { text: "Två stölder", id })).json()).kronor;
+  const forsta = await kronor();
+  const vantat = uppskattaKronor({ databas: lasDatabas().text.length, fraga: 11, varm: false });
+  assert.ok(forsta >= vantat && forsta < vantat + 0.1, String(forsta));
+  const { id } = (await (await skicka("/api/chatt", { text: "Två stölder" })).text()).trim().split("\n").map((r) => JSON.parse(r)).at(-1);
+  assert.ok(await kronor(id) < 1);
+  const nu = Date.now();
+  t.mock.method(Date, "now", () => nu + 6 * 60 * 1000);
+  assert.ok(await kronor(id) > 3);
 });
