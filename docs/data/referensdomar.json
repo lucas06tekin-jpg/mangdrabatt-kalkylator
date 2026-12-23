@@ -614,7 +614,7 @@
       "kalla_url": "https://magazin24.se/vastmanland/vastra-malardalen/arboga/tjuv-doms-efter-inbrott-i-lagenhet-och-byggstold/",
       "domstol": "Västmanlands tingsrätt (målnummer okänt - ej angivet i artikeln)",
       "brott_sammanfattning": "Det enda hittade exemplet i denna kalkylator på flerfaldighet inom inbrottsstöld: en 31-årig man dömdes för inbrottsstöld (inbrott i en lägenhet i Hallstahammar mars 2023, klädstöld) och stöld (byggarbetsplats i Arboga april 2024, kapmaskin och lasermätare) - två separata tillfällen, olika brottstyper.",
-      "straffvarde_text": "Straffvärdet för den samlade brottsligheten bedömdes enligt artikeln till \"fängelse i drygt ett år\". Den slutliga påföljden justerades dock ned till 6 månader enligt 34 kap. BrB, eftersom brotten upptäckts i efterhand i förhållande till en tidigare, orelaterad dom (samma \"nyupptäckt brottslighet\"-mekanik som NJA 2009 s. 485 ovan) - de 6 månaderna representerar alltså INTE det renodlade 26 kap. 2 §-resultatet.",
+      "straffvarde_text": "Straffvärdet för den samlade brottsligheten bedömdes enligt artikeln till \"fängelse i drygt ett år\". Den slutliga påföljden justerades dock ned till 6 månader enligt 34 kap. BrB, eftersom brotten upptäckts i efterhand i förhållande till en tidigare, orelaterad dom (samma \"nyupptäckt brottslighet\"-mekanik som i NJA 2009 s. 485) - de 6 månaderna representerar alltså INTE det renodlade 26 kap. 2 §-resultatet.",
       "brottstyper": [
         "inbrottsstold",
         "stold"
@@ -2069,7 +2069,331 @@
       "verifieringsstatus": "manuell_fulltext",
       "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
       "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 283",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s283",
+      "domstol": "Högsta domstolen (mål B 3808-04, 2005-04-27)",
+      "brott_sammanfattning": "En man som bott i Sverige sedan 1983 tog emot och sålde 92 gram heroin och 11 gram kokain. Han dömdes också för innehav av cirka 40 gram amfetamin och en liten mängd cannabis. HD: han skulle inte utvisas, trots tidigare dom för grovt narkotikabrott, eftersom han levt nästan hela sitt vuxna liv i Norden och hade en dotter här.",
+      "straffvarde_text": "Samlat för grovt narkotikabrott och narkotikabrott: fängelse 4 år 6 månader. När utvisningen upphävdes höjde HD straffet till den nivån, som tingsrätten hade bestämt. Minimistraffet för grovt narkotikabrott var då 2 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 348",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s348",
+      "domstol": "Högsta domstolen (mål B 3825-04, B 3826-04, 2005-05-25)",
+      "brott_sammanfattning": "Två mål om eget bruk av amfetamin respektive heroin vid ett tillfälle. Riksåklagaren ville ha 50 dagsböter för amfetamin och 80 för heroin. HD sade nej till att höja bötesnivån beroende på vilket preparat som använts.",
+      "straffvarde_text": "Ringa narkotikabrott (eget bruk): 30 dagsböter i båda målen.",
+      "brottstyper": [
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 661",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s661",
+      "domstol": "Högsta domstolen (mål B 3742-03, 2005-10-18) - \"Stölden i fraktterminalen\"",
+      "brott_sammanfattning": "En fraktkoordinator på Arlanda stal tillväxthormon värt cirka 1,2 miljoner kr på sin arbetsplats och fick sparken. HD: att han missbrukade sin anställning höjer straffvärdet, men avskedandet ska ändå sänka straffet.",
+      "straffvarde_text": "Grov stöld: straffvärde 2 år 6 månader, sänkt till fängelse 2 år på grund av avskedandet.",
+      "brottstyper": [
+        "grov_stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 690",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s690",
+      "domstol": "Högsta domstolen (mål B 2159-05, 2005-10-20) - \"Synnerliga skäl för fängelse?\"",
+      "brott_sammanfattning": "OLIKA BROTT - en 17-åring sparkade tillsammans med en annan en liggande man mot huvud och kropp och hade tidigare varit med om ett kioskinbrott (stöld för 2 758 kr). HD: för den som är under 18 år krävs synnerliga skäl för fängelse, och det fanns inte här. Att stölden kom till ändrade inte det.",
+      "straffvarde_text": "Misshandeln: cirka 1 år för en vuxen. Efter ungdomsreduktion motsvarade båda brotten fängelse 4 månader. Påföljd: villkorlig dom med samhällstjänst 120 timmar (hovrätten: sluten ungdomsvård 3 månader). Straffskalan för grov misshandel var då 1-10 år.",
+      "brottstyper": [
+        "grov_misshandel",
+        "stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 712",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s712",
+      "domstol": "Högsta domstolen (mål B 3193-05, 2005-11-02)",
+      "brott_sammanfattning": "UPPREPAT VÅLD I HEMMET - en man dömdes för grov kvinnofridskränkning mot sin hustru, grov fridskränkning mot sönerna och misshandel av ytterligare en person. Åtalet för våldtäkt ogillades. HD: skadorna var inte allvarliga, men brotten pågick länge och i de utsattas eget hem.",
+      "straffvarde_text": "Samlat för alla brott: fängelse 2 år 6 månader (tingsrätten: 3 år 6 månader när även våldtäkt ingick).",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 833",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s833",
+      "domstol": "Högsta domstolen (mål B 2448-03, 2005-12-02)",
+      "brott_sammanfattning": "PENNINGHÄLERI (i dag penningtvättsbrott) - en man tog ut och lämnade över cirka 2 miljoner kr som var betalning till två personer för osanna fakturor. HD: betalning för ett brott räknas som pengar från brottsligt förvärv, så gärningen var penninghäleri, grovt brott.",
+      "straffvarde_text": "Samlat för grovt penninghäleri och bokföringsbrott: fängelse 1 år (hovrättens straff, som stod fast).",
+      "brottstyper": [
+        "grovt_haleri"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 878",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s878",
+      "domstol": "Högsta domstolen (mål B 1001-05, 2005-12-16)",
+      "brott_sammanfattning": "En pojke tog och körde två motorcrosscyklar när han var 15 år och rökte hasch vid tre tillfällen när han var 16. HD: ingen fast regel om minst 100 dagsböter för ungdomar när brottet motsvarar en månads fängelse för en vuxen.",
+      "straffvarde_text": "Samlat straffvärde för en vuxen: 1 månad. Efter ungdomsreduktion: 80 dagsböter (HD fastställde hovrättens dom).",
+      "brottstyper": [
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 103",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s103",
+      "domstol": "Högsta domstolen (mål B 71-05, 2006-03-17) - \"Penninghäleri vid bilköp\"",
+      "brott_sammanfattning": "PENNINGHÄLERI (i dag penningtvättsbrott) - en kvinna skrev sin mors namn som köpare när hennes man köpte en bil för 155 000 kr i stulna kontanter. HD: det dolde pengarnas ursprung och var penninghäleri. Åtalet för urkundsförfalskning ogillades.",
+      "straffvarde_text": "Hon hade redan skyddstillsyn för andra brott, motsvarande fängelse 5 månader. När penninghäleriet lades till blev det samlat 6 månader, alltså ett tillägg på 1 månad. Skyddstillsynen fick gälla även det nya brottet (hovrätten: fängelse 3 månader).",
+      "brottstyper": [
+        "haleri"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 375",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s375",
+      "domstol": "Högsta domstolen (mål B 1014-06, 2006-06-08)",
+      "brott_sammanfattning": "En ostraffad man utan anknytning till Sverige begick tre snatterier (i dag ringa stöld) och en stöld på mindre än ett år. HD: han kunde utvisas trots att han inte var tidigare dömd, eftersom de upprepade stölderna och hans livssituation tydde på nya brott.",
+      "straffvarde_text": "Samlat för fyra brott: villkorlig dom. Utvisning i 5 år.",
+      "brottstyper": [
+        "stold",
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 388",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s388",
+      "domstol": "Högsta domstolen (mål B 2996-05, 2006-06-12)",
+      "brott_sammanfattning": "En man begick inbrott i en villa tillsammans med en annan person och tog minst 6 000 kr. Han snattade också mat för cirka 158 kr och försökte använda våld mot butikskontrollanten. Han hade dömts för liknande brott många gånger. HD: utvisning trots att han hade en snart 13-årig dotter här.",
+      "straffvarde_text": "Samlat för grov stöld, snatteri och försök till våld mot tjänsteman: straffvärde 9 månader enligt tingsrätten, fängelse 8 månader på grund av utvisningen.",
+      "brottstyper": [
+        "grov_stold",
+        "inbrottsstold",
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 491",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s491",
+      "domstol": "Högsta domstolen (mål B 4126-03, 2006-07-07)",
+      "brott_sammanfattning": "En städchef i en kommun förde upp personer som inte arbetat på lönelistorna och använde pengarna till att betala svart arbetskraft. HD: kommunen led skada även om städningen blev gjord, eftersom den betalade mer än de verkliga kostnaderna.",
+      "straffvarde_text": "Grovt bedrägeri: villkorlig dom och skadestånd 531 517 kr (HD fastställde hovrättens dom).",
+      "brottstyper": [
+        "grovt_bedrageri"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 535",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s535",
+      "domstol": "Högsta domstolen (mål B 2184-06, 2006-09-28) - \"Akallarånet\"",
+      "brott_sammanfattning": "MEDHJÄLP TILL GROVT RÅN - två män hade hjälpt till före ett rån mot en värdecentral men var inte bevisat med vid själva rånet. HD: då är de medhjälpare, inte gärningsmän. Straffet ska bestämmas efter vad var och en gjort och får inte skärpas bara för att rubriceringen ändras.",
+      "straffvarde_text": "Hovrättens straff på 8 respektive 7 år undanröjdes och målet skickades tillbaka (tingsrätten: 5 respektive 2 år, där även mindre brott ingick).",
+      "brottstyper": [
+        "grovt_ran"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2006 s. 577",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s577",
+      "domstol": "Högsta domstolen (mål B 1256-06, 2006-10-19) - \"Vakthållningen\"",
+      "brott_sammanfattning": "MEDHJÄLP - en man blev motvilligt indragen när en bekant bröt sig in i ett öde hus och gick med på att hålla vakt. HD: det var medhjälp till grov stöld och inte ett ringa fall. Men den som medverkat i mindre mån än andra kan få ett straff under minimum.",
+      "straffvarde_text": "Medhjälp till grov stöld: 80 dagsböter, alltså under minimistraffet (tingsrätten: straffvärde 3 månader).",
+      "brottstyper": [
+        "grov_stold",
+        "inbrottsstold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2007 s. 180",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2007s180",
+      "domstol": "Högsta domstolen (mål B 4592-06, 2007-03-23)",
+      "brott_sammanfattning": "En företagare lurade ett finansbolag att betala ut cirka 2,6 miljoner kr mot osanna fakturor under ett halvår och bokförde fakturorna. Han hade en depression. HD: brotten var rationella och utdragna, så depressionen hade inte haft avgörande inflytande och fängelse var möjligt.",
+      "straffvarde_text": "Samlat för grovt bedrägeri och grovt bokföringsbrott: fängelse 1 år 6 månader (HD fastställde hovrättens dom). Hans psykiska hälsa, näringsförbud och vilja att betala tillbaka sänkte straffet.",
+      "brottstyper": [
+        "grovt_bedrageri"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2007 s. 533",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2007s533",
+      "domstol": "Högsta domstolen (mål B 4965-05, 2007-07-06)",
+      "brott_sammanfattning": "En ostraffad asylsökande begick tre butikstillgrepp på tre veckor: varor för 97 kr, parfym för 2 485 kr och sprit för 978 kr. HD: upprepade stölder under kort tid och ingen anknytning till Sverige räckte för utvisning. Två av fem domare var emot.",
+      "straffvarde_text": "Samlat för två stölder och ett snatteri: fängelse 1 månad och utvisning.",
+      "brottstyper": [
+        "stold",
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2007 s. 636",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2007s636",
+      "domstol": "Högsta domstolen (mål B 2693-07, 2007-10-04) - \"Ungdomstjänst tillräckligt ingripande påföljd?\"",
+      "brott_sammanfattning": "En 16-åring slog och sparkade en liggande man tillsammans med andra, så att han fick bland annat näsbensfrakturer och tandskador. HD: ungdomstjänst räcker så länge straffet efter ungdomsreduktion inte överstiger 6 månader. Det är alltså inte straffvärdet för en vuxen som avgör.",
+      "straffvarde_text": "Grov misshandel: cirka 16 månader för en vuxen, 4 månader för 16-åringen. Påföljd: ungdomstjänst 110 timmar. Straffskalan för grov misshandel var då 1-10 år.",
+      "brottstyper": [
+        "grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2008 s. 626",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2008s626",
+      "domstol": "Högsta domstolen (mål B 509-08, 2008-05-21)",
+      "brott_sammanfattning": "En 15-åring höll tillsammans med en annan fast en 13-årig pojke på en skola och nöp och vred om hans bröst. HD: ungdomstjänst kan väljas i stället för böter även när ett kort fängelsestraff för en vuxen blir böter för den unge.",
+      "straffvarde_text": "Misshandel: ett kortare fängelsestraff för en vuxen. Påföljd: ungdomstjänst 25 timmar (hovrätten: 50 dagsböter).",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2009 s. 34",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2009s34",
+      "domstol": "Högsta domstolen (mål B 1968-07, 2009-02-11)",
+      "brott_sammanfattning": "En man dömdes i två olika domar för tre misshandlar: först villkorlig dom med samhällstjänst, sedan fängelse 3 månader. Bara han överklagade. HD: när hovrätten slår ihop två domar får straffet inte bli strängare än tingsrättens påföljder sammantaget.",
+      "straffvarde_text": "Samlat för tre misshandlar: fängelse 3 månader (hovrätten: 4 månader, vilket inte var tillåtet).",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2009 s. 121",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2009s121",
+      "domstol": "Högsta domstolen (mål B 3843-08, 2009-03-25) - \"Ungdomsvård och ungdomstjänst\"",
+      "brott_sammanfattning": "En 15-åring rånade en man på mobil och kontanter tillsammans med en annan och slog med en trasig flaska. HD: ungdomsvård ska normalt räcka ensam, men rånets art gjorde att ungdomstjänst behövdes som tillägg. Timmarna blir då färre än när ungdomstjänst är enda påföljden.",
+      "straffvarde_text": "Rån: straffvärde 2 år för en vuxen, 5 månader efter ungdomsreduktion. Påföljd: ungdomsvård och ungdomstjänst 85 timmar (hovrätten: 130 timmar).",
+      "brottstyper": [
+        "ran"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2009 s. 485",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2009s485",
+      "domstol": "Högsta domstolen (mål B 5060-08, B 4144-08, B 3676-08, 2009-07-09)",
+      "brott_sammanfattning": "HD:S RÄKNEEXEMPEL PÅ MÄNGDRABATT - tre mål där någon redan var dömd för andra brott. HD: straffen tillsammans ska i princip motsvara vad som hade dömts ut om allt prövats samtidigt. Ju svagare samband i tid och brottstyp, desto mindre rabatt. Är de nya brotten begångna efter den första domen får återfallet beaktas.",
+      "straffvarde_text": "I: rån 2 år och våldtäkt 2 år = samlat 3 år 4 månader, så rånet gav 1 år 4 månader. II: sex grova bedrägerier 2 år, begångna långt efter sexualbrott som gett 2 år 6 månader = ingen rabatt, 2 år. III: narkotikabrott 7 månader och tidigare missbruksrelaterade brott 7 månader = samlat 10 månader, men återfallet gav ett par månader till, så straffet blev 5 månader.",
+      "brottstyper": [
+        "ran",
+        "grovt_bedrageri",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2009 s. 586",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2009s586",
+      "domstol": "Högsta domstolen (mål B 5097-08, 2009-09-30)",
+      "brott_sammanfattning": "Tre personer stal varor för 869 kr i en leksaksbutik. HD höjde värdegränsen mellan snatteri (i dag ringa stöld) och stöld från 800 kr till 1 000 kr på grund av prisutvecklingen. Gränsen har höjts igen senare.",
+      "straffvarde_text": "Snatteri: 110 dagsböter (hovrätten: stöld, villkorlig dom och 30 dagsböter).",
+      "brottstyper": [
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:23:12.426Z",
+      "tillganglig": 1
     }
   ],
-  "antal": 132
+  "antal": 153
 }

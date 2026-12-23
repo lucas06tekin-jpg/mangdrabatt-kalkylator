@@ -903,6 +903,10 @@ Alla rättsfall på lagen.nu för åren (490 stycken, varav 128 brottmål) jämf
 
 Alla rättsfall på lagen.nu för åren (456 stycken, varav 102 brottmål) jämfördes med databasen. 14 fanns redan. Tillagda: 15 referensdomar och sex principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
 
+### HD:s domar 2005-2009 kontrollerade (2026-12-23)
+
+Alla rättsfall på lagen.nu för åren (521 stycken, varav 128 brottmål) jämfördes med databasen. Åtta fanns redan. Tillagda: 21 referensdomar och fyra principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
 ## Testa
 
 ```bash
