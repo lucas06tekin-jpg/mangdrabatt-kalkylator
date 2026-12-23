@@ -3,6 +3,8 @@ import {
   avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
   escapaHtml as esc, sokBrottstyper, entydigBrottstyp,
 } from './calc.js';
+import { byggPm } from './pm.js';
+import { startaDokument, uppdateraDokument } from './dokument.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
 
@@ -21,6 +23,7 @@ const state = {
 };
 
 let nextInstId = 1;
+let senasteResultat = null; // { res, notiser } från senaste renderResultat, används av renderPm
 
 async function hamtaJson(url) {
   const resp = await fetch(url);
@@ -76,11 +79,6 @@ function laddaSparadState() {
 async function init() {
   laddaSparadState();
 
-  // Datumet i PM-huvudet som bara syns vid utskrift - se .skriv-ut-rubrik i index.html.
-  document.getElementById('skriv-ut-datum').textContent = new Date().toLocaleDateString('sv-SE', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
-
   const skalorResp = await hamtaJson('data/straffskalor.json');
   state.straffskalor = skalorResp.straffskalor;
   state.takAllmantManader = skalorResp.tak_allmant_manader;
@@ -122,6 +120,26 @@ async function init() {
   laddaForklaringar();
 
   rakenOmOchRendera();
+
+  startaDokument({
+    underlag: () => ({
+      res: senasteResultat.res,
+      straffskalor: state.straffskalor,
+      referensdomar: state.referensdomar || [],
+      forklarandeKallor: state.forklarandeKallor || [],
+    }),
+    valjBrottstyp: (id) => {
+      valjBrottstyp(id);
+      document.getElementById('brott-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('straffvarde').focus({ preventScroll: true });
+    },
+    sattAlder: (ar) => {
+      state.alderVidBrott = ar;
+      alderInput.value = ar;
+      rakenOmOchRendera();
+    },
+    aterstallPm: renderReferensdomar,
+  });
 }
 
 function renderStraffskalorFakta() {
@@ -435,23 +453,21 @@ function rakenOmOchRendera() {
   renderTrappa(res);
   renderResultat(res);
   renderReferensdomar();
+  uppdateraDokument();
 }
 
 function renderModellVal() {
   const arAndelsmodell = state.modell === 'andelsmodell';
   document.getElementById('golv-procent-wrap').hidden = arAndelsmodell;
   document.getElementById('vikt-lista-details').hidden = arAndelsmodell;
-  // Texten om unga skrivs bara ut när en ålder som kan ge ungdomsreduktion är angiven.
-  document.getElementById('ungdom-beskrivning').classList
-    .toggle('ej-utskrift', state.alderVidBrott == null || state.alderVidBrott >= 21);
-  document.getElementById('modell-beskrivning').innerHTML = arAndelsmodell
+  document.getElementById('modell-beskrivning').textContent = arAndelsmodell
     ? 'Enligt SOU 2023:1 (s. 130), som beskriver detta som redan etablerad domstolspraxis: ' +
       'hälften av varje ytterligare brotts straffvärde läggs till om det svåraste brottets ' +
-      'straffvärde är högst 1 år 6 månader, annars en tredjedel. <span class="ej-utskrift">Vikterna går inte att ' +
-      'justera för hand i detta läge - de följer regeln automatiskt. </span>Tänk på gränsen vid 18 ' +
+      'straffvärde är högst 1 år 6 månader, annars en tredjedel. Vikterna går inte att ' +
+      'justera för hand i detta läge - de följer regeln automatiskt. Tänk på gränsen vid 18 ' +
       'månader: när det svåraste brottet passerar den minskar tillägget för de andra brotten, ' +
       'så summan kan bli lägre trots att ett brott är grövre.'
-    : 'Vikterna är en förenklad illustration, inte en lagfäst formel<span class="ej-utskrift"> – justera fritt</span>.';
+    : 'Vikterna är en förenklad illustration, inte en lagfäst formel – justera fritt.';
 }
 
 function renderBrottLista({ viktade }) {
@@ -553,8 +569,24 @@ function renderTrappa(res) {
   });
 }
 
+// Bygger om det dolda PM:et. Domarna är de som visas direkt i listan över relevanta domar.
+function renderPm(domar) {
+  if (!senasteResultat) return;
+  const html = byggPm({
+    ...senasteResultat,
+    straffskalor: state.straffskalor,
+    golvProcent: state.golvProcent,
+    egnaVikter: state.modell === 'halvering' && state.vikter.slice(0, state.brott.length).some((v) => v != null),
+    domar,
+    datum: new Date().toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }),
+  });
+  document.getElementById('pm').innerHTML = html;
+  document.body.classList.toggle('har-pm', html !== '');
+}
+
 function renderResultat(res) {
   const container = document.getElementById('resultat');
+  senasteResultat = { res, notiser: [] };
   document.getElementById('skriv-ut-btn').hidden = res.sorterade.length === 0;
   if (res.sorterade.length === 0) {
     container.innerHTML = '<p class="tom-lista">Lägg till minst ett brott för att se resultat.</p>';
@@ -633,6 +665,8 @@ function renderResultat(res) {
   }
   const ungdomsNotis = ungdomsNotiser
     .map((text) => `<p class="resultat-notis-golv"><strong>Observera:</strong> ${text}</p>`).join('');
+  const notiser = [livstidNotis, botesNotis, alderNotis, ungdomsNotis, grovtBrottNotis, golvNotis];
+  senasteResultat.notiser = notiser;
   container.innerHTML = `
     <div class="resultat-rad">
       <span class="label">a) Ren kumulation (summa av alla straffvärden)</span>
@@ -654,12 +688,7 @@ function renderResultat(res) {
       <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1).replace('.', ',')} %)</span>
     </div>
     ${ungdomsRad}
-    ${livstidNotis}
-    ${botesNotis}
-    ${alderNotis}
-    ${ungdomsNotis}
-    ${grovtBrottNotis}
-    ${golvNotis}
+    ${notiser.join('')}
     <p class="resultat-not">Justerat resultat = ${modellLabelGenitiv} summa, begränsat till intervallet [golv, tak].
       Mängdrabatten (d) är a) minus c) räknat på de avrundade talen ovan, så att siffrorna går ihop
       vid kontrollräkning. Förenklad modell — den faktiska straffmätningen görs av domstolen utifrån
@@ -720,9 +749,6 @@ function renderTackning() {
 function byggReferensdomLi(r, poang) {
   const li = document.createElement('li');
   if (!r.tillganglig) li.classList.add('otillganglig');
-  // Används av @media print för att bara ta med relevanta referensdomar i utskriften -
-  // se "Skriv ut resultat"-knappen.
-  if (poang === 0) li.classList.add('ref-ej-relevant');
   const verifText = {
     manuell_fulltext: 'Manuellt verifierad (fulltext läst)',
     manuell_pressmeddelande: 'Manuellt verifierad (pressmeddelande)',
@@ -763,6 +789,7 @@ function renderReferensdomar() {
     tomNotis.hidden = true;
     detaljerOvriga.hidden = true;
     document.getElementById('refs-visa-fler').hidden = true;
+    renderPm([]);
     return;
   }
 
@@ -785,7 +812,7 @@ function renderReferensdomar() {
     tomNotis.hidden = true;
     bristNotis.hidden = false;
     bristNotis.innerHTML = '<strong>Inga referensdomar täcker dina tillagda brottstyper ännu.</strong> ' +
-      '<span class="ej-utskrift">Fäll ut listan nedan för att se samtliga referensdomar som jämförelsematerial.</span>';
+      'Fäll ut listan nedan för att se samtliga referensdomar som jämförelsematerial.';
   } else {
     tomNotis.hidden = true;
     bristNotis.hidden = true;
@@ -795,6 +822,7 @@ function renderReferensdomar() {
   // direkt, resten med ett klick, så att sidan inte blir lång.
   const synliga = state.visaAllaRelevanta ? relevanta : relevanta.slice(0, MAX_RELEVANTA_DOMAR);
   for (const { r, poang } of synliga) ul.appendChild(byggReferensdomLi(r, poang));
+  renderPm(synliga.map(({ r }) => r));
   const visaFler = document.getElementById('refs-visa-fler');
   visaFler.hidden = relevanta.length <= MAX_RELEVANTA_DOMAR;
   visaFler.textContent = state.visaAllaRelevanta

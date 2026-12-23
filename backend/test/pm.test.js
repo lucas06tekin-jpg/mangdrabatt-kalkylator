@@ -1,0 +1,58 @@
+// Tester för PM:et som skrivs ut (docs/pm.js).
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+import { byggPm, manaderText } from "../../docs/pm.js";
+import { berakna } from "../../docs/calc.js";
+import { STRAFFSKALOR } from "../src/straffskalor.js";
+
+function pm(brott, extra = {}, falt = {}) {
+  const res = berakna({
+    brott: brott.map(([typId, manader, f = {}], i) => ({ instId: i + 1, typId, manader, ...f })),
+    vikter: [], golvProcent: 3, straffskalor: STRAFFSKALOR, takAllmantManader: 216, allmantGolvManader: 1, ...extra,
+  });
+  return byggPm({ res, straffskalor: STRAFFSKALOR, golvProcent: 3, datum: "23 december 2026", ...falt }).replace(/\s+/g, " ");
+}
+
+test("manaderText: skriver ut år och månader", () => {
+  assert.deepEqual([1, 6.25, 12, 25, 24.5].map(manaderText),
+    ["1 månad", "6,3 månader", "12 månader (1 år)", "25 månader (2 år 1 månad)", "24,5 månader"]);
+});
+
+test("byggPm: sammanfattningen har samma siffror som beräkningen", () => {
+  const html = pm([["ran", 20], ["stold", 10]]);
+  assert.match(html, /två brott: rån och stöld\./);
+  assert.match(html, /beräknas till <strong>25 månader \(2 år 1 månad\)<\/strong>/);
+  assert.match(html, /Mängdrabatten är 5 månader, det vill säga 16,7 %/);
+  assert.doesNotMatch(html, /ungdomsreduktion|livstid/);
+  assert.equal(pm([]), "");
+});
+
+test("byggPm: ett brott, flera av samma typ, och livstid", () => {
+  assert.match(pm([["stold", 5]]), /ett brott: stöld\..*Med bara ett brott blir det ingen mängdrabatt/);
+  const html = pm([["synnerligen_grov_misshandel", 100], ["synnerligen_grov_misshandel", 90], ["stold", 5]]);
+  assert.match(html, /tre brott: två fall av synnerligen grov misshandel och stöld\./);
+  assert.match(html, /får också döma till fängelse på livstid/);
+});
+
+test("byggPm: ungdomsreduktion visas som spann, och en för ung tilltalad påpekas direkt", () => {
+  const html = pm([["ran", 20, { foreUngdomsreform: true }], ["stold", 10]], { alderVidBrott: 16 });
+  assert.match(html, /<strong>6,3–15 månader<\/strong>/);
+  assert.match(html, /25–60 % av c/);
+  assert.match(pm([["stold", 5]], { alderVidBrott: 14 }), /kan på grund av sin ålder inte dömas/);
+});
+
+test("byggPm: domar grupperas, escapas och får källkritik", () => {
+  const dom = { id: "NJA 1", domstol: 'HD - "X" <b>', brott_sammanfattning: "S", kalla_url: "https://a.se/?a=1&b=2", verifieringsstatus: "manuell_nyhetsartikel", flerfaldighetsexempel: 1 };
+  const html = pm([["stold", 5]], {}, { domar: [dom] });
+  assert.match(html, /HD - &quot;X&quot; &lt;b&gt;/);
+  assert.match(html, /<h3>Flera brott<\/h3>/);
+  assert.doesNotMatch(html, /<h3>Gränsdragning/);
+  assert.match(html, /nyhetsartikel, inte på själva domen/);
+});
+
+test("byggPm: egna vikter och äldre tak framgår", () => {
+  assert.match(pm([["stold", 5]], {}, { egnaVikter: true }), /har ändrats för hand/);
+  assert.match(pm([["stold", 5, { foreReform: true }]]), /äldre lydelse.*Det lägsta straffet är 14 dagar/);
+});

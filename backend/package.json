@@ -11,6 +11,7 @@
     "refresh-cache": "node src/scraper.js",
     "export-static": "node src/exportStatic.js",
     "build": "node build.js",
+    "forlagor": "node src/forlagor.js",
     "test": "node --test"
   },
   "dependencies": {

@@ -1,0 +1,84 @@
+// Tester för den lokala databasen med skrivförlagor. Alla personer och uppgifter är påhittade.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { anonymisera, delaIAvsnitt, dokumenttyp, kontrolleraMapp, lasIn, lista, oppna, taBort } from "../src/forlagor.js";
+
+const HANDLING = `ANSÖKAN OM STÄMNING
+Göteborgs tingsrätt
+Mål nr B 1234-20    Ärende AM-98765-20
+Tilltalad: Exempelsson, Kim Robin, 19900101-1234
+Storgatan 12 B, 411 01 Göteborg, tel. 070-123 45 67
+Försvarare: advokaten Petra Provdotter, petra@byran.example
+1. STÖLD (8 kap. 1 § brottsbalken)
+Gärning
+Kim Exempelsson har den 3 oktober 2019 olovligen tagit en cykel som tillhörde Anna von Testberg. Det hände på
+Exempelplatsen i Göteborg. Kim Exempelssons bil ABC 123 stod parkerad där. Exempelsson begick gärningen med uppsåt.
+Lagrum: 8 kap. 1 § brottsbalken
+Muntlig bevisning
+Förhör med målsäganden Anna von Testberg. Testberg såg Kim på platsen. Enligt vittnet Olle Påhittad var klockan 14.30.
+Särskilt yrkande
+Åklagaren yrkar att Kim Exempelsson ska betala 800 kr till brottsofferfonden.
+Kammaråklagare Eva Fiktiv`;
+
+test("anonymisera: namn, nummer och adresser försvinner men språket är kvar", () => {
+  const { text } = anonymisera(HANDLING);
+  for (const kvar of ["Exempelsson", "Kim", "Robin", "19900101", "Storgatan", "411 01", "070", "Petra", "byran", "Testberg", "Anna",
+    "Exempelplatsen", "Göteborg", "ABC", "Olle", "Påhittad", "Eva", "Fiktiv", "1234", "98765"]) {
+    assert.ok(!text.includes(kvar), `${kvar} är kvar:\n${text}`);
+  }
+  assert.match(text, /\[TILLTALAD 1\] har den 3 oktober 2019 olovligen tagit en cykel som tillhörde \[MÅLSÄGANDE 1\]\./);
+  assert.match(text, /\[TILLTALAD 1\] begick gärningen med uppsåt\./);
+  assert.match(text, /Åklagaren yrkar att \[TILLTALAD 1\] ska betala 800 kr/);
+  assert.match(text, /8 kap\. 1 § brottsbalken/);
+});
+
+test("anonymisera: egna ord döljs, och osäkra ord listas", () => {
+  const { text, osakra } = anonymisera("Zorro uppger att han var hemma. Klubben brann, sa han om klubben.", ["klubben"]);
+  assert.equal(text, "Zorro uppger att han var hemma. [DOLT] brann, sa han om [DOLT].");
+  assert.deepEqual(osakra, ["Zorro"]);
+});
+
+test("anonymisera: numrerade stycken och vanliga ord först på raden döljs inte", () => {
+  const { text } = anonymisera("1 Påföljden ska bestämmas till böter.\n2 Vi mötte Zorro och pratade om påföljden för allt det som hade hänt\nPåföljden blev böter.");
+  assert.equal(text, "1 Påföljden ska bestämmas till böter.\n2 Vi mötte [EGENNAMN] och pratade om påföljden för allt det som hade hänt\nPåföljden blev böter.");
+});
+
+test("delaIAvsnitt och dokumenttyp: avsnitten får typ och brott", () => {
+  const { text } = anonymisera(HANDLING);
+  assert.equal(dokumenttyp(text), "stamningsansokan");
+  const avsnitt = delaIAvsnitt(text).map((a) => [a.typ, a.brottstyp]);
+  assert.deepEqual(avsnitt.slice(-4), [["garning", "stold"], ["lagrum", "stold"], ["bevisning", "stold"], ["yrkanden", "stold"]]);
+});
+
+test("kontrolleraMapp: projektmappen och molnmappar stoppas", () => {
+  assert.throws(() => kontrolleraMapp(path.join(import.meta.dirname, "forlagor")), /projektmappen/);
+  assert.throws(() => kontrolleraMapp(path.join(os.tmpdir(), "OneDrive", "forlagor")), /molnet/);
+});
+
+test("lasIn: samma fil läggs inte in två gånger, och bara anonymiserad text sparas", async () => {
+  const mapp = fs.mkdtempSync(path.join(os.tmpdir(), "forlagor-"));
+  const lager = oppna(mapp);
+  try {
+    fs.writeFileSync(path.join(mapp, "original", "a.txt"), HANDLING);
+    fs.writeFileSync(path.join(mapp, "original", "b.png"), "x");
+    const forst = await lasIn(lager);
+    assert.deepEqual([forst.inlasta, forst.fel.map((f) => f.fil)], [[1], ["b.png"]]);
+    assert.deepEqual((await lasIn(lager)).inlasta, [1]);
+    const [rad, ...fler] = lista(lager);
+    assert.equal(fler.length, 0);
+    assert.deepEqual([rad.dokumenttyp, rad.ar, rad.brottstyper], ["stamningsansokan", 2019, '["stold"]']);
+    const allt = JSON.stringify([lager.db.prepare("SELECT * FROM forlagor").all(), lager.db.prepare("SELECT * FROM avsnitt").all()]);
+    assert.ok(!/Exempelsson|Testberg|a\.txt/.test(allt));
+    assert.ok(taBort(lager, 1));
+    assert.equal(lager.db.prepare("SELECT COUNT(*) AS n FROM avsnitt").get().n, 0);
+    assert.deepEqual(fs.readdirSync(path.join(mapp, "anonymiserat")), []);
+  } finally {
+    lager.db.close();
+    fs.rmSync(mapp, { recursive: true, force: true });
+  }
+});

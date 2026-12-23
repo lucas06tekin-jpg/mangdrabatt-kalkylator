@@ -50,7 +50,8 @@ har inget eget byggsteg, den serverar bara det som ligger i `docs/`.
     verifierade käll-URL:erna i `seedSources.js` fortfarande svarar, och uppdaterar `cache.db`.
   - `src/exportStatic.js` / `build.js` – skriver cachens innehåll till `docs/data/*.json`.
   - `server.js` – enkel statisk förhandsgranskningsserver för `docs/` under utveckling.
-  - `test/calc.test.js` – Node-tester mot `docs/calc.js` (körs med `npm test`).
+  - `test/calc.test.js`, `test/pm.test.js` – Node-tester mot `docs/calc.js` och `docs/pm.js`
+    (körs med `npm test`).
   - `test/robots.test.js` – Node-tester mot `src/robots.js`, med fixturer byggda på de
     riktiga robots.txt-filerna för lawline.se, domstol.se och lagen.nu som lästes av under
     research. Innehåller ett regressionstest för just upptäckten att lawline.se nekar
@@ -540,16 +541,34 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   tidigare bara ett antal ("3 doktrinkällor") - nu länkar den direkt till varje källa
   (`[1] [2] [3]` vid flera, källnamnet vid en enda), med `title`-attribut som visar
   källa + titel vid hovring. Slipper leta upp samma källa i "Bakgrundskällor"-panelen.
-- **"Skriv ut resultat"** (2026-09-09, `#skriv-ut-btn` i panel 2): en `@media print`-vy
-  som döljer allt interaktivt (formulär, knappar, sökfält, viktreglage,
-  diagnostikpanelerna i sidfoten) och bara skriver ut det som faktiskt behövs för en akt:
-  tillagda brott, det beräknade resultatet (a-d) och de referensdomar som är relevanta för
-  just de tillagda brotten (`.ref-ej-relevant`-klassen döljer resten). Länkarna till
-  referensdomarna skrivs ut med sin URL i klartext (`.ref-link::after`) eftersom en
-  utskrift inte kan klickas. Disclaimern finns kvar - det enda som aldrig får saknas i
-  något som lämnar appen. Formaterad som ett neutralt PM (svartvitt, dokumenthuvud med
-  datum och tomma fält för klient/ärende och upprättad av) snarare än en webbsideskärmdump
-  - se `.skriv-ut-rubrik` i `index.html` och `@media print` i `style.css`.
+- **"Skriv ut resultat"** (2026-09-09, omgjord 2026-12-23, `#skriv-ut-btn` i panel 2):
+  skriver ut ett PM i stället för själva hemsidan. PM:et byggs av `byggPm()` i
+  `docs/pm.js` till det dolda elementet `#pm` varje gång beräkningen ändras, och
+  `@media print` i `style.css` döljer allt annat. Upplägget följer svenska
+  processinlagor: uppgifter att fylla i, sammanfattning först, sedan brotten, beräkningen,
+  jämförbara avgöranden med källans adress i klartext, en reservation och plats för
+  underskrift. Styckena är numrerade så att det går att hänvisa till dem. Bara de domar som
+  visas direkt i panel 3 kommer med. Sidnumren kräver Chrome eller Edge 131 eller senare.
+- **Utkast ur egna filer** (2026-12-23, panel 4): användaren lägger in PDF, Word eller text,
+  och appen föreslår argument och skriver ett utkast till yttrande eller plädering.
+  - `docs/filer.js` läser filerna och skapar Word-filen. PDF läses med Mozillas pdf.js 6.5.438
+    (Apache 2.0) i `docs/pdfjs/`, som bara laddas när en PDF läggs in.
+  - `docs/analys.js` söker efter åtalspunkter, datum, ålder och omständigheter. Det är
+    textsökning, inte AI. Varje träff visas med ordagrant citat, fil och sida.
+  - `docs/argument.js` är argumentbanken: lagrum, domar ur databasen och väntade invändningar.
+    Nya argument läggs till där. Testerna kräver att varje dom finns i databasen. Lagtexten är
+    kontrollerad t.o.m. SFS 2026:1976 och måste ses över när 29 och 30 kap. BrB ändras.
+  - `docs/utkast.js` sätter ihop texten och `docs/dokument.js` sköter panelen.
+  - Text och utkast sparas i webbläsarens IndexedDB tills användaren rensar. Sidans
+    Content-Security-Policy stoppar anrop till andra adresser, så innehållet kan inte skickas iväg.
+- **Skrivförlagor** (2026-12-23, `backend/src/forlagor.js`): lokal databas med gamla handlingar
+  som visar hur juridiska texter brukar skrivas. Den ligger i `mangdrabatt-forlagor` i
+  användarmappen, utanför repot och OneDrive, och används inte av sajten.
+  1. Lägg PDF-, Word- eller textfiler i `original`.
+  2. Kör `npm run forlagor` i `backend`. Texten anonymiseras och delas upp i avsnitt i
+     `forlagor.db`. Den anonymiserade texten läggs också i `anonymiserat`.
+  3. Läs igenom `anonymiserat`. Skriv ord som missats i `dolj-ocksa.txt` och kör igen.
+  4. Ta bort originalen. `npm run forlagor -- --ta-bort 3` tar bort förlaga 3.
 - **Svenska valideringsmeddelanden** (2026-09-09): webbläsarens inbyggda
   valideringspopup för straffvärde-fältet visades tidigare på webbläsarens språk
   (t.ex. engelska: "Value must be less than or equal to 6") mitt i en annars helt

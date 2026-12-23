@@ -71,8 +71,7 @@ body {
 .disclaimer strong { display: block; margin-bottom: 0.25rem; color: #5c4a15; }
 
 /* PM-huvudet som ersätter topbaren i utskrift - se @media print. Dolt på skärmen. */
-.skriv-ut-rubrik, .endast-utskrift { display: none; }
-.skriv-ut-falt { display: inline-block; min-width: 8rem; }
+.pm { display: none; }
 
 .layout {
   max-width: 1200px;
@@ -455,70 +454,102 @@ body {
    hemma på skärmen, inte i en akt. Disclaimern finns kvar - det enda som ALDRIG får
    saknas i något som lämnar appen - men ombildad till en enkel ram i stället för en gul
    notisruta. */
+/* ---- Panel 4: utkast ---- */
+.dok-slapp {
+  display: grid; gap: 0.2rem; justify-items: center; padding: 1.4rem 1rem; margin: 0.8rem 0; text-align: center;
+  border: 2px dashed var(--border); border-radius: var(--radius); background: var(--paper); cursor: pointer; font-weight: 600;
+}
+.dok-slapp:hover, .dok-slapp.dok-over, .dok-slapp:focus-within { border-color: var(--gold-500); }
+.dok-slapp .brott-meta { font-weight: 400; }
+.dok-slapp input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dok-argument + .bakgrund-details { max-width: none; margin: 0.8rem 0; }
+.dok-fel { color: var(--danger); }
+.dok-lista, .dok-argument ul { list-style: none; margin: 0; padding: 0; }
+.dok-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.dok-lista button { margin-left: auto; }
+.dok-lista .btn-secondary:hover, #dok-word:hover, #dok-skriv-ut:hover { border-color: var(--gold-600); color: var(--gold-600); }
+.dok-falt { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; }
+.dok-argument h4 { margin: 0.9rem 0 0.2rem; font-size: 0.85rem; color: var(--ink-soft); }
+.dok-argument label { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; cursor: pointer; }
+.dok-citat { display: block; font-size: 0.85rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.dok-knappar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.6rem; }
+.dok-utkast {
+  max-width: 820px; margin: 0.8rem auto 0; padding: clamp(1rem, 5vw, 3.5rem); background: #fff; color: #000;
+  border: 1px solid var(--border); font-family: var(--serif); line-height: 1.55; overflow-wrap: anywhere; counter-reset: stycke;
+}
+.dok-utkast h1, .dok-utkast h2, .dok-utkast h3 { font-family: Arial, sans-serif; color: #000; }
+.dok-utkast h2 { font-size: 1.2rem; font-weight: 400; margin: 1.8rem 0 0.5rem; }
+.dok-utkast h3 { font-size: 1rem; color: #444; margin: 1.2rem 0 0.4rem; }
+.dok-utkast dl { display: grid; grid-template-columns: minmax(5.5rem, 9rem) 1fr; gap: 0.3rem 0.8rem; }
+.dok-utkast dt, .dok-utkast dd { margin: 0; }
+.dok-utkast .pm-stycke { counter-increment: stycke; position: relative; padding-left: 2.4rem; margin: 0 0 0.8rem; }
+.dok-utkast .pm-stycke::before { content: counter(stycke); position: absolute; left: 0; }
+.dok-utkast .pm-dom p { margin: 0 0 0.3rem; }
+.dok-utkast small, .dok-utkast .pm-kalla { font-size: 0.8rem; color: #555; }
+.dok-utkast mark { background: #fff1a8; }
+.dok-utkast .pm-underskrift { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; font-size: 0.85rem; }
+.dok-utkast .pm-underskrift span { border-top: 1px solid #000; padding-top: 0.3rem; }
+.dok-utkast .pm-nysida { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px dashed var(--border); }
+
 @media print {
-  * { box-shadow: none !important; border-radius: 0 !important; }
-  body { background: #fff; color: #000; font-family: var(--serif); font-size: 11.5pt; line-height: 1.45; }
-
-  .topbar { display: none; }
-  .skriv-ut-rubrik { display: block; border-bottom: 2px solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-  .skriv-ut-rubrik h1 { font-size: 16pt; margin: 0 0 0.3rem; font-weight: 700; }
-  .skriv-ut-meta { font-size: 9.5pt; margin: 0; }
-  .skriv-ut-falt { border-bottom: 1px solid #000; }
-
-  .disclaimer {
-    background: none; border: 1px solid #000; color: #000; font-size: 9pt;
-    padding: 0.5rem 0.75rem; margin: 0.75rem 0 1rem;
-  }
-  .disclaimer strong { color: #000; }
-
-  .layout { display: block; max-width: none; margin: 0; padding: 0; }
-  .panel { border: none; padding: 0; margin-bottom: 1.5rem; background: none; }
-  .panel h2 {
-    display: block; font-size: 13pt; color: #000; border-bottom: 1px solid #000; padding-bottom: 0.25rem;
-    margin-bottom: 0.6rem;
-  }
-  /* En rubrik ska aldrig stå ensam längst ner på en sida */
-  .panel h2, .panel-refs > .panel-note { break-after: avoid; }
-  .endast-utskrift { display: inline; }
-  .panel h2 .badge { display: none; }
-  .panel-note { color: #000; font-size: 9.5pt; }
-
-  button, .brott-form, .fasta-fakta, .model-controls, #vikt-lista, #trappa,
-  .ej-utskrift, #vikt-lista-details, #trappa-rubrik, #refs-status, #refs-ovriga-details, #principdomar-details, .footer, .ref-ej-relevant {
-    display: none !important;
+  /* Sidnumret kräver Chrome/Edge 131 eller senare; andra webbläsare hoppar över det. */
+  @page {
+    size: A4;
+    margin: 25mm 27mm 20mm 25mm;
+    @top-right { content: "PM  |  Sida " counter(page) " (" counter(pages) ")"; font: 8.5pt Arial, sans-serif; color: #000; }
+    /* Tom med flit: utan den lägger webbläsaren sin egen rad med webbadressen här. */
+    @bottom-center { content: ""; }
   }
 
-  /* 1. Tillagda brott - enkel linjelista i stället för färgade kort */
-  .brott-lista { gap: 0; }
-  .brott-lista li { background: none; border: none; border-bottom: 1px solid #000; padding: 0.35rem 0; font-size: 10.5pt; }
-  .brott-lista .brott-namn, .brott-lista .brott-meta { color: #000; }
-  .brott-lista .brott-rank { background: none !important; color: #000 !important; border: 1px solid #000; }
-
-  /* 2. Resultatet - en enkel radtabell med linjer i stället för färgade rutor */
-  .resultat { gap: 0; }
-  .resultat-rad { background: none; border: none; border-bottom: 1px dotted #000; padding: 0.4rem 0; }
-  .resultat-rad .label, .resultat-rad .varde { color: #000; }
-  .resultat-rad.warn { background: none; border-color: #000; }
-  .resultat-rad.highlight {
-    background: none; border-top: 1px solid #000; border-bottom: 3px double #000;
-    font-weight: 700; margin-top: 0.3rem; padding-top: 0.5rem;
+  body.har-pm > :not(.pm) { display: none !important; }
+  body.har-pm { background: #fff; color: #000; }
+  /* Styckenumren står i den vänstra utfyllnaden. De får inte ligga i @page-marginalen, för
+     där klipps de bort. */
+  .pm {
+    display: block; padding-left: 11mm; counter-reset: stycke; orphans: 3; widows: 3;
+    font: 10.5pt/1.45 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums;
   }
-  .resultat-rad.highlight .label, .resultat-rad.highlight .varde { color: #000; }
-  .resultat-rad.ungdom { border-top: 3px double #000; }
-  .resultat-not { color: #000; font-size: 9pt; }
-  .resultat-notis-golv { background: none; border: 1px solid #000; color: #000; }
-  .resultat-notis-golv strong { color: #000; }
 
-  /* 3. Referensdomar - numrerad lista i stället för kort */
-  .refs-lista { display: block; counter-reset: refnr; }
-  .refs-lista li { background: none; border: none; border-top: 1px solid #000; padding: 0.6rem 0; counter-increment: refnr; }
-  .refs-lista li:first-child { border-top: none; }
-  .ref-id, .ref-meta, .ref-sammanfattning { color: #000; }
-  .ref-id::before { content: counter(refnr) ". "; }
-  .verif-badge { background: none !important; color: #000 !important; border: 1px solid #000; text-transform: none; font-weight: 400; font-size: 8.5pt; }
-  .verif-relevant { display: none; } /* alla synliga referensdomar ÄR relevanta - onödigt att upprepa på varje post */
-  .ref-link { color: #000; text-decoration: none; }
-  .ref-link::after { content: " (" attr(href) ")"; font-weight: normal; font-size: 8.5pt; }
+  .pm h1, .pm h2, .pm h3 { font-family: Arial, sans-serif; line-height: 1.3; break-after: avoid; }
+  .pm h1 { font-size: 16pt; margin: 0 0 5mm; }
+  .pm h2 { font-size: 13pt; font-weight: 400; margin: 6mm 0 2mm; }
+  .pm h3 { font-size: 10.5pt; color: #444; margin: 5mm 0 2mm; }
+  .pm hr { width: 55mm; margin: 5mm 0 0; border: 0; border-top: 0.75pt solid #000; }
 
-  .resultat-rad, .resultat-notis-golv, .refs-lista li, .brott-lista li { break-inside: avoid; }
+  .pm-uppgifter { display: grid; grid-template-columns: 38mm 1fr; row-gap: 1.5mm; margin: 0; }
+  .pm-uppgifter dt, .pm-uppgifter dd { margin: 0; }
+  .pm-falt { border-bottom: 0.5pt solid #000; max-width: 80mm; }
+
+  /* Numrerade stycken, så att det går att hänvisa till "punkt 4" */
+  .pm-stycke, .pm .resultat-notis-golv { counter-increment: stycke; position: relative; margin: 0 0 3mm; }
+  .pm-stycke::before, .pm .resultat-notis-golv::before { content: counter(stycke); position: absolute; left: -11mm; }
+  .pm .resultat-notis-golv { padding: 0; border: 0; background: none; color: #000; font-size: inherit; break-inside: avoid; }
+  .pm .resultat-notis-golv strong { color: #000; }
+
+  .pm-tabell { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font-size: 10pt; line-height: 1.35; }
+  .pm-tabell th { font: 700 8.5pt Arial, sans-serif; text-align: left; border-bottom: 0.75pt solid #000; }
+  .pm-tabell th, .pm-tabell td { padding: 1.2mm 3mm 1.2mm 0; vertical-align: top; }
+  .pm-tabell td { border-bottom: 0.5pt solid #bbb; }
+  .pm-tabell tr { break-inside: avoid; }
+  .pm-tabell .pm-tal { text-align: right; padding-right: 0; padding-left: 3mm; white-space: nowrap; }
+  .pm-tabell small { font-size: 8.5pt; color: #444; }
+  .pm-tabell td:first-child { width: 7mm; }
+  .pm-resultat { margin-top: 4mm; border-top: 0.75pt solid #000; break-inside: avoid; }
+  .pm-viktig { font-weight: 700; }
+
+  .pm-dom { break-inside: avoid; margin-bottom: 4.5mm; }
+  .pm-dom p { margin: 0 0 1.2mm; }
+  .pm-kalla { font-size: 8.5pt; color: #444; }
+
+  @page utkast {
+    @top-right { content: "Utkast  |  Sida " counter(page) " (" counter(pages) ")"; font: 8.5pt Arial, sans-serif; color: #000; }
+  }
+  .pm.pm-utkast { page: utkast; }
+  .pm small { font-size: 8.5pt; color: #444; }
+  .pm mark { background: none; color: #000; font-style: italic; }
+  .pm h1.pm-nysida { break-before: page; }
+
+  .pm-slut, .pm-underskrift { break-inside: avoid; }
+  .pm-underskrift { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 20mm; font-size: 9pt; }
+  .pm-underskrift span { border-top: 0.5pt solid #000; padding-top: 1.5mm; }
 }

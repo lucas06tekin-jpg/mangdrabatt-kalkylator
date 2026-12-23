@@ -6,6 +6,10 @@ cache.db
 *.sqlite
 *.sqlite3
 
+# Gamla handlingar som skrivförlagor - innehåller personuppgifter, får aldrig committas
+forlagor/
+mangdrabatt-forlagor/
+
 # Hemligheter - får aldrig committas (repot är publikt)
 .env
 .env.*

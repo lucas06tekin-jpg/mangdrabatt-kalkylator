@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mängdrabatt-kalkylator – förmögenhetsbrott</title>
+<!-- Hindrar sidan från att hämta eller skicka något utanför den egna sajten, så att inlästa filer stannar på datorn. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,17 +14,6 @@
   <div class="topbar-inner">
     <h1>Mängdrabatt-kalkylator <span class="topbar-sub">för flerfaldig förmögenhetsbrottslighet – stöld, bedrägeri, häleri, rån, utpressning, ocker, olovligt förfogande, trolöshet mot huvudman</span></h1>
   </div>
-</header>
-
-<!-- Visas bara i utskrift (se @media print) - ersätter den färgglada topbaren med en
-     neutral dokumenthuvud i PM-stil. -->
-<header class="skriv-ut-rubrik" aria-hidden="true">
-  <h1>PM – Beräkning av mängdrabatt</h1>
-  <p class="skriv-ut-meta">
-    Upprättad: <span id="skriv-ut-datum"></span>
-    &nbsp;&nbsp;|&nbsp;&nbsp; Klient/ärende: <span class="skriv-ut-falt"></span>
-    &nbsp;&nbsp;|&nbsp;&nbsp; Upprättad av: <span class="skriv-ut-falt"></span>
-  </p>
 </header>
 
 <div class="disclaimer" role="note">
@@ -35,7 +26,7 @@
 <main class="layout">
 
   <section class="panel panel-input" aria-labelledby="input-heading">
-    <h2 id="input-heading"><span class="ej-utskrift">1. Lägg till brott</span><span class="endast-utskrift">1. Brott</span></h2>
+    <h2 id="input-heading">1. Lägg till brott</h2>
 
     <form id="brott-form" class="brott-form">
       <div class="field field-bred">
@@ -121,12 +112,12 @@
       <label for="alder-brott">Ålder vid brottstillfället (frivilligt)</label>
       <input type="number" id="alder-brott" min="14" max="100" step="1" placeholder="t.ex. 16">
     </div>
-    <p class="panel-note" id="ungdom-beskrivning">Unga ska få ett lägre straff än vuxna (29 kap. 7 § BrB). Brottsdatumet avgör hur
+    <p class="panel-note">Unga ska få ett lägre straff än vuxna (29 kap. 7 § BrB). Brottsdatumet avgör hur
       mycket. <strong>Från 10 september 2026:</strong> 15–17 år, 40–80 % av en vuxens straff (SFS 2026:1528).
       <strong>Före:</strong> 15–20 år, 20–80 %, men ingen reduktion för 18–20-åringar vid allvarligare brott.
       Kvoterna är riktmärken från praxis och förarbeten, inte lagtext. En 14-åring kan bara dömas för brott med
-      minst 4 års fängelse i straffskalan, begångna från 10 september 2026 (1 kap. 6 § BrB). <span class="ej-utskrift">Lämna
-      fältet tomt för att räkna utan ungdomsreduktion.</span></p>
+      minst 4 års fängelse i straffskalan, begångna från 10 september 2026 (1 kap. 6 § BrB). Lämna
+      fältet tomt för att räkna utan ungdomsreduktion.</p>
 
     <details id="vikt-lista-details" class="bakgrund-details">
       <summary id="vikt-lista-summary">Justera vikter manuellt (avancerat)</summary>
@@ -162,6 +153,61 @@
     </details>
   </section>
 
+  <section class="panel panel-full" id="dok-panel" aria-labelledby="dok-heading">
+    <h2 id="dok-heading">4. Skriv ett utkast</h2>
+    <p class="panel-note">Lägg in till exempel stämningsansökan eller förundersökningen. Appen letar upp brott och
+      omständigheter och föreslår argument med lagrum och domar. Utkastet är inspiration, inte juridisk rådgivning.</p>
+    <p class="panel-note"><strong>Filerna stannar på din dator.</strong> Texten sparas bara i den här webbläsaren tills du
+      rensar. Du ansvarar själv för att du får hantera uppgifterna. Använd inte en delad dator.</p>
+
+    <label class="dok-slapp" id="dok-slapp">
+      <span>Välj filer eller dra hit dem</span>
+      <span class="brott-meta">PDF, Word (.docx) eller text</span>
+      <input type="file" id="dok-filer" accept=".pdf,.docx,.txt" multiple>
+    </label>
+    <p id="dok-status" class="panel-note" role="status"></p>
+    <ul id="dok-fillista" class="dok-lista"></ul>
+
+    <div id="dok-hittat" hidden>
+      <h3>Hittat i filerna</h3>
+      <ul id="dok-hittat-lista" class="dok-lista"></ul>
+    </div>
+
+    <h3>Uppgifter</h3>
+    <div class="dok-falt">
+      <div class="field"><label for="dok-typ">Dokument</label>
+        <select id="dok-typ"><option value="yttrande">Yttrande till rätten</option><option value="pladering">Plädering</option></select></div>
+      <div class="field"><label for="dok-installning">Inställning</label>
+        <select id="dok-installning"><option value="">Inte angiven</option><option value="fornekar">Förnekar</option><option value="erkanner">Erkänner</option><option value="delvis">Erkänner delvis</option></select></div>
+      <div class="field"><label for="dok-malnr">Mål nr</label><input type="text" id="dok-malnr" autocomplete="off"></div>
+      <div class="field"><label for="dok-domstol">Domstol</label><input type="text" id="dok-domstol" autocomplete="off"></div>
+      <div class="field"><label for="dok-klient">Tilltalad</label><input type="text" id="dok-klient" autocomplete="off"></div>
+    </div>
+
+    <h3>Argument</h3>
+    <div id="dok-foreslagna" class="dok-argument"></div>
+    <details id="dok-ovriga-details" class="bakgrund-details">
+      <summary id="dok-ovriga-rubrik"></summary>
+      <div id="dok-ovriga" class="dok-argument"></div>
+    </details>
+
+    <div class="dok-knappar">
+      <button type="button" id="dok-skriv" class="btn-primary">Skriv utkast</button>
+      <button type="button" id="dok-rensa" class="btn-secondary" hidden>Rensa filer och utkast</button>
+    </div>
+    <p id="dok-skriv-notis" class="panel-note" hidden>Om du skriver om utkastet försvinner dina egna ändringar i texten.</p>
+
+    <div id="dok-resultat" hidden>
+      <h3>Utkast</h3>
+      <p class="panel-note">Klicka i texten för att ändra. Gula fält ska fyllas i.</p>
+      <div class="dok-knappar">
+        <button type="button" id="dok-word" class="btn-secondary">Spara som Word</button>
+        <button type="button" id="dok-skriv-ut" class="btn-secondary">Skriv ut eller spara som PDF</button>
+      </div>
+      <div id="dok-utkast" class="dok-utkast" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Utkast"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -177,8 +223,11 @@
     <p class="panel-note">Lawline, förarbeten och doktrin. Sekundära källor, inte primärkälla för straffvärden.</p>
     <div id="forklaring-lista" class="forklaring-lista"></div>
   </details>
-  <p>Ingen inloggning. All beräkning sker i webbläsaren.</p>
+  <p>Ingen inloggning. Beräkningar och inlästa filer stannar i webbläsaren.</p>
 </footer>
+
+<!-- PM:et som skrivs ut i stället för sidan ovan. Innehållet byggs i pm.js. -->
+<article id="pm" class="pm"></article>
 
 <script type="module" src="app.js"></script>
 </body>
