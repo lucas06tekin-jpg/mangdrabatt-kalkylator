@@ -888,6 +888,10 @@ Listan har 1 691 rättsfall. Den matchades mot Domstolsverkets öppna rättsprax
 
 Samtliga 94 rättsfall på lagen.nu/dom/nja/2025 jämfördes med databasen. 35 är brottmål och fem av dem fanns redan ("Jackan" och "Ringa stöld-gränsen II" ligger under målnummer respektive egen post). Tillagda: NJA 2025 s. 326, 992, 1167 och 1203. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, utvisning, bevisning och sexualbrott.
 
+### HD:s domar 2020-2024 och 2026 kontrollerade (2026-12-23)
+
+Alla rättsfall på lagen.nu för åren (497 stycken, varav 152 brottmål) jämfördes med databasen. 20 fanns redan. Tillagda: elva referensdomar och sex principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
 ## Testa
 
 ```bash

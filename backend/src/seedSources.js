@@ -1819,9 +1819,289 @@ export const REFERENSDOMAR = [
     verifieringsstatus: "manuell_fulltext",
     autoUppdateras: true,
   },
+  {
+    id: "NJA 2020 s. 615",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2020s615",
+    domstol: "Högsta domstolen (mål B 958-20, 2020-07-08) - \"Vapnet och kokainpartiet\"",
+    brott_sammanfattning:
+      "En man hade en pistol lätt åtkomlig i bostaden där han hanterade narkotika för " +
+      "försäljning. HD: ett vapen i en sådan miljö talar starkt för att vapenbrottet är " +
+      "grovt. Han dömdes också för två narkotikabrott, ett ringa narkotikabrott och " +
+      "rattfylleri.",
+    straffvarde_text:
+      "Grovt vapenbrott: 2 år. Samlat för alla brott: fängelse 2 år 3 månader (tingsrättens " +
+      "beräkning med asperationsprincipen, HD fastställde).",
+    brottstyper: ["narkotikabrott", "narkotikabrott_forsaljning", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 1102",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s1102",
+    domstol: "Högsta domstolen (mål B 4564-21, 2021-12-21) - \"Mopedtillgreppet i Västervik\"",
+    brott_sammanfattning:
+      "RINGA TILLGREPP AV FORTSKAFFNINGSMEDEL - exempel på samlad bedömning på bötesnivå. " +
+      "En 15-åring tog en äldre moped tillsammans med en kamrat och åkte cirka 200 meter. " +
+      "Han dömdes också för ringa narkotikabrott och för att ha åkt utan hjälm.",
+    straffvarde_text:
+      "Samlat straffvärde: cirka 80 dagsböter, halverat till 40 dagsböter på grund av " +
+      "åldern (underinstanserna: 30 timmars ungdomstjänst).",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2022 s. 656",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2022s656",
+    domstol: "Högsta domstolen (mål B 3089-22, 2022-07-13) - \"De båda k-pistarna\"",
+    brott_sammanfattning:
+      "Två helautomatiska kulsprutepistoler gömda i en bostad bedömdes som ett grovt " +
+      "vapenbrott, inte synnerligen grovt. HD påpekar att samtidigt innehav av flera vapen " +
+      "är ett enda brott, så mängden vapen vägs in i straffvärdet i stället för genom " +
+      "mängdrabatt. Mannen dömdes också för ytterligare ett grovt vapenbrott, anstiftan av " +
+      "misshandel, narkotikabrott och ringa narkotikabrott.",
+    straffvarde_text:
+      "Kulsprutepistolerna: 3 år 6 månader. Samlat för alla brott: 5 år, sänkt till " +
+      "fängelse 2 år 6 månader eftersom han var drygt 18 år (då gällande ungdomsregler).",
+    brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2022 s. 703",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2022s703",
+    domstol: "Högsta domstolen (mål B 7106-21, 2022-09-09) - \"Dagsbot och skuldsanering\"",
+    brott_sammanfattning:
+      "En kvinna handlade varor för 2 194 kr i en annan persons namn och skaffade ett " +
+      "kreditkort i samma namn med 60 000 kr i kredit, som hon utnyttjade. HD: vid pågående " +
+      "skuldsanering ska dagsbotens belopp normalt bli lågt, eftersom nästan hela " +
+      "betalningsförmågan redan är intecknad.",
+    straffvarde_text:
+      "Bedrägeri och grovt bedrägeri genom urkundsförfalskning: villkorlig dom och 60 " +
+      "dagsböter. HD sänkte dagsboten till 90 kr (tingsrätten: 200 kr).",
+    brottstyper: ["bedrageri", "grovt_bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2022 s. 1094",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2022s1094",
+    domstol: "Högsta domstolen (mål B 5097-22, 2022-12-28) - \"De två narkotikadistributörerna\"",
+    brott_sammanfattning:
+      "Två män förvarade bland annat 849 gram kokain och cirka 17 kg cannabis för " +
+      "försäljning samt en pistol. De kontaktade själva polisen, och deras uppgifter var " +
+      "avgörande för att brotten kunde klaras upp (29 kap. 5 a § BrB). Den ene dömdes " +
+      "dessutom för tre narkotikabrott.",
+    straffvarde_text:
+      "Tingsrätten: narkotikan cirka 5 år och vapnet cirka 2 år, samlat 6 år. HD: samlat 6 " +
+      "år respektive 5 år 10 månader, sänkt med 2 år var för medverkan till fängelse 4 år " +
+      "respektive 3 år 10 månader.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 265",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s265",
+    domstol: "Högsta domstolen (mål B 5836-22, 2023-04-04) - \"Glassplittret i väskan\"",
+    brott_sammanfattning:
+      "En kvinna förvarade knappt 15 kg cannabisharts och cirka 2 kg kokain hemma. Hon " +
+      "lämnade uppgifter som hade väsentlig betydelse för utredningen mot en medtilltalad " +
+      "och blev därefter utsatt för en allvarlig hotbild. HD: båda delarna ska sänka " +
+      "straffet.",
+    straffvarde_text:
+      "Två grova narkotikabrott, samlat: 5 år 6 månader. Sänkt med 1 år 6 månader till " +
+      "fängelse 4 år (HD fastställde hovrättens dom).",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 1086",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s1086",
+    domstol: "Högsta domstolen (mål B 7397-22, 2023-12-28) - \"Den ingripande behandlingsplanen\"",
+    brott_sammanfattning:
+      "En kvinna med långvarigt missbruk hade cirka 67 gram amfetamin för eget bruk och " +
+      "hade använt alprazolam. HD: kontraktsvård kan väljas även om behandlingen är " +
+      "tidsmässigt mer ingripande än det fängelsestraff som annars hade dömts ut.",
+    straffvarde_text:
+      "Samlat: fängelse 5 månader (alternativstraff). Påföljd: skyddstillsyn med " +
+      "kontraktsvård (hovrätten: fängelse 5 månader).",
+    brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 1118",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s1118",
+    domstol: "Högsta domstolen (mål B 3692-22, 2023-12-28) - \"Den positiva utvecklingen\"",
+    brott_sammanfattning:
+      "En man med drygt 30 gram amfetamin i bilen flydde från polisen genom centrala " +
+      "Göteborg. Därefter blev han drogfri, bildade familj och fick arbete. HD: " +
+      "utvecklingen räckte inte ensam för att undvika fängelse, men väl tillsammans med " +
+      "samhällstjänst.",
+    straffvarde_text:
+      "Narkotikabrott, grov vårdslöshet i trafik och rattfylleri, samlat: 6 månader. Räknat " +
+      "som nyupptäckta brott: 5 månader (alternativstraff). Påföljd: skyddstillsyn med 120 " +
+      "timmars samhällstjänst.",
+    brottstyper: ["narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2024 s. 293",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2024s293",
+    domstol: "Högsta domstolen (mål B 8385-23, 2024-05-20) - \"Kontraktsvård och frihetsberövande\"",
+    brott_sammanfattning:
+      "Två män med långvarigt missbruk dömdes för två rån. Den ene dömdes också för två " +
+      "narkotikabrott och tre ringa narkotikabrott. HD: tiden i häkte kan vägas in när " +
+      "rätten avgör om kontraktsvård är tillräckligt ingripande.",
+    straffvarde_text:
+      "Samlat för var och en: 2 år 4 månader. Den ene fick skyddstillsyn med kontraktsvård " +
+      "efter cirka tio månaders frihetsberövande. Den andre fick fängelse, eftersom ingen " +
+      "behandlingsplats fanns.",
+    brottstyper: ["ran", "narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2026 s. 117",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2026s117",
+    domstol: "Högsta domstolen (mål B 3440-24, B 415-25, B 2746-25, B 4433-25, 2026-03-11) - \"Knivinnehavet I-IV\"",
+    brott_sammanfattning:
+      "KNIVBROTT - fyra mål om när knivinnehav är befogat och hur det bestraffas. I mål IV " +
+      "bar en narkotikapåverkad man en lättåtkomlig slidkniv och två narkotikaklassade " +
+      "tabletter. HD: de två ringa narkotikabrotten hade endast marginell betydelse för det " +
+      "samlade straffvärdet.",
+    straffvarde_text:
+      "Mål IV - knivbrottet: minst 3 månader. Brotten var nyupptäckta i förhållande till en " +
+      "dom på 3 månaders fängelse, så tillägget stannade vid fängelse 1 månad (34 kap. 2 § " +
+      "BrB).",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2026 s. 185",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2026s185",
+    domstol: "Högsta domstolen (mål B 9278-24, 2026-03-20) - \"EES-medborgaren\"",
+    brott_sammanfattning:
+      "En man stal varor för 6 395 kr i en butik. Han hade lagförts 17 gånger på tio år för " +
+      "liknande brott, varav 13 gånger med fängelse i högst två månader. HD: upprepade " +
+      "mindre allvarliga stölder kan räcka för att utvisa en EES-medborgare när " +
+      "återfallsrisken är mycket stor.",
+    straffvarde_text:
+      "Stöld: fängelse 1 månad (tingsrätten, straffet överklagades inte). HD beslutade om " +
+      "utvisning med återreseförbud i fem år.",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
 ];
 
 export const FORKLARANDE_KALLOR = [
+  {
+    id: "nja-2021s341",
+    kalla: "Högsta domstolen",
+    titel: "\"Ett eller två vapenbrott\" (NJA 2021 s. 341)",
+    kalla_url: "https://lagen.nu/dom/nja/2021s341",
+    sammanfattning:
+      "Ett eller flera brott? Fyra vapen på två olika platser var ett enda vapenbrott, " +
+      "eftersom innehavet var sammanhängande. Mängden och spridningen höjer i stället " +
+      "straffvärdet: vapenbrottet värderades till drygt 3 år. Resultatet blev detsamma som " +
+      "när hovrätten räknade två brott, fängelse 3 år 3 månader för all brottslighet.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2022s42",
+    kalla: "Högsta domstolen",
+    titel: "\"Näringspenningtvätten i Dackom Bygg\" (NJA 2022 s. 42)",
+    kalla_url: "https://lagen.nu/dom/nja/2022s42",
+    sammanfattning:
+      "Varje uttag kan vara ett eget brott. 25 kontantuttag på sammanlagt drygt 2,7 " +
+      "miljoner kr var 25 brott på mellan 1 och 8 månader vardera, samlat 2 år. Att brotten " +
+      "upprepats många gånger ska påverka den samlade bedömningen. Straffet blev fängelse 1 " +
+      "år 10 månader eftersom lång tid hade gått.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2022s227",
+    kalla: "Högsta domstolen",
+    titel: "\"Rambeslut och nyupptäckt brott\" (NJA 2022 s. 227)",
+    kalla_url: "https://lagen.nu/dom/nja/2022s227",
+    sammanfattning:
+      "Mängdrabatten gäller även mot domar från andra EU-länder. Den som döms för ett brott " +
+      "som begicks före den utländska domen ska normalt få en viss strafflindring. Rätten " +
+      "ansvarar för att domarna finns i utredningen. Målet gällde ett grovt rån och en " +
+      "rumänsk dom på 8 år 1 månad, och påföljden fick prövas om i hovrätten.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2022s562",
+    kalla: "Högsta domstolen",
+    titel: "\"Ett eller flera bokföringsbrott II\" (NJA 2022 s. 562)",
+    kalla_url: "https://lagen.nu/dom/nja/2022s562",
+    sammanfattning:
+      "Ett eller flera brott? Brister i den löpande bokföringen under ett räkenskapsår är " +
+      "ett brott, och utebliven årsredovisning är normalt ett till. HD påpekar att antalet " +
+      "brott inte alltid behöver avgöras när det samlade straffvärdet bestäms. Straffet " +
+      "ändrades inte här, trots att det blev ett brott mer.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2023s323",
+    kalla: "Högsta domstolen",
+    titel: "\"Den verkställda skyddstillsynen II\" (NJA 2023 s. 323)",
+    kalla_url: "https://lagen.nu/dom/nja/2023s323",
+    sammanfattning:
+      "En gemensam påföljd är huvudregeln när någon döms för flera brott. Att dela upp " +
+      "brotten på fängelse och skyddstillsyn kräver särskilda skäl, och varje del måste då " +
+      "klara reglerna för sig. Grovt rattfylleri, rattfylleri, två grova olovliga körningar " +
+      "och två ringa narkotikabrott: samlat 2 månader, sänkt till fängelse 14 dagar " +
+      "eftersom skyddstillsynen till stor del redan var verkställd.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2026s161",
+    kalla: "Högsta domstolen",
+    titel: "\"Brevinkastet II\" (NJA 2026 s. 161)",
+    kalla_url: "https://lagen.nu/dom/nja/2026s161",
+    sammanfattning:
+      "När gäller mängdrabatten inte? Om tingsrätten har dömt den tilltalade för något av " +
+      "brotten, och denne sedan döms i ett annat mål, får hovrätten inte räkna brotten som " +
+      "nyupptäckta i förhållande till den nya domen. Det gäller även om hovrätten dömer för " +
+      "fler brott än tingsrätten. HD lämnar en öppning för undantag om resultatet blir " +
+      "stötande.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
   {
     id: "nja-2025s1167",
     kalla: "Högsta domstolen",
