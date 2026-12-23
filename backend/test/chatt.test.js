@@ -9,6 +9,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { kostnadKronor, lasDatabas, MODELL, okandaHanvisningar, tillHistorik } from "../src/chatt.js";
 import { skapaApp } from "../src/lokalApp.js";
 import { tillHtml } from "../privat/format.js";
+import { nastaSteg } from "../privat/granskning.js";
 import { escapaHtml } from "../../docs/calc.js";
 
 const anrop = [];
@@ -119,4 +120,21 @@ test("tillHtml: rubriker, listor och länkar, och HTML escapas", () => {
   assert.equal(tillHtml("## Svar\n- **A** [[NJA 1]]\n\n- <img> [[NJA 2]]\nSlut", kallor, escapaHtml),
     '<h3>Svar</h3><ul><li><strong>A</strong> <a href="https://lagen.nu/x" target="_blank" rel="noopener noreferrer">NJA 1</a></li>'
     + '<li>&lt;img&gt; <span class="ai-okand">NJA 2</span></li></ul><p>Slut</p>');
+});
+
+test("nastaSteg: text som ändrats efter granskningen måste granskas igen", () => {
+  assert.equal(nastaSteg("Kim", null), "granska");
+  assert.equal(nastaSteg("[PERSON 1] slog", "[PERSON 1] slog"), "skicka");
+  assert.equal(nastaSteg("[PERSON 1] slog Anna Testberg", "[PERSON 1] slog"), "granska-igen");
+  assert.equal(nastaSteg("[PERSON 1]", "[PERSON 1] slog"), "granska-igen");
+  assert.equal(nastaSteg("", ""), "skicka"); // tom text stoppas av korNar
+});
+
+test("nya namn i en redan granskad text får nya nummer", async () => {
+  const anon = async (data) => (await (await post("/api/anonymisera", data)).json()).text;
+  const forst = await anon({ text: "Kim Exempel slog Olle Prov." });
+  assert.equal(forst, "[PERSON 1] slog [PERSON 2].");
+  assert.equal(await anon({ text: forst }), forst);
+  assert.equal(await anon({ text: `${forst} Anna Testberg såg det.` }), `${forst} [PERSON 3] såg det.`);
+  assert.equal(await anon({ text: "Vad sa Anna Testberg?", tidigare: forst }), "Vad sa [PERSON 3]?");
 });

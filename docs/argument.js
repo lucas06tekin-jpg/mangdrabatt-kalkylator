@@ -9,10 +9,13 @@
 
 export const GRUPPER = ['Skuld och rubricering', 'Straffvärdet', 'Lägre straff än straffvärdet', 'Påföljden'];
 
+// Förnekande, men inte "förnekar inte", "förnekar hon inte" eller "har inte bestritt".
+const FORNEKANDE = String.raw`(?<!(?<!\p{L})(?:inte|ej|aldrig)\s+)(?:förneka\p{L}*|(?<!\p{L})nekar|bestrid\p{L}*|bestritt)(?!\p{L}|\s+(?:(?!att\s)\p{L}+\s+)?(?:inte|ej)(?!\p{L}))`;
+
 export const ARGUMENT = [
   {
     id: 'bevis', grupp: 0, rubrik: 'Åklagaren har inte bevisat gärningen', lagrum: '',
-    signaler: /förneka|(?<!\p{L})nekar|bestrid/iu,
+    signaler: new RegExp(FORNEKANDE, 'iu'),
     fakta: 'Beskriv vad som är omtvistat och vilken bevisning som brister.',
     text: 'Det är åklagaren som ska bevisa åtalet, och beviskravet är att det är ställt utom rimligt tvivel att den tilltalade har begått gärningen. Det gäller både vad som har hänt och den tilltalades uppsåt. Finns det en rimlig alternativ förklaring som utredningen inte utesluter ska åtalet ogillas i den delen.',
     domar: [
@@ -91,7 +94,7 @@ export const ARGUMENT = [
     id: 'mangdrabatt', grupp: 1, rubrik: 'Straffvärdena ska inte läggas ihop fullt ut', lagrum: '26 kap. 2 § BrB', yrkande: 'straffvarde',
     auto: (ctx) => ctx.antalBrott > 1,
     fakta: '',
-    text: 'När någon döms för flera brott bestäms ett gemensamt straff efter den samlade brottslighetens straffvärde. Utgångspunkten är det allvarligaste brottet. Därefter läggs en efter hand minskande del av de övriga brottens straffvärde till. Till sist kontrolleras att slutsumman är proportionerlig.',
+    text: (ctx) => `När någon döms för flera brott bestäms ett gemensamt straff efter den samlade brottslighetens straffvärde. Utgångspunkten är det allvarligaste brottet. Därefter läggs en ${ctx.andelsmodell ? 'del av vart och ett' : 'efter hand minskande del'} av de övriga brottens straffvärde till. Till sist kontrolleras att slutsumman är proportionerlig.`,
     domar: [
       ['nja-2019s238', 'HD beskriver metoden steg för steg.'],
       ['NJA 2008 s. 359', 'En grov stöld på 6 månader och ett trettiotal stölder motsvarade tillsammans något över 1 år.', ['ringa_stold', 'stold', 'grov_stold', 'inbrottsstold']],
@@ -131,7 +134,7 @@ export const ARGUMENT = [
   {
     id: 'utredning', grupp: 2, rubrik: 'Den tilltalade har hjälpt utredningen', lagrum: '29 kap. 5 a § BrB', yrkande: 'straffmatning',
     signaler: /erkän(?:ner|t|nande)|erkände|berättade (?:själv|frivilligt|utförligt|tidigt)|medverka\p{L}* (?:till|i) utredningen/iu,
-    uteslut: /(?:erkän\p{L}*) (?:inte|ej)|inte erkän|förneka/iu,
+    uteslut: new RegExp(`erkän\\p{L}* (?:inte|ej)|inte erkän|${FORNEKANDE}`, 'iu'),
     fakta: 'Beskriv vilka uppgifter den tilltalade lämnade, när det skedde och vad de betydde för utredningen.',
     text: 'Rätten ska ta hänsyn till att den tilltalade har lämnat uppgifter som är av väsentlig betydelse för utredningen av brottet, eller av någon annans allvarligare brott. Vid särskilda skäl får straffet sättas under minimistraffet.',
     domar: [

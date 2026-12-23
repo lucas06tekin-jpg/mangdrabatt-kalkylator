@@ -2,6 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -110,6 +111,33 @@ test("lasIn: samma fil läggs inte in två gånger, och bara anonymiserad text s
     assert.deepEqual(fs.readdirSync(path.join(mapp, "anonymiserat")), []);
   } finally {
     lager.db.close();
+    fs.rmSync(mapp, { recursive: true, force: true });
+  }
+});
+
+test("--ta-bort: säger att originalfilen ligger kvar och läses in igen", async () => {
+  const mapp = fs.mkdtempSync(path.join(os.tmpdir(), "forlagor-"));
+  const taBortFran = (id) => execFileSync(process.execPath, [path.join(import.meta.dirname, "..", "src", "forlagor.js"), "--ta-bort", String(id)],
+    { env: { ...process.env, MANGDRABATT_FORLAGOR: mapp }, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  const lagg = async () => {
+    const lager = oppna(mapp);
+    const { inlasta } = await lasIn(lager);
+    lager.db.close();
+    return inlasta[0];
+  };
+  try {
+    const original = path.join(mapp, "original", "a.txt");
+    fs.mkdirSync(path.dirname(original));
+    fs.writeFileSync(original, HANDLING);
+    const ut = taBortFran(await lagg());
+    assert.match(ut, /borttagen ur databasen\. Originalfilen ligger kvar och läses in igen nästa gång/);
+    assert.ok(ut.includes(original));
+    assert.ok(fs.existsSync(original));
+    const id = await lagg();
+    fs.rmSync(original);
+    assert.match(taBortFran(id), /Originalfilen finns inte kvar/);
+    assert.match(taBortFran(id), /ingen förlaga med det numret/);
+  } finally {
     fs.rmSync(mapp, { recursive: true, force: true });
   }
 });

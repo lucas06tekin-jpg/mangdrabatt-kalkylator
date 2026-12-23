@@ -12,7 +12,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { lasFil } from "../../docs/filer.js";
+import { lasFil, saknadTextNotis } from "../../docs/filer.js";
 import { hittaBrott, hittaDatum, rubriklasare } from "../../docs/analys.js";
 import { STRAFFSKALOR } from "./straffskalor.js";
 
@@ -105,14 +105,18 @@ const NUMMER = [
 ];
 
 // Returnerar { text, osakra }: osakra är ord som kan vara namn men står först i en mening.
-export function anonymisera(original, doljOcksa = []) {
+// Etiketter som redan finns i texten eller i tidigare (det som skickats förut i samtalet) återanvänds
+// inte, så att en ny person aldrig får någon annans nummer.
+export function anonymisera(original, doljOcksa = [], tidigare = "") {
   const personer = [];
   const laggTill = (roll, namn) => {
     const delar = namn.split(/[,\s]+/).filter((d) => /^\p{Lu}/u.test(d));
     if (delar.length < 2 || delar.some(arVanligt) || delar.every(arTvetydigt)) return;
     const nyckel = delar.map((d) => d.toUpperCase());
     if (personer.some((p) => nyckel.every((d) => p.nyckel.includes(d)))) return;
-    personer.push({ nyckel, etikett: `[${roll} ${personer.filter((p) => p.roll === roll).length + 1}]`, roll });
+    const upptagna = [...`${tidigare}\n${original}`.matchAll(new RegExp(`\\[${roll} (\\d{1,6})\\]`, "g"))].map((m) => Number(m[1]));
+    const nr = Math.max(0, ...upptagna) + personer.filter((p) => p.roll === roll).length + 1;
+    personer.push({ nyckel, etikett: `[${roll} ${nr}]`, roll });
   };
   for (const [roll, ord] of Object.entries(ROLLER)) {
     for (const m of original.matchAll(new RegExp(`(?<!\\p{L})(?:${ord})[ \\t]*(?:\\d+[ \\t]*)?:?\\s+(${HELT_NAMN})`, "gu"))) {
@@ -287,13 +291,14 @@ const textfil = (rot, id) => path.join(rot, "anonymiserat", `forlaga-${id}.txt`)
 
 export async function lasIn({ db, rot }) {
   const dolj = fs.readFileSync(path.join(rot, "dolj-ocksa.txt"), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).map((r) => r.trim()).filter((r) => r && !r.startsWith("#"));
-  const resultat = { inlasta: [], fel: [] };
+  const resultat = { inlasta: [], fel: [], varningar: [] };
   const mapp = path.join(rot, "original");
   for (const post of fs.readdirSync(mapp, { withFileTypes: true })) {
     if (!post.isFile() || post.name.startsWith(".") || post.name === "desktop.ini") continue;
     try {
       const data = fs.readFileSync(path.join(mapp, post.name));
-      const { sidor } = await lasFil(new File([data], post.name));
+      const last = await lasFil(new File([data], post.name));
+      const { sidor } = last;
       const { text, osakra } = anonymisera(sidor.join("\n").replace(/\r\n?/g, "\n"), dolj);
       const rad = {
         hash: createHash("sha256").update(data).digest("hex"), dokumenttyp: dokumenttyp(text),
@@ -319,11 +324,24 @@ export async function lasIn({ db, rot }) {
       fs.writeFileSync(textfil(rot, id), `\uFEFFKONTROLLERA att inga namn eller andra personuppgifter är kvar.\n${
         osakra.length ? `Ord som kan vara namn: ${osakra.join(", ")}\n` : ""}\n----------\n\n${text}\n`);
       resultat.inlasta.push(id);
+      if (last.utanText) resultat.varningar.push({ fil: post.name, varning: saknadTextNotis(last) });
     } catch (e) {
       resultat.fel.push({ fil: post.name, fel: e.message });
     }
   }
   return resultat;
+}
+
+// Tar bort förlagan ur databasen men rör inte originalet. Returnerar texten som visas för användaren.
+export function taBortMedBesked(lager, id) {
+  const hash = lager.db.prepare("SELECT hash FROM forlagor WHERE id = ?").get(id)?.hash;
+  if (!taBort(lager, id)) return "Det finns ingen förlaga med det numret.";
+  const mapp = path.join(lager.rot, "original");
+  const kvar = fs.readdirSync(mapp, { withFileTypes: true }).filter((p) => p.isFile())
+    .find((p) => createHash("sha256").update(fs.readFileSync(path.join(mapp, p.name))).digest("hex") === hash);
+  return `Förlaga ${id} är borttagen ur databasen. ${kvar
+    ? `Originalfilen ligger kvar och läses in igen nästa gång du kör npm run forlagor. Ta bort den själv om du inte vill det: ${path.join(mapp, kvar.name)}`
+    : `Originalfilen finns inte kvar i ${mapp}.`}`;
 }
 
 export function taBort({ db, rot }, id) {
@@ -340,15 +358,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const lager = oppna();
   const i = process.argv.indexOf("--ta-bort");
   if (i > 0) {
-    const id = Number(process.argv[i + 1]);
-    console.log(taBort(lager, id) ? `Förlaga ${id} är borttagen.` : "Det finns ingen förlaga med det numret.");
+    console.log(taBortMedBesked(lager, Number(process.argv[i + 1])));
   } else {
     // pdf.js varnar för grafikdelar som inte behövs när bara texten läses.
     const { log, warn } = console;
     console.log = console.warn = () => {};
-    const { inlasta, fel } = await lasIn(lager);
+    const { inlasta, fel, varningar } = await lasIn(lager);
     Object.assign(console, { log, warn });
     for (const f of fel) console.log(`Gick inte att läsa: ${f.fil}. ${f.fel}`);
+    for (const v of varningar) console.log(`${v.fil}: ${v.varning}`);
     console.log(inlasta.length ? `${inlasta.length} filer inlästa. Läs igenom texterna i ${path.join(lager.rot, "anonymiserat")}`
       : `Inga filer inlästa. Lägg dem i ${path.join(lager.rot, "original")}`);
   }

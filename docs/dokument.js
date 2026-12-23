@@ -2,19 +2,39 @@
 // egen databas (IndexedDB) på datorn. Inget skickas någonstans.
 
 import { escapaHtml as esc, skalaFor } from './calc.js';
-import { lasFil, skapaDocx } from './filer.js';
-import { analysera } from './analys.js';
+import { lasFil, saknadTextNotis, skapaDocx } from './filer.js';
+import { analysera, forKlient } from './analys.js';
 import { GRUPPER } from './argument.js';
 import { byggKontext, foreslaArgument, hittaInvandningar, byggUtkast } from './utkast.js';
 
 const el = (id) => document.getElementById(id);
 const FALT = { typ: 'dok-typ', installning: 'dok-installning', malnr: 'dok-malnr', domstol: 'dok-domstol', klient: 'dok-klient' };
-const TOMT = () => ({ filer: [], val: { typ: 'yttrande', installning: '', malnr: '', domstol: '', klient: '' }, kryss: {}, html: '' });
+const TOMT = () => ({ filer: [], val: { typ: 'yttrande', installning: '', malnr: '', domstol: '', klient: '' }, auto: {}, kryss: {}, html: '', redigerat: false });
 
 let lage = TOMT();
 let koppling; // { underlag(), valjBrottstyp(id), sattAlder(ar), aterstallPm() } från app.js
 let fakta;
 let argument = [];
+
+// ---- Regler utan DOM, testas i dokument.test.js ----
+
+// Fyller i det som hittats i filerna. auto säger vilka fält appen har fyllt i. De följer filerna,
+// medan det användaren själv har skrivit får stå kvar.
+export function fyllFalt(val, auto, fakta) {
+  const ut = { val: { ...val }, auto: { ...auto } };
+  for (const falt of ['malnr', 'domstol', 'klient']) {
+    if (val[falt] && !auto[falt]) continue;
+    ut.val[falt] = fakta[falt];
+    ut.auto[falt] = Boolean(fakta[falt]);
+  }
+  return ut;
+}
+
+// Frågar bara när användaren har ändrat i utkastet för hand.
+export const farErsattaUtkast = (l, fraga) => !l.html || !l.redigerat || fraga();
+
+// Läget som sparats i webbläsaren. Äldre lägen saknar uppgift om utkastet är redigerat.
+export const aterstallLage = (sparat) => ({ ...TOMT(), ...sparat, redigerat: sparat?.redigerat ?? Boolean(sparat?.html) });
 
 // ---- Lagring ----
 
@@ -61,12 +81,24 @@ async function taEmotFiler(filer) {
   }
   el('dok-filer').value = '';
   visaStatus(fel.join(' '), fel.length > 0);
+  filernaAndrades();
+}
+
+function filernaAndrades() {
+  // Text som skrivits i ett fält som ännu har fokus har inte sparats än.
+  for (const namn of Object.keys(FALT)) lasFalt(namn);
   analyseraFiler();
-  // Fyll bara i tomma fält, så att det användaren skrivit står kvar.
-  for (const falt of ['malnr', 'domstol', 'klient']) lage.val[falt] ||= fakta[falt];
+  Object.assign(lage, fyllFalt(lage.val, lage.auto, fakta));
   visaFalt();
   uppdateraDokument();
   spara();
+}
+
+function lasFalt(namn) {
+  const varde = el(FALT[namn]).value.trim();
+  if (varde === lage.val[namn]) return;
+  lage.val[namn] = varde;
+  lage.auto[namn] = false;
 }
 
 function analyseraFiler() {
@@ -84,7 +116,8 @@ function visaFalt() {
 
 function renderFiler() {
   el('dok-fillista').innerHTML = lage.filer.map((f, i) => `<li>${esc(f.namn)} <span class="brott-meta">${f.sidor.length} ${f.sidor.length === 1 ? 'sida' : 'sidor'}</span>
-    <button type="button" class="btn-secondary" data-ta-bort="${i}" aria-label="Ta bort ${esc(f.namn)}">Ta bort</button></li>`).join('');
+    <button type="button" class="btn-secondary" data-ta-bort="${i}" aria-label="Ta bort ${esc(f.namn)}">Ta bort</button>
+    ${f.utanText ? `<span class="dok-fel dok-saknas">${esc(saknadTextNotis(f))}</span>` : ''}</li>`).join('');
   el('dok-rensa').hidden = lage.filer.length === 0 && !lage.html;
 }
 
@@ -96,8 +129,9 @@ function renderHittat({ straffskalor }) {
   el('dok-hittat-lista').innerHTML = (rader.map((r) => `<li>${esc(skalaFor(straffskalor, r.typId).namn)} <span class="brott-meta">${esc(r.text)}</span>
       <button type="button" class="btn-secondary" data-valj="${esc(r.typId)}">Välj i kalkylatorn</button></li>`).join('')
     || '<li>Inga av kalkylatorns brottstyper hittades. Välj argument själv nedan.</li>')
-    + (fakta.alder != null ? `<li>Ålder vid första brottet: ${fakta.alder} år
-      <button type="button" class="btn-secondary" data-alder="${fakta.alder}">Använd i kalkylatorn</button></li>` : '');
+    + fakta.tilltalade.filter((t) => t.alder != null).map((t) => `<li>${fakta.tilltalade.length > 1 ? `${esc(t.namn)}, ålder` : 'Ålder'} vid första brottet: ${t.alder} år
+      <button type="button" class="btn-secondary" data-alder="${t.alder}">Använd i kalkylatorn</button></li>`).join('')
+    + (fakta.tilltalade.length > 1 ? `<li class="brott-meta">Flera tilltalade: ${esc(fakta.tilltalade.map((t) => t.namn).join('; '))}. Skriv din klients namn under Uppgifter, så används rätt ålder i utkastet.</li>` : '');
 }
 
 function renderArgument() {
@@ -126,27 +160,32 @@ function renderUtkast() {
   el('dok-skriv-notis').hidden = !lage.html;
 }
 
+const kontext = (res) => byggKontext({ res, fakta: forKlient(fakta, lage.val.klient), installning: lage.val.installning });
+const fragaOmUtkast = (fraga) => farErsattaUtkast(lage, () => window.confirm(fraga));
+
 // Anropas av app.js varje gång beräkningen ändras. Utkastet skrivs inte om av sig självt.
 export function uppdateraDokument() {
   if (!koppling || !fakta) return;
   const underlag = koppling.underlag();
-  argument = foreslaArgument(lage.filer, byggKontext({ res: underlag.res, fakta }));
+  argument = foreslaArgument(lage.filer, kontext(underlag.res));
   renderFiler();
   renderHittat(underlag);
   renderArgument();
 }
 
 function skrivUtkast() {
+  if (!fragaOmUtkast('Du har ändrat i utkastet. Vill du skriva om det? Dina ändringar försvinner.')) return;
   const { res, straffskalor, referensdomar, forklarandeKallor } = koppling.underlag();
   const kallor = new Map([
     ...referensdomar.map((r) => [r.id, { namn: r.id, url: r.kalla_url }]),
     ...forklarandeKallor.map((k) => [k.id, { namn: /\((NJA [^)]+)\)$/.exec(k.titel)?.[1] ?? k.titel, url: k.kalla_url }]),
   ]);
   lage.html = byggUtkast({
-    val: lage.val, fakta, ctx: byggKontext({ res, fakta }), argument: argument.filter(arVald),
+    val: lage.val, fakta, ctx: kontext(res), argument: argument.filter(arVald),
     invandningar: hittaInvandningar(lage.filer), res, straffskalor, referensdomar, kallor,
     datum: new Date().toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }),
   });
+  lage.redigerat = false;
   renderUtkast();
   renderFiler();
   spara();
@@ -217,7 +256,7 @@ function sparaSomWord() {
 export async function startaDokument(k) {
   koppling = k;
   try {
-    lage = { ...TOMT(), ...(await databas('readonly', (s) => s.get('aktuellt'))) };
+    lage = aterstallLage(await databas('readonly', (s) => s.get('aktuellt')));
   } catch { /* Lagring saknas, t.ex. i privat läge. Panelen fungerar ändå. */ }
   analyseraFiler();
   visaFalt();
@@ -231,15 +270,14 @@ export async function startaDokument(k) {
   yta.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files.length > 0) taEmotFiler(e.dataTransfer.files); });
 
   for (const [namn, id] of Object.entries(FALT)) {
-    el(id).addEventListener('change', (e) => { lage.val[namn] = e.target.value.trim(); spara(); });
+    // Inställningen och klienten påverkar vilka argument som föreslås.
+    el(id).addEventListener('change', () => { lasFalt(namn); uppdateraDokument(); spara(); });
   }
   el('dok-panel').addEventListener('click', (e) => {
     const { taBort, valj, alder } = e.target.dataset;
     if (taBort != null) {
       lage.filer.splice(Number(taBort), 1);
-      analyseraFiler();
-      uppdateraDokument();
-      spara();
+      filernaAndrades();
     } else if (valj) koppling.valjBrottstyp(valj);
     else if (alder) koppling.sattAlder(Number(alder));
   });
@@ -252,6 +290,7 @@ export async function startaDokument(k) {
   el('dok-skriv-ut').addEventListener('click', skrivUt);
   el('dok-word').addEventListener('click', sparaSomWord);
   el('dok-rensa').addEventListener('click', () => {
+    if (!fragaOmUtkast('Du har ändrat i utkastet. Vill du rensa filerna och utkastet?')) return;
     lage = TOMT();
     databas('readwrite', (s) => s.clear()).catch(() => {});
     visaStatus('');
@@ -263,6 +302,7 @@ export async function startaDokument(k) {
   let vantar;
   el('dok-utkast').addEventListener('input', () => {
     lage.html = el('dok-utkast').innerHTML;
+    lage.redigerat = true;
     clearTimeout(vantar);
     vantar = setTimeout(spara, 400);
   });

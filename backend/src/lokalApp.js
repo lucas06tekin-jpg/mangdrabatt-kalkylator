@@ -35,7 +35,8 @@ export function skapaApp(val) {
   app.get("/api/chatt", (req, res) => res.json({ inloggad: verkarInloggad(), maxTecken: MAX_TECKEN }));
   app.post("/api/anonymisera", (req, res) => {
     if (typeof req.body?.text !== "string") return res.status(400).json({ fel: "Text saknas." });
-    res.json(anonymisera(req.body.text.replace(/\r\n?/g, "\n")));
+    const tidigare = typeof req.body.tidigare === "string" ? req.body.tidigare : "";
+    res.json(anonymisera(req.body.text.replace(/\r\n?/g, "\n"), [], tidigare));
   });
   app.post("/api/chatt", async (req, res) => {
     const { id, text } = req.body ?? {};

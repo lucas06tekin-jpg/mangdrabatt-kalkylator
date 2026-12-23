@@ -5,7 +5,8 @@ import { escapaHtml as esc } from './calc.js';
 
 const MAX_BYTE = 100 * 1024 * 1024;
 
-// Returnerar { namn, sidor: [text] }. Kastar Error med ett svenskt meddelande när filen inte går att läsa.
+// Returnerar { namn, sidor: [text] } och för PDF även utanText: [sidnummer] när sidor saknar text.
+// Kastar Error med ett svenskt meddelande när filen inte går att läsa.
 export async function lasFil(fil) {
   const slut = fil.name.split('.').pop().toLowerCase();
   if (fil.size > MAX_BYTE) throw new Error('Filen är större än 100 MB.');
@@ -18,7 +19,23 @@ export async function lasFil(fil) {
   if (!sidor.some((s) => s.trim())) {
     throw new Error('Filen innehåller ingen text, troligen för att den är inskannad. Kör textigenkänning (OCR) på den först.');
   }
-  return { namn: fil.name, sidor };
+  const utanText = slut === 'pdf' ? sidor.flatMap((s, i) => (s.trim() ? [] : [i + 1])) : [];
+  return { namn: fil.name, sidor, ...(utanText.length > 0 && { utanText }) };
+}
+
+// [1, 2, 3, 5] -> "Sidorna 1–3 och 5 saknar text ...". Tomt när alla sidor har text.
+export function saknadTextNotis({ utanText = [] }) {
+  if (utanText.length === 0) return '';
+  const spann = [];
+  for (const nr of utanText) {
+    if (spann.at(-1)?.[1] === nr - 1) spann.at(-1)[1] = nr;
+    else spann.push([nr, nr]);
+  }
+  const delar = spann.map(([a, b]) => (a === b ? String(a) : `${a}–${b}`));
+  const lista = delar.length < 2 ? delar[0] : `${delar.slice(0, -1).join(', ')} och ${delar.at(-1)}`;
+  return utanText.length === 1
+    ? `Sidan ${lista} saknar text och är inte genomsökt. Den kan vara inskannad.`
+    : `Sidorna ${lista} saknar text och är inte genomsökta. De kan vara inskannade.`;
 }
 
 async function lasPdf(data) {
@@ -51,7 +68,9 @@ export async function lasDocx(data) {
   const avkoda = (t) => t.replace(/&(lt|gt|quot|apos|amp|#\d+|#x[0-9a-f]+);/gi, (_, k) => (
     { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' }[k.toLowerCase()]
       ?? String.fromCodePoint(k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : Number(k.slice(1)))));
-  return new TextDecoder().decode(xml).split('</w:p>').map((stycke) => avkoda(
+  // <w:tabs> anger bara var tabbstoppen sitter, inte tecken i texten.
+  const text = new TextDecoder().decode(xml).replace(/<w:tabs(?:\s[^>]*)?(?<!\/)>[\s\S]*?<\/w:tabs>/g, '');
+  return text.split('</w:p>').map((stycke) => avkoda(
     [...stycke.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<w:(tab|br|cr)\b[^>]*>/g)]
       .map((m) => m[1] ?? (m[2] === 'tab' ? '\t' : '\n')).join(''))).join('\n');
 }

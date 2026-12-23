@@ -13,7 +13,7 @@ const citat = (t) => `”${esc(t.citat)}” ${kalla(t)}`;
 const datumText = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
 
 // Det argumenten behöver veta om fallet. Kalkylatorn går före det som hittats i filerna.
-export function byggKontext({ res, fakta, idag = new Date() }) {
+export function byggKontext({ res, fakta, installning = '', idag = new Date() }) {
   const iKalkylatorn = res.sorterade.map((b) => b.typId);
   const iFilerna = fakta.atalspunkter.length > 0 ? fakta.atalspunkter.map((p) => p.typId) : fakta.brott.slice(0, 5).map((b) => b.typId);
   const typer = iKalkylatorn.length > 0 ? iKalkylatorn : iFilerna;
@@ -25,6 +25,8 @@ export function byggKontext({ res, fakta, idag = new Date() }) {
     ungdomsreduktion: alder != null && (alder < 18 || (iKalkylatorn.length > 0 && res.ungdomsfraktionMin < 1)),
     arSedanBrott: fakta.forstaDatum ? Math.floor((idag - new Date(fakta.forstaDatum)) / (365.25 * 24 * 3600 * 1000)) : 0,
     forstaDatum: fakta.forstaDatum,
+    installning,
+    andelsmodell: res.modell === 'andelsmodell',
   };
 }
 
@@ -35,7 +37,9 @@ export function foreslaArgument(filer, ctx) {
     .filter((a) => a.id !== 'ungdom' || ctx.ungdomsreduktion)
     .map((a) => {
       const traffar = a.signaler ? hittaSignal(filer, a) : [];
-      return { ...a, traffar, foreslagen: traffar.length > 0 || Boolean(a.auto?.(ctx)) };
+      // Den som erkänner ska inte få ett färdigt resonemang om bristande bevisning.
+      const passar = !(a.id === 'bevis' && ctx.installning === 'erkanner');
+      return { ...a, traffar, foreslagen: passar && (traffar.length > 0 || Boolean(a.auto?.(ctx))) };
     });
 }
 
@@ -50,10 +54,11 @@ function domarFor(a, ctx) {
 
 function raknaText(a, res, straffskalor) {
   if (res.sorterade.length === 0) return '';
-  if (a.id === 'mangdrabatt') {
+  if (a.id === 'mangdrabatt' && res.sorterade.length > 1) {
     const delar = res.sorterade.map((b) => `${manaderText(b.manader)} för ${esc(skalaFor(straffskalor, b.typId).namn.toLowerCase())}`);
-    return stycke(`Straffvärdena är ${uppraknat(delar)}. Hopräknade blir de ${manaderText(res.renKumulation)}. Med minskande
-      tillägg blir det samlade straffvärdet <strong>${manaderText(res.justeratResultat)}</strong>.`);
+    return stycke(`Straffvärdena är ${uppraknat(delar)}. Hopräknade blir de ${manaderText(res.renKumulation)}. ${res.modell === 'andelsmodell'
+      ? `Räknas det svåraste brottet fullt ut och ${res.viktade[1].vikt === 0.5 ? 'hälften' : 'en tredjedel'} av vart och ett av de övriga` : 'Med minskande tillägg'}
+      blir det samlade straffvärdet <strong>${manaderText(res.justeratResultat)}</strong>.`);
   }
   if (a.id === 'ungdom' && res.ungdomsfraktionMin < 1 && res.ejStraffbara.length === 0) {
     const [min, max] = [res.straffmatningsvardeMin, res.straffmatningsvarde].map(manaderText);
@@ -72,9 +77,11 @@ function yrkanden({ val, argument, ctx, res, straffskalor }) {
     delvis: `${klient} erkänner en del av gärningarna: ${fyll('Ange vilka åtalspunkter som erkänns och vilka som förnekas.')}`,
   }[val.installning] ?? fyll('Ange om den tilltalade erkänner eller förnekar.')];
   if (har('rubricering')) {
-    const byten = new Set(RUBRICERING.flatMap((r) => r.typer.filter((t) => ctx.typer.has(t))
-      .map((t) => `${skalaFor(straffskalor, t).namn.toLowerCase()} bedömas som ${r.till}`)));
-    ut.push(`Vid en fällande dom ska ${uppraknat([...byten])}. ${fyll('Stryk det som inte stämmer.')}`);
+    const byten = new Map(RUBRICERING.flatMap((r) => r.typer.filter((t) => ctx.typer.has(t))
+      .map((t) => [skalaFor(straffskalor, t).namn.toLowerCase(), r.till])));
+    const delar = [...byten].map(([fran, till], i) => (i === 0 ? `${fran} i stället bedömas som ${till}` : `${fran} som ${till}`));
+    // Komma före "och", annars kan "ringa stöld och rån som grov stöld" läsas fel.
+    ut.push(`Vid en fällande dom ska ${delar.length < 2 ? delar.join('') : `${delar.slice(0, -1).join(', ')}, och ${delar.at(-1)}`}. ${fyll('Stryk det som inte stämmer.')}`);
   }
   if (res.sorterade.length > 0) ut.push(`Straffvärdet ska inte i något fall bedömas högre än ${manaderText(res.justeratResultat)}.`);
   else if (har('straffvarde')) ut.push(`Straffvärdet ska inte i något fall bedömas högre än ${fyll('antal månader')}.`);

@@ -116,29 +116,100 @@ function aldersAr(fodd, datum) {
   return Number(datum.slice(0, 4)) - Number(fodd.slice(0, 4)) - (datum.slice(5) < fodd.slice(5) ? 1 : 0);
 }
 
+// ---- Den tilltalade ----
+
+const NAMN = '\\p{Lu}[\\p{L}-]+,?(?:[ \\t]+\\p{Lu}[\\p{L}-]+){1,3}';
+const PNR = '(?<!\\d)((?:19|20)?\\d{6})[-+]\\d{4}(?!\\d)';
+const PNR_ORD = '(?:(?:[Pp]ersonnummer|PERSONNUMMER|[Pp]ersonnr|[Pp]ers\\.?\\s?nr|[Pp]nr|[Ff]ödd)\\.?\\s*:?\\s*)?';
+const TILLTALAD = '(?:[Tt]illtalad[es]?|TILLTALAD[ES]?|[Mm]isstänkt[aes]?|MISSTÄNKT[AES]?)';
+// "Tilltalad 1:" eller "Misstänkt (Efternamn och förnamn)".
+const EFTER_ROLL = '[ \\t]*(?:\\d{1,2}(?!\\d))?[ \\t]*(?:\\([^)]{1,60}\\))?[ \\t]*:?\\s*';
+const ANNAN_ROLL = /målsägande|vittne|försvarare|advokat|ombud|åklagare|biträde|vårdnadshavare|förhörsledare|anmälare/i;
+const INTE_NAMN = /^(?:polis|enhet|brott|förhör|målsäg|vittn|försvar|advokat|åklag|person(?!\p{L})|misstänkt|tilltalad|roll$|adress|telefon|diarie|datum|stöld|rån|häleri|region|tingsrätt|handlägg)/iu;
+
+const namndelar = (namn) => namn.toUpperCase().split(/[,\s]+/).filter(Boolean);
+const sammaPerson = (a, b) => {
+  const [kort, lang] = [namndelar(a), namndelar(b)].sort((x, y) => x.length - y.length);
+  return kort.length > 0 && kort.every((d) => lang.includes(d));
+};
+
+// Alla tilltalade och misstänkta: [{ namn, pnr }]. Personnumret måste stå direkt efter personens
+// namn, och namnet direkt efter ordet tilltalad eller misstänkt. Annars kan det vara någon annans.
+export function hittaTilltalade(text) {
+  const ut = [];
+  const laggTill = (namn, pnr = null) => {
+    if (namndelar(namn).some((d) => INTE_NAMN.test(d))) return;
+    const finns = ut.find((p) => sammaPerson(p.namn, namn));
+    if (finns) finns.pnr ??= pnr;
+    else ut.push({ namn, pnr });
+  };
+  const putsa = (namn) => namn.replace(/\s+/g, ' ').trim();
+  const efterNamn = `(?:[,;(]|\\s)*${PNR_ORD}${PNR}`;
+
+  // Protokoll: "Hörd person ... Personnummer ... Den hörde är Misstänkt".
+  for (const m of text.matchAll(new RegExp(`(${NAMN})${efterNamn}\\s*Den hörde är\\s*:?\\s*${TILLTALAD}(?!\\p{L})`, 'gu'))) laggTill(putsa(m[1]), m[2]);
+  for (const m of text.matchAll(new RegExp(`(?<!\\p{L})${TILLTALAD}(?!\\p{L})${EFTER_ROLL}(${NAMN})${efterNamn}`, 'gu'))) {
+    if (!/^\s*Den hörde är/i.test(text.slice(m.index + m[0].length))) laggTill(putsa(m[1]), m[2]);
+  }
+  // Rubriken "Tilltalade" följd av en rad per person.
+  for (const m of text.matchAll(/^[ \t]*(?:tilltalade|misstänkta)(?: personer)?[ \t]*:?[ \t]*$/gimu)) {
+    for (const rad of text.slice(m.index + m[0].length).replace(/^\s*\n/, '').split('\n')) {
+      if (!rad.trim() || ANNAN_ROLL.test(rad)) break;
+      const person = new RegExp(`^\\s*(?:\\d{1,2}[.)]?\\s+)?(${NAMN})[ \\t]*(?:[,;(]|[ \\t])*${PNR}`, 'u').exec(rad);
+      if (person) laggTill(putsa(person[1]), person[2]);
+    }
+  }
+  // Namn utan personnummer räknas också, så att det syns när de tilltalade är flera.
+  for (const m of text.matchAll(new RegExp(`^[ \\t]*${TILLTALAD}${EFTER_ROLL}(${NAMN})`, 'gmu'))) laggTill(putsa(m[1]));
+  if (ut.length === 0) {
+    // "Tilltalad: 19900101-1234" utan namn.
+    const m = new RegExp(`^[ \\t]*${TILLTALAD}${EFTER_ROLL}${PNR_ORD}${PNR}`, 'mu').exec(text);
+    if (m) ut.push({ namn: '', pnr: m[1] });
+  }
+  return ut;
+}
+
+function alderVid(pnr, datum, idag) {
+  if (!pnr || !datum) return null;
+  const ar = pnr.length === 8 ? pnr.slice(0, 4) : (Number(pnr.slice(0, 2)) > Number(idag.slice(2, 4)) ? '19' : '20') + pnr.slice(0, 2);
+  const alder = aldersAr(`${ar}-${pnr.slice(-4, -2)}-${pnr.slice(-2)}`, datum);
+  return alder >= 10 && alder <= 100 ? alder : null;
+}
+
+// Är de tilltalade flera gäller ålder och första brottsdatum den som användaren har angett som
+// klient. Går det inte att avgöra vem det är lämnas uppgifterna tomma.
+export function forKlient(fakta, klient) {
+  if (fakta.tilltalade.length < 2) return fakta;
+  const traffar = klient ? fakta.tilltalade.filter((t) => sammaPerson(t.namn, klient)) : [];
+  const vald = traffar.length === 1 ? traffar[0] : { alder: null, forstaDatum: null };
+  return { ...fakta, alder: vald.alder, forstaDatum: vald.forstaDatum };
+}
+
 export function analysera(filer, straffskalor, idag = new Date().toISOString().slice(0, 10)) {
   const text = filer.flatMap((f) => f.sidor).join('\n');
   const atalspunkter = hittaAtalspunkter(filer, straffskalor);
   // Bara datum ur åtalspunkterna används: andra datum kan gälla förhör, beslut och liknande.
-  const datum = atalspunkter.map((p) => p.datum).filter((d) => d && d <= idag).sort();
-
-  // Personnumret ska stå nära ordet tilltalad eller misstänkt, annars kan det vara någon annans.
-  const pnr = /(?:tilltalad|misstänkt)[\s\S]{0,120}?(?<!\d)((?:19|20)?\d{6})[-+]\d{4}(?!\d)/i.exec(text)?.[1];
-  let alder = null;
-  if (pnr && datum.length > 0) {
-    const ar = pnr.length === 8 ? pnr.slice(0, 4) : (Number(pnr.slice(0, 2)) > Number(idag.slice(2, 4)) ? '19' : '20') + pnr.slice(0, 2);
-    const ovrigt = pnr.slice(-4);
-    const a = aldersAr(`${ar}-${ovrigt.slice(0, 2)}-${ovrigt.slice(2)}`, datum[0]);
-    if (a >= 10 && a <= 100) alder = a;
-  }
+  const tidigast = (punkter) => punkter.map((p) => p.datum).filter((d) => d && d <= idag).sort()[0] ?? null;
+  const personer = hittaTilltalade(text);
+  // Med flera tilltalade räknas bara de åtalspunkter där personen nämns med ett namn som ingen annan har.
+  const namnsI = (person) => {
+    const egna = namndelar(person.namn).filter((d) => !personer.some((p) => p !== person && namndelar(p.namn).includes(d)));
+    return (p) => egna.some((d) => new RegExp(`(?<!\\p{L})${d}S?(?!\\p{L})`, 'u').test(p.text.toUpperCase()));
+  };
+  const tilltalade = personer.map((person) => {
+    const datum = tidigast(personer.length > 1 ? atalspunkter.filter(namnsI(person)) : atalspunkter);
+    return { namn: person.namn, alder: alderVid(person.pnr, datum, idag), forstaDatum: datum };
+  });
+  const ensam = tilltalade.length === 1 ? tilltalade[0] : null;
 
   return {
     brott: hittaBrott(filer, straffskalor),
     atalspunkter,
-    alder,
-    forstaDatum: datum[0] ?? null,
+    tilltalade,
+    alder: ensam?.alder ?? null,
+    forstaDatum: tidigast(atalspunkter),
     malnr: forsta(text, /mål(?:nr|\s*nr|nummer)?\s*[.:]*\s*((?:B|T)\s?\d{1,6}[-–]\d{2})(?!\d)/i),
     domstol: forsta(text, /(?<!\p{L})(\p{Lu}\p{Ll}+(?: \p{Lu}?\p{Ll}+)? (?:tingsrätt|hovrätt))(?!\p{L})/u),
-    klient: forsta(text, /(?:^|\n)\s*(?:Tilltalad|Misstänkt)\s*:?\s*(\p{Lu}[\p{L}-]+,?(?:[ \t]+\p{Lu}[\p{L}-]+){1,3})/u),
+    klient: ensam?.namn ?? '',
   };
 }

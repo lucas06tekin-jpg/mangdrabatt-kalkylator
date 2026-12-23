@@ -467,6 +467,7 @@ body {
 .dok-lista, .dok-argument ul { list-style: none; margin: 0; padding: 0; }
 .dok-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .dok-lista button { margin-left: auto; }
+.dok-saknas { flex-basis: 100%; font-size: 0.85rem; }
 .dok-lista .btn-secondary:hover, #dok-word:hover, #dok-skriv-ut:hover { border-color: var(--gold-600); color: var(--gold-600); }
 .dok-falt { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; }
 .dok-argument h4 { margin: 0.9rem 0 0.2rem; font-size: 0.85rem; color: var(--ink-soft); }

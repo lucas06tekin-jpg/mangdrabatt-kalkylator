@@ -560,6 +560,11 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     Nya argument läggs till där. Testerna kräver att varje dom finns i databasen. Lagtexten är
     kontrollerad t.o.m. SFS 2026:1976 och måste ses över när 29 och 30 kap. BrB ändras.
   - `docs/utkast.js` sätter ihop texten och `docs/dokument.js` sköter panelen.
+  - Målnummer, domstol och tilltalad som appen har fyllt i följer filerna. Det användaren själv
+    skrivit står kvar. Appen frågar innan ett utkast som redigerats för hand ersätts eller rensas.
+  - Åldern räknas bara på ett personnummer som står direkt efter den tilltalades namn. Är de
+    tilltalade flera används åldern i utkastet först när klientens namn är ifyllt.
+  - PDF-sidor utan text, till exempel inskannade, räknas upp under filen.
   - Text och utkast sparas i webbläsarens IndexedDB tills användaren rensar. Sidans
     Content-Security-Policy stoppar anrop till andra adresser, så innehållet kan inte skickas iväg.
 - **AI-chatt** (2026-12-23, panel 5): beskriv ett fall, så letar Claude upp liknande domar i
@@ -573,6 +578,7 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
      men stoppas av PowerShells standardinställning.)
   - Texten anonymiseras på datorn (samma funktion som för skrivförlagorna) och visas för
     granskning. Först därefter skickas den till Anthropic, som sparar den i 30 dagar.
+    Ändras texten efter granskningen måste den granskas igen.
     Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
   - Hela databasen skickas med varje fråga och cachas i fem minuter. Första frågan kostar
     ungefär 2–3 kr och följdfrågor under 1 kr. Kostnaden visas efter varje svar. Priserna står i
@@ -587,7 +593,8 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   2. Kör `npm run forlagor` i `backend`. Texten anonymiseras och delas upp i avsnitt i
      `forlagor.db`. Den anonymiserade texten läggs också i `anonymiserat`.
   3. Läs igenom `anonymiserat`. Skriv ord som missats i `dolj-ocksa.txt` och kör igen.
-  4. Ta bort originalen. `npm run forlagor -- --ta-bort 3` tar bort förlaga 3.
+  4. Ta bort originalen. `npm run forlagor -- --ta-bort 3` tar bort förlaga 3 ur databasen, men
+     inte originalfilen. Ligger den kvar i `original` läses den in igen vid nästa körning.
 - **Svenska valideringsmeddelanden** (2026-09-09): webbläsarens inbyggda
   valideringspopup för straffvärde-fältet visades tidigare på webbläsarens språk
   (t.ex. engelska: "Value must be less than or equal to 6") mitt i en annars helt

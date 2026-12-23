@@ -4,10 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-import { analysera, hittaAtalspunkter, hittaSignal, hittaBrott, hittaDatum } from "../../docs/analys.js";
+import { analysera, forKlient, hittaAtalspunkter, hittaSignal, hittaBrott, hittaDatum } from "../../docs/analys.js";
 import { ARGUMENT, RUBRICERING, INVANDNINGAR, GRUPPER } from "../../docs/argument.js";
 import { byggKontext, foreslaArgument, hittaInvandningar, byggUtkast } from "../../docs/utkast.js";
-import { lasFil, lasDocx, skapaDocx } from "../../docs/filer.js";
+import { aterstallLage, farErsattaUtkast, fyllFalt } from "../../docs/dokument.js";
+import { lasFil, lasDocx, saknadTextNotis, skapaDocx } from "../../docs/filer.js";
 import { domText } from "../../docs/pm.js";
 import { berakna } from "../../docs/calc.js";
 import { STRAFFSKALOR } from "../src/straffskalor.js";
@@ -44,7 +45,7 @@ const rakna = (brott, extra = {}) => berakna({
 
 function utkast({ filer = [FIL], res = rakna([]), val = {}, valj = (a) => a.foreslagen } = {}) {
   const fakta = analysera(filer, STRAFFSKALOR, IDAG);
-  const ctx = byggKontext({ res, fakta, idag: new Date(IDAG) });
+  const ctx = byggKontext({ res, fakta, installning: val.installning, idag: new Date(IDAG) });
   return byggUtkast({
     val: { typ: "yttrande", installning: "", malnr: "", domstol: "", klient: "", ...val },
     fakta, ctx, argument: foreslaArgument(filer, ctx).filter(valj), invandningar: hittaInvandningar(filer), res,
@@ -130,7 +131,7 @@ test("byggUtkast: yrkanden, citat med källa, siffror ur kalkylatorn och arbetsb
   assert.match(html, /ersatt målsäganden för varorna\.” \(stamning\.pdf, s\. 2\)/);
   assert.match(html, /NJA 2025:12\.<\/strong>/);
   assert.match(html, /Arbetsblad.*Planering och systematik.*Gärningen var planerad/);
-  assert.match(html, /ska stöld bedömas som ringa stöld och rån bedömas som grov stöld\./);
+  assert.match(html, /Vid en fällande dom ska stöld i stället bedömas som ringa stöld, och rån som grov stöld\./);
   assert.doesNotMatch(html, /undefined|\[object|NaN|kalkylatorn/);
 });
 
@@ -159,4 +160,163 @@ test("lasFil: tydliga fel för fel format och tomma filer", async () => {
   await assert.rejects(lasFil(new File(["x"], "a.png")), /Bara PDF/);
   await assert.rejects(lasFil(new File(["  "], "a.txt")), /ingen text/);
   assert.deepEqual(await lasFil(new File(["Hej"], "a.TXT")), { namn: "a.TXT", sidor: ["Hej"] });
+});
+
+// ---- Den tilltalades ålder ----
+
+const medText = (text) => analysera([{ namn: "a", sidor: [text] }], STRAFFSKALOR, IDAG);
+const PUNKT = "\n1. STÖLD (8 kap. 1 § brottsbalken)\nKim Exempel har den 5 oktober 2026 stulit varor.";
+
+test("ålder: personnummer som hör till målsägande eller vittne används aldrig", () => {
+  for (const text of [
+    "Tilltalad: Kim Exempel\nMålsägande: Anna Testberg, 19850101-1234",
+    "Tilltalad: Kim Exempel, adress okänd\nVittne\nOlle Prov\nPersonnummer 19850101-1234",
+    "Den tilltalade Kim Exempel slog Anna Testberg, 19850101-1234.",
+    "Misstänkt\nMålsägande Anna Testberg, 19850101-1234",
+    "Hörd person\nTestberg, Anna\nPersonnummer\n19850101-1234\nDen hörde är\nMålsägande\nBrott där Kim är misstänkt",
+  ]) assert.equal(medText(text + PUNKT).alder, null, text);
+});
+
+test("ålder: den tilltalades eget personnummer hittas i olika uppställningar", () => {
+  for (const text of [
+    "Målsägande: Anna Testberg, 19850101-1234\nTilltalad: Kim Exempel, 20061001-1234",
+    "Misstänkt (Efternamn och förnamn)\nExempel, Kim\nPersonnummer\n20061001-1234",
+    "Hörd person\nExempel, Kim\nPersonnummer\n061001-1234\nDen hörde är\nMisstänkt",
+    "TILLTALAD\nKim Exempel (20061001-1234)",
+    "Tilltalad: 20061001-1234",
+  ]) assert.equal(medText(text + PUNKT).alder, 20, text);
+});
+
+test("ålder: flera tilltalade hålls isär och klienten avgör vems ålder som används", () => {
+  const f = medText(`Tilltalade
+Kim Exempel, 20061001-1234
+Robin Prov, 19900101-1234
+Målsägande: Anna Testberg, 19850101-1234
+
+1. STÖLD (8 kap. 1 § brottsbalken)
+Robin Prov har den 5 oktober 2025 stulit varor.
+
+2. RÅN (8 kap. 5 § brottsbalken)
+Kim Exempel och Robin Prov har den 5 oktober 2026 rånat Anna Testberg.`);
+  assert.deepEqual(f.tilltalade, [
+    { namn: "Kim Exempel", alder: 20, forstaDatum: "2026-10-05" },
+    { namn: "Robin Prov", alder: 35, forstaDatum: "2025-10-05" },
+  ]);
+  assert.deepEqual([f.alder, f.klient], [null, ""]);
+  const vald = (klient) => { const v = forKlient(f, klient); return [v.alder, v.forstaDatum]; };
+  assert.deepEqual(vald("Prov, Robin"), [35, "2025-10-05"]);
+  assert.deepEqual(vald("Kim"), [20, "2026-10-05"]);
+  assert.deepEqual(vald(""), [null, null]);
+  assert.deepEqual(vald("Någon Annan"), [null, null]);
+  assert.equal(byggKontext({ res: rakna([]), fakta: forKlient(f, "") }).ungdomsreduktion, false);
+  // Bara den ena har ett personnummer: åldern får inte användas för den andra.
+  const en = medText("Tilltalad: Kim Exempel, 20061001-1234\nTilltalad: Robin Prov" + PUNKT);
+  assert.deepEqual([en.alder, en.klient, forKlient(en, "Robin Prov").alder, forKlient(en, "Kim Exempel").alder], [null, "", null, 20]);
+});
+
+// ---- Fälten, inställningen och utkastet ----
+
+test("fyllFalt: egna uppgifter står kvar, ifyllda följer filerna", () => {
+  const tomt = { malnr: "", domstol: "", klient: "", installning: "fornekar" };
+  const a = fyllFalt(tomt, {}, { malnr: "B 1-26", domstol: "Örebro tingsrätt", klient: "Kim Exempel" });
+  assert.deepEqual(a.val, { malnr: "B 1-26", domstol: "Örebro tingsrätt", klient: "Kim Exempel", installning: "fornekar" });
+  // Användaren skriver en egen klient. Sedan byts filen, och till sist tas den bort.
+  const egen = { val: { ...a.val, klient: "Robin Prov" }, auto: { ...a.auto, klient: false } };
+  const b = fyllFalt(egen.val, egen.auto, { malnr: "B 2-26", domstol: "", klient: "Anna Testberg" });
+  assert.deepEqual(b.val, { malnr: "B 2-26", domstol: "", klient: "Robin Prov", installning: "fornekar" });
+  const c = fyllFalt(b.val, b.auto, { malnr: "", domstol: "", klient: "" });
+  assert.deepEqual(c.val, { malnr: "", domstol: "", klient: "Robin Prov", installning: "fornekar" });
+});
+
+test("bevisargumentet förväljs inte vid erkännande", () => {
+  const fakta = analysera([FIL], STRAFFSKALOR, IDAG);
+  const bevis = (installning) => foreslaArgument([FIL], byggKontext({ res: rakna([]), fakta, installning })).find((a) => a.id === "bevis");
+  assert.equal(bevis("erkanner").foreslagen, false);
+  for (const i of ["", "fornekar", "delvis"]) assert.equal(bevis(i).foreslagen, true, i);
+});
+
+test("\"förnekar inte\" är inget förnekande", () => {
+  const [bevis, utredning] = ["bevis", "utredning"].map((id) => ARGUMENT.find((a) => a.id === id));
+  const traff = (mening, regel) => hittaSignal([{ namn: "a", sidor: [mening] }], regel).length === 1;
+  for (const m of ["Kim förnekar inte gärningen.", "Kim förnekar ej stölden.", "Kim har inte förnekat stölden.", "Därför förnekar hon inte brottet.", "Kim bestrider inte kravet.", "Kim har aldrig bestritt det."]) {
+    assert.equal(traff(m, bevis), false, m);
+  }
+  for (const m of ["Kim förnekar brott.", "Kim förnekar inte stölden men förnekar rånet.", "Kim nekar.", "Kim bestrider kravet.", "Kim förnekar att hon inte betalade.", "Förnekar gärningen."]) {
+    assert.equal(traff(m, bevis), true, m);
+  }
+  assert.equal(traff("Kim förnekar inte stölden utan erkänner den.", utredning), true);
+  assert.equal(traff("Kim erkänner stölden men förnekar rånet.", utredning), false);
+});
+
+test("ett redigerat utkast ersätts bara efter en fråga", () => {
+  const fragor = [];
+  const fraga = (svar) => () => { fragor.push(svar); return svar; };
+  assert.equal(farErsattaUtkast({ html: "", redigerat: false }, fraga(false)), true);
+  assert.equal(farErsattaUtkast({ html: "<p>", redigerat: false }, fraga(false)), true);
+  assert.deepEqual(fragor, []);
+  assert.equal(farErsattaUtkast({ html: "<p>", redigerat: true }, fraga(false)), false);
+  assert.equal(farErsattaUtkast({ html: "<p>", redigerat: true }, fraga(true)), true);
+  assert.deepEqual(fragor, [false, true]);
+  // Ett utkast som sparats före ändringen kan vara redigerat.
+  assert.deepEqual([aterstallLage({ html: "<p>" }), aterstallLage({ html: "<p>", redigerat: false }), aterstallLage(undefined)].map((l) => l.redigerat), [true, false, false]);
+});
+
+test("omrubricering: meningen fungerar med ett, två och tre brott", () => {
+  const mening = (typer) => /Vid en fällande dom ska [^.]*\./.exec(utkast({ filer: [], res: rakna(typer.map((t) => [t, 80])), valj: (a) => a.id === "rubricering" }))[0];
+  assert.equal(mening(["ran"]), "Vid en fällande dom ska rån i stället bedömas som grov stöld.");
+  assert.equal(mening(["stold", "ran"]), "Vid en fällande dom ska stöld i stället bedömas som ringa stöld, och rån som grov stöld.");
+  assert.equal(mening(["stold", "ran", "grovt_ran"]), "Vid en fällande dom ska stöld i stället bedömas som ringa stöld, rån som grov stöld, och grovt rån som rån av normalgraden.");
+});
+
+test("mängdrabatten beskrivs efter den modell som används", () => {
+  const text = (brott, modell) => utkast({ filer: [], res: rakna(brott, { modell }), valj: (a) => a.id === "mangdrabatt" });
+  const latta = [["stold", 10], ["stold", 6]], svara = [["ran", 24], ["stold", 6]];
+  assert.match(text(latta, "halvering"), /Med minskande tillägg blir det samlade straffvärdet/);
+  assert.match(text(latta, "andelsmodell"), /svåraste brottet fullt ut och hälften av vart och ett av de övriga blir det samlade straffvärdet <strong>13.månader/);
+  assert.match(text(svara, "andelsmodell"), /fullt ut och en tredjedel av vart och ett av de övriga blir det samlade straffvärdet <strong>26.månader/);
+  for (const b of [latta, svara]) assert.doesNotMatch(text(b, "andelsmodell"), /minskande/);
+});
+
+// ---- Filer ----
+
+test("Word: tabbstopp i styckeformatet räknas inte som tecken, men tabbar i texten gör det", async () => {
+  // En okomprimerad zip-fil med bara word/document.xml.
+  const las = (inre) => {
+    const xml = new TextEncoder().encode(`<w:document><w:body>${inre}</w:body></w:document>`);
+    const namn = new TextEncoder().encode("word/document.xml");
+    const b = Buffer.alloc(30 + namn.length + xml.length + 46 + namn.length + 22);
+    b.writeUInt32LE(0x04034b50, 0); b.writeUInt16LE(namn.length, 26); b.set(namn, 30); b.set(xml, 30 + namn.length);
+    const r = 30 + namn.length + xml.length;
+    b.writeUInt32LE(0x02014b50, r); b.writeUInt32LE(xml.length, r + 20); b.writeUInt16LE(namn.length, r + 28); b.set(namn, r + 46);
+    const s = r + 46 + namn.length;
+    b.writeUInt32LE(0x06054b50, s); b.writeUInt16LE(1, s + 10); b.writeUInt32LE(r, s + 16);
+    return lasDocx(new Uint8Array(b));
+  };
+  const stopp = '<w:pPr><w:tabs><w:tab w:val="left" w:pos="720"/><w:tab w:val="right" w:pos="9000"/></w:tabs></w:pPr>';
+  assert.equal(await las(`<w:p>${stopp}<w:r><w:t>Mål</w:t><w:tab/><w:t>B 1-26</w:t></w:r></w:p>`), "Mål\tB 1-26\n");
+  assert.equal(await las(`<w:p><w:pPr><w:tabs/></w:pPr><w:r><w:t>Kvar</w:t></w:r></w:p><w:p>${stopp}<w:r><w:t>Två</w:t></w:r></w:p>`), "Kvar\nTvå\n");
+});
+
+// Minsta möjliga PDF med en sida per text. Tom text ger en sida utan text, som en inskannad sida.
+function pdf(texter) {
+  const obj = ["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Count ${texter.length}/Kids[${texter.map((_, i) => `${4 + i * 2} 0 R`).join(" ")}]>>`, "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"];
+  texter.forEach((t, i) => {
+    const strom = t ? `BT /F1 12 Tf 50 700 Td (${t}) Tj ET` : "0 0 100 100 re f";
+    obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents ${5 + i * 2} 0 R>>`, `<</Length ${strom.length}>>stream\n${strom}\nendstream`);
+  });
+  let ut = "%PDF-1.4\n";
+  const pos = obj.map((o, i) => { const p = ut.length; ut += `${i + 1} 0 obj${o}endobj\n`; return p; });
+  const xref = ut.length;
+  ut += `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n${pos.map((p) => `${String(p).padStart(10, "0")} 00000 n \n`).join("")}trailer<</Size ${obj.length + 1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`;
+  return new File([ut], "a.pdf");
+}
+
+test("PDF: sidor utan text ger en varning", async () => {
+  const blandad = await lasFil(pdf(["Hej", "", "Svej", "", ""]));
+  assert.deepEqual([blandad.sidor.map((s) => s.trim()), blandad.utanText], [["Hej", "", "Svej", "", ""], [2, 4, 5]]);
+  assert.equal(saknadTextNotis(blandad), "Sidorna 2 och 4–5 saknar text och är inte genomsökta. De kan vara inskannade.");
+  assert.equal(saknadTextNotis({ utanText: [3] }), "Sidan 3 saknar text och är inte genomsökt. Den kan vara inskannad.");
+  const hel = await lasFil(pdf(["Hej"]));
+  assert.deepEqual([hel.utanText, saknadTextNotis(hel)], [undefined, ""]);
+  await assert.rejects(lasFil(pdf(["", ""])), /ingen text/);
 });

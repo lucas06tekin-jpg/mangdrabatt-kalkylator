@@ -3,6 +3,8 @@
 import { escapaHtml as esc } from '../calc.js';
 import { inlastaFiler } from '../dokument.js';
 import { tillHtml } from './format.js';
+import { saknadTextNotis } from '../filer.js';
+import { nastaSteg } from './granskning.js';
 
 document.getElementById('dok-panel').insertAdjacentHTML('afterend', `
   <section class="panel panel-full" id="ai-panel" aria-labelledby="ai-heading">
@@ -18,7 +20,6 @@ document.getElementById('dok-panel').insertAdjacentHTML('afterend', `
     <p id="ai-status" class="panel-note" role="status"></p>
     <div class="dok-knappar">
       <button type="button" id="ai-skicka" class="btn-primary">Granska före sändning</button>
-      <button type="button" id="ai-andra" class="btn-secondary" hidden>Anonymisera igen</button>
       <button type="button" id="ai-filer" class="btn-secondary">Hämta text från filerna i panel 4</button>
       <button type="button" id="ai-ny" class="btn-secondary" hidden>Nytt fall</button>
     </div>
@@ -30,7 +31,8 @@ const EXEMPEL = 'Till exempel: 20-åring, åtalad för två stölder och ett rå
 const kallor = new Map();
 let maxTecken = 300000;
 let samtalsId = null;
-let granskad = false;
+let granskad = null; // den text som användaren har fått granska
+let skickat = ''; // det som skickats i samtalet, så att nya namn får nya nummer
 let upptagen = false;
 
 const status = (text, arFel = false) => {
@@ -39,14 +41,16 @@ const status = (text, arFel = false) => {
 };
 
 function visaLage() {
-  el('ai-skicka').textContent = granskad ? 'Skicka till AI' : samtalsId ? 'Skicka' : 'Granska före sändning';
+  const steg = nastaSteg(el('ai-text').value, granskad);
+  el('ai-skicka').textContent = { skicka: 'Skicka till AI', 'granska-igen': 'Granska ändringarna' }[steg]
+    ?? (samtalsId ? 'Skicka' : 'Granska före sändning');
+  el('ai-text').readOnly = upptagen;
   el('ai-skicka').disabled = upptagen;
-  el('ai-andra').hidden = !granskad;
   el('ai-ny').hidden = !el('ai-samtal').hasChildNodes();
   el('ai-filer').hidden = samtalsId !== null;
   el('ai-etikett').textContent = samtalsId ? 'Ställ en följdfråga' : 'Beskriv fallet';
   el('ai-text').placeholder = samtalsId ? 'Till exempel: Vilken av domarna talar starkast emot oss?' : EXEMPEL;
-  el('ai-text').rows = samtalsId && !granskad ? 3 : 7;
+  el('ai-text').rows = samtalsId && granskad === null ? 3 : 7;
 }
 
 async function anropa(vag, data) {
@@ -59,11 +63,13 @@ const uppskatta = (text) => (text.length / 3 * 40 / 1e6 + (samtalsId ? 0.5 : 2.5
 
 // Anonymiserar texten och visar den. Följdfrågor där inget behövde ändras skickas direkt.
 async function granska() {
-  const { text, osakra } = await (await anropa('api/anonymisera', { text: el('ai-text').value })).json();
-  const oandrad = text === el('ai-text').value && osakra.length === 0;
+  const fore = el('ai-text').value;
+  const { text, osakra } = await (await anropa('api/anonymisera', { text: fore, tidigare: skickat })).json();
+  const oandrad = text === fore && osakra.length === 0;
   el('ai-text').value = text;
+  // Läses tillbaka ur rutan, eftersom webbläsaren kan ändra radbrytningar.
+  granskad = el('ai-text').value;
   if (samtalsId && oandrad) return skicka();
-  granskad = true;
   status(`Läs igenom texten och ta bort allt som kan peka ut någon.${osakra.length > 0 ? ` Kan vara namn: ${osakra.join(', ')}.` : ''} Uppskattad kostnad: ca ${uppskatta(text).toFixed(0)} kr.`);
   el('ai-text').focus();
 }
@@ -77,7 +83,7 @@ function laggTill(klass, html) {
 }
 
 async function skicka() {
-  const text = el('ai-text').value.trim();
+  const text = granskad.trim();
   const fraga = laggTill('ai-fraga', text.length > 600
     ? `<details><summary>${esc(text.slice(0, 200))} …</summary><p>${esc(text)}</p></details>` : `<p>${esc(text)}</p>`);
   const ruta = laggTill('ai-svar', '<p class="ai-vantar">AI:n läser fallet och databasen …</p>');
@@ -106,7 +112,8 @@ async function skicka() {
     throw e;
   }
   samtalsId = klar.id;
-  granskad = false;
+  granskad = null;
+  skickat += `${text}\n`;
   el('ai-text').value = '';
   if (klar.avklippt) laggTill('ai-varning', '<p>Svaret blev för långt och klipptes av. Be om fortsättningen.</p>');
   if (klar.okanda.length > 0) laggTill('ai-varning', `<p><strong>Kontrollera:</strong> ${esc(klar.okanda.join(', '))} finns inte i databasen och kan vara påhittat.</p>`);
@@ -132,22 +139,28 @@ async function korNar(gor) {
   visaLage();
 }
 
-el('ai-skicka').addEventListener('click', () => korNar(() => (granskad ? skicka() : granska())));
-el('ai-andra').addEventListener('click', () => korNar(granska));
+el('ai-skicka').addEventListener('click', () => korNar(() => (nastaSteg(el('ai-text').value, granskad) === 'skicka' ? skicka() : granska())));
+// Ändras texten efter granskningen måste den anonymiseras och granskas igen.
+el('ai-text').addEventListener('input', () => {
+  if (nastaSteg(el('ai-text').value, granskad) === 'granska-igen') status('Du har ändrat texten. Den måste granskas igen innan den kan skickas.');
+  visaLage();
+});
 el('ai-filer').addEventListener('click', () => {
   const filer = inlastaFiler();
   if (filer.length === 0) { status('Inga filer är inlästa. Lägg in dem i panel 4 först.', true); return; }
   // Filnamn kan innehålla namn på personer och tas därför inte med.
   el('ai-text').value = filer.map((f, i) => `--- Dokument ${i + 1} ---\n${f.sidor.join('\n')}`).join('\n\n');
-  granskad = false;
-  status('Texten är hämtad men inte skickad. Ta gärna bort delar som inte behövs.');
+  granskad = null;
+  status(['Texten är hämtad men inte skickad. Ta gärna bort delar som inte behövs.',
+    ...filer.map((f, i) => (f.utanText ? `Dokument ${i + 1}: ${saknadTextNotis(f)}` : ''))].filter(Boolean).join(' '));
   visaLage();
 });
 el('ai-ny').addEventListener('click', () => {
   if (upptagen) return;
   if (samtalsId) fetch(`api/chatt/${samtalsId}`, { method: 'DELETE' }).catch(() => {});
   samtalsId = null;
-  granskad = false;
+  granskad = null;
+  skickat = '';
   el('ai-samtal').replaceChildren();
   el('ai-text').value = '';
   status('');
