@@ -9,7 +9,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent } from "../../docs/calc.js";
+import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent, livstidMojligt, entydigBrottstyp, escapaHtml } from "../../docs/calc.js";
+import { STRAFFSKALOR as ALLA_STRAFFSKALOR } from "../src/straffskalor.js";
 
 const ANDELSMODELL = "andelsmodell";
 
@@ -217,6 +218,41 @@ test("berakna: 14-åringar kan bara dömas för brott med minst 4 års fängelse
   assert.equal(rakna(13, ran).ejStraffbara.length, 1);
   assert.equal(rakna(15, brott("stold", 5)).ejStraffbara.length, 0);
   assert.equal(rakna(null, brott("stold", 5)).ejStraffbara.length, 0);
+});
+
+test("livstidMojligt: kräver mer än ett brott med 12 års maxstraff, från 1 aug 2026", () => {
+  const sgm = (falt = {}) => ({ typId: "synnerligen_grov_misshandel", manader: 100, ...falt });
+  const kan = (brott, alder) => livstidMojligt(brott, ALLA_STRAFFSKALOR, alder);
+  assert.equal(kan([sgm(), sgm()]), true);
+  assert.equal(kan([sgm(), sgm({ foreUngdomsreform: true })]), true); // 1 aug-9 sep 2026
+  assert.equal(kan([sgm(), sgm(), { typId: "stold", manader: 5 }]), true);
+  assert.equal(kan([sgm()]), false);
+  assert.equal(kan([sgm(), { typId: "grovt_ran", manader: 100 }]), false);
+  assert.equal(kan([sgm(), sgm({ foreReform: true })]), false); // äldre maxstraff: 10 år
+  assert.equal(kan([sgm({ foreReform: true }), sgm({ foreReform: true })]), false);
+  assert.equal(kan([]), false);
+});
+
+test("livstidMojligt: inte för den som var under 18 år vid brottet", () => {
+  const tva = [1, 2].map((instId) => ({ instId, typId: "synnerligen_grov_misshandel", manader: 100 }));
+  assert.deepEqual([14, 17, 18, 30, null].map((a) => livstidMojligt(tva, ALLA_STRAFFSKALOR, a)), [false, false, true, true, true]);
+  const res = berakning({ brott: tva, straffskalor: ALLA_STRAFFSKALOR });
+  assert.equal(res.livstidMojligt, true);
+  assert.equal(res.takManader, 216); // taket för tidsbestämda straff är oförändrat
+});
+
+test("entydigBrottstyp: varje brottstyp går att välja med sitt eget namn", () => {
+  for (const s of ALLA_STRAFFSKALOR) {
+    assert.equal(entydigBrottstyp(ALLA_STRAFFSKALOR, ` ${s.namn.toUpperCase()} `)?.id, s.id);
+  }
+  assert.equal(entydigBrottstyp(ALLA_STRAFFSKALOR, "inbrott")?.id, "inbrottsstold"); // enda delträffen
+  assert.equal(entydigBrottstyp(ALLA_STRAFFSKALOR, "grov"), null); // flera delträffar
+  assert.equal(entydigBrottstyp(ALLA_STRAFFSKALOR, "finns inte"), null);
+});
+
+test("escapaHtml: tecken som kan bryta HTML eller ett attribut ersätts", () => {
+  assert.equal(escapaHtml(`Vad är "ocker"? <b> & 'x'`), "Vad är &quot;ocker&quot;? &lt;b&gt; &amp; &#39;x&#39;");
+  assert.equal(escapaHtml(null), "");
 });
 
 test("ungdomsfraktion: brott före 10 sep 2026 följer de äldre kvoterna för 15-20 år", () => {

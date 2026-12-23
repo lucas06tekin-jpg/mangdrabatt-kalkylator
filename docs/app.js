@@ -1,6 +1,7 @@
 import {
   formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna,
   avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
+  escapaHtml as esc, sokBrottstyper, entydigBrottstyp,
 } from './calc.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
@@ -133,10 +134,10 @@ function renderStraffskalorFakta() {
     dt.textContent = `${s.namn} (${s.paragraf})`;
     const dd = document.createElement('dd');
     dd.innerHTML = `
-      ${s.skala_text}${s.aldre && s.aldre.skala_text ? `<br>Före 1 aug 2026: ${s.aldre.skala_text}` : ''}
+      ${esc(s.skala_text)}${s.aldre && s.aldre.skala_text ? `<br>Före 1 aug 2026: ${esc(s.aldre.skala_text)}` : ''}
       <details class="lagtext-details">
         <summary>Visa lagtext</summary>
-        <p>${s.lagtext}</p>
+        <p>${esc(s.lagtext)}</p>
       </details>
     `;
     dl.appendChild(dt);
@@ -178,10 +179,15 @@ function fyllBrottstypDropdown() {
     oppnaBrottstypLista();
   });
   sokInput.addEventListener('keydown', hanteraBrottstypTangent);
+  // Den som skriver ett helt brottsnamn och går vidare utan Enter har också valt brottet.
+  // Annars skulle fältet tyst gå tillbaka till den förra brottstypen.
   sokInput.addEventListener('blur', () => {
+    const skrivet = sokInput.value.trim().toLowerCase();
+    const valtId = document.getElementById('brottstyp').value;
+    const exakt = state.straffskalor.find((s) => s.namn.toLowerCase() === skrivet);
+    if (exakt && exakt.id !== valtId) valjBrottstyp(exakt.id);
+    else aterstallBrottstypText();
     stangBrottstypLista();
-    const vald = skalaFor(state.straffskalor, document.getElementById('brottstyp').value);
-    sokInput.value = vald ? vald.namn : '';
   });
   // mousedown (inte click) på listan förhindras från att blur:a sökfältet, så att
   // klicket hinner registreras av click-lyssnaren nedan innan fältet stängs/återställs.
@@ -197,10 +203,14 @@ function fyllBrottstypDropdown() {
   });
 }
 
+function aterstallBrottstypText() {
+  const vald = skalaFor(state.straffskalor, document.getElementById('brottstyp').value);
+  document.getElementById('brottstyp-sok').value = vald ? vald.namn : '';
+}
+
 function renderBrottstypLista(filterText) {
   const lista = document.getElementById('brottstyp-lista');
-  const sok = filterText.trim().toLowerCase();
-  const traffar = state.straffskalor.filter((s) => s.namn.toLowerCase().includes(sok));
+  const traffar = sokBrottstyper(state.straffskalor, filterText);
 
   lista.innerHTML = '';
   brottstypAktivIndex = -1;
@@ -287,14 +297,15 @@ function hanteraBrottstypTangent(e) {
   } else if (e.key === 'Enter') {
     e.preventDefault();
     if (lista.hidden) return;
-    if (brottstypAktivIndex >= 0 && alternativ[brottstypAktivIndex]) {
-      valjBrottstyp(alternativ[brottstypAktivIndex].dataset.id);
-      document.getElementById('brottstyp-sok').blur();
-    } else if (alternativ.length === 1) {
-      valjBrottstyp(alternativ[0].dataset.id);
-      document.getElementById('brottstyp-sok').blur();
+    const sokInput = document.getElementById('brottstyp-sok');
+    const valtId = alternativ[brottstypAktivIndex]?.dataset.id
+      ?? entydigBrottstyp(state.straffskalor, sokInput.value)?.id;
+    if (valtId) {
+      valjBrottstyp(valtId);
+      sokInput.blur();
     }
   } else if (e.key === 'Escape') {
+    aterstallBrottstypText();
     document.getElementById('brottstyp-sok').blur();
   }
 }
@@ -456,8 +467,8 @@ function renderBrottLista({ viktade }) {
     const li = document.createElement('li');
     li.innerHTML = `
       <span><span class="brott-rank">${i + 1}</span>
-        <span class="brott-namn">${skala.namn}</span>
-        <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})${datumText(b)}</span>
+        <span class="brott-namn">${esc(skala.namn)}</span>
+        <span class="brott-meta"> — ${formatManader(b.manader)} (${esc(skala.paragraf)})${datumText(b)}</span>
         ${b.vikt < 1 ? `<span class="brott-meta"> · räknas med ${formatManader(b.viktatVarde)} (${Math.round(b.vikt * 100)} %)</span>` : ''}
       </span>
     `;
@@ -579,7 +590,7 @@ function renderResultat(res) {
   const alderNotis = res.ejStraffbara.length > 0
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> ${bara14
         ? `en 14-åring kan inte dömas till påföljd för ${[...new Set(res.ejStraffbara.map((b) =>
-            skalaFor(state.straffskalor, b.typId).namn.toLowerCase() + datumText(b)))].join(', ')}. 14 år räcker bara
+            esc(skalaFor(state.straffskalor, b.typId).namn.toLowerCase()) + datumText(b)))].join(', ')}. 14 år räcker bara
           för brott med minst 4 års fängelse i straffskalan, begångna från den 10 september 2026
           (1 kap. 6 § BrB).${res.ejStraffbara.length < res.sorterade.length ? ' Ta bort de brotten för att se rätt resultat.' : ''}`
         : 'den som var under 14 år vid brottet kan inte dömas till påföljd (1 kap. 6 § BrB). Resultatet ovan gäller en vuxen.'}</p>`
@@ -596,6 +607,12 @@ function renderResultat(res) {
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> för brott med minst 12 års fängelse som maxstraff ska
         ungdomsreduktionen ofta vara mindre än schablonen. Straffet kan därför bli längre än rad e visar.</p>`
     : '';
+  const livstidNotis = res.livstidMojligt
+    ? `<p class="resultat-notis-golv"><strong>Livstid kan dömas ut:</strong> mer än ett av brotten har 12 års fängelse som
+        maxstraff. Rätten får då döma till livstid (26 kap. 2 § fjärde stycket BrB). Taket i rad c gäller bara
+        tidsbestämda straff. För livstid krävs att brotten tillsammans är lika allvarliga som ett enskilt brott
+        som ger livstid.</p>`
+    : '';
   // Förklarar spannet i rad e, och varför en 18-20-åring kan sakna reduktion för vissa brott.
   const undantagna = res.sorterade.filter((b) => undantagetFranAldreReduktion(res.alderVidBrott, b, state.straffskalor));
   const ungdomsNotiser = [];
@@ -608,7 +625,7 @@ function renderResultat(res) {
   if (undantagna.length > 0) {
     ungdomsNotiser.push(`18–20-åringar får ingen ungdomsreduktion för brott med minst 1 års fängelse i straffskalan
       eller ett straffvärde på minst 1 år. Det gäller här ${[...new Set(undantagna.map((b) =>
-        skalaFor(state.straffskalor, b.typId).namn.toLowerCase()))].join(', ')}.${visaUngdomsRad && arSpann && !blandadeDatum
+        esc(skalaFor(state.straffskalor, b.typId).namn.toLowerCase())))].join(', ')}.${visaUngdomsRad && arSpann && !blandadeDatum
         ? ' Rad e visar därför ett spann. Ju mer av straffvärdet som kommer från de brotten, desto närmare det högre värdet.' : ''}`);
   }
   const ungdomsNotis = ungdomsNotiser
@@ -626,7 +643,7 @@ function renderResultat(res) {
       <span class="label">c) Tak enligt 26 kap. 2 § BrB (${res.takRegel === 'aldre'
         ? 'äldre lydelse: svåraste maxstraffet plus 1, 2 eller 4 år'
         : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, ${res.golvManader > 0 ? `golv ${formatManader(res.golvManader)}` : 'inget golv eftersom böter ingår i skalan'}
-        (svåraste brott: ${res.svarasteTyp ? res.svarasteTyp.namn : '–'})</span>
+        (svåraste brott: ${res.svarasteTyp ? esc(res.svarasteTyp.namn) : '–'})</span>
       <span class="varde">${formatManader(res.justeratResultat)}</span>
     </div>
     <div class="resultat-rad highlight">
@@ -634,6 +651,7 @@ function renderResultat(res) {
       <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1).replace('.', ',')} %)</span>
     </div>
     ${ungdomsRad}
+    ${livstidNotis}
     ${botesNotis}
     ${alderNotis}
     ${ungdomsNotis}
@@ -681,15 +699,15 @@ function renderTackning() {
     const doktrinKallor = state.forklarandeKallor.filter((f) => (f.brottstyper || []).includes(r.id));
     if (doktrinKallor.length > 0) {
       const lankar = doktrinKallor.map((f, i) => {
-        const text = doktrinKallor.length > 1 ? `[${i + 1}]` : f.kalla;
-        return `<a href="${f.kalla_url}" target="_blank" rel="noopener" class="tackning-doktrinlank" title="${f.kalla}: ${f.titel}">${text}</a>`;
+        const text = doktrinKallor.length > 1 ? `[${i + 1}]` : esc(f.kalla);
+        return `<a href="${esc(f.kalla_url)}" target="_blank" rel="noopener" class="tackning-doktrinlank" title="${esc(`${f.kalla}: ${f.titel}`)}">${text}</a>`;
       }).join(' ');
       delar.push(`${r.doktrin} doktrin-/förarbets${r.doktrin > 1 ? 'källor' : 'källa'} (${lankar})`);
     }
     const detaljer = delar.length > 0 ? delar.join(' · ') : 'inga referensdomar eller doktrinkällor ännu';
     return `
       <div class="tackning-rad${brist ? ' tackning-brist' : ''}">
-        <span class="tackning-namn">${r.namn}</span>
+        <span class="tackning-namn">${esc(r.namn)}</span>
         <span class="tackning-siffror">${detaljer}</span>
       </div>
     `;
@@ -712,15 +730,15 @@ function byggReferensdomLi(r, poang) {
     ? '<span class="verif-badge tagg-flerfaldighet">Flerfaldighetsexempel</span>'
     : '<span class="verif-badge tagg-gransdragning">Gränsdragning/enstaka brott</span>';
   li.innerHTML = `
-    <div class="ref-id">${r.id}
+    <div class="ref-id">${esc(r.id)}
       <span class="verif-badge ${verifClass}">${verifText}</span>
       ${flerfaldighetTagg}
       ${poang > 0 ? '<span class="verif-badge verif-relevant">Relevant för dina brott</span>' : ''}
       ${!r.tillganglig ? '<span class="otillganglig-tagg"> · källan ej nåbar just nu</span>' : ''}
     </div>
-    <div class="ref-meta">${r.domstol || ''} · Källa: ${r.kalla}</div>
-    <p class="ref-sammanfattning">${r.brott_sammanfattning}${r.straffvarde_text ? ' — ' + r.straffvarde_text : ''}</p>
-    <a class="ref-link" href="${r.kalla_url}" target="_blank" rel="noopener">Läs originalkällan ↗</a>
+    <div class="ref-meta">${esc(r.domstol)} · Källa: ${esc(r.kalla)}</div>
+    <p class="ref-sammanfattning">${esc(r.brott_sammanfattning)}${r.straffvarde_text ? ' — ' + esc(r.straffvarde_text) : ''}</p>
+    <a class="ref-link" href="${esc(r.kalla_url)}" target="_blank" rel="noopener">Läs originalkällan ↗</a>
   `;
   return li;
 }
@@ -821,9 +839,9 @@ async function laddaForklaringar() {
         ? '<span class="verif-badge verif-maskin">Endast sökmotorutdrag, ej öppnad</span>'
         : '<span class="verif-badge verif-manuell">Fulltext läst</span>';
       div.innerHTML = `
-        <h4>${f.titel} ${granskningTagg}${!f.tillganglig ? '<span class="otillganglig-tagg"> · källan ej nåbar just nu</span>' : ''}</h4>
-        <p>${f.sammanfattning}</p>
-        <a class="ref-link" href="${f.kalla_url}" target="_blank" rel="noopener">${f.kalla} ↗</a>
+        <h4>${esc(f.titel)} ${granskningTagg}${!f.tillganglig ? '<span class="otillganglig-tagg"> · källan ej nåbar just nu</span>' : ''}</h4>
+        <p>${esc(f.sammanfattning)}</p>
+        <a class="ref-link" href="${esc(f.kalla_url)}" target="_blank" rel="noopener">${esc(f.kalla)} ↗</a>
       `;
       (arPrincipdom(f) ? principLista : container).appendChild(div);
     }

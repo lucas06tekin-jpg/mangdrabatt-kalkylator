@@ -11,7 +11,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { parseRobots, pathAllowed, beslutaOmAtkomst } from "../src/robots.js";
+import { parseRobots, pathAllowed, beslutaOmAtkomst, tolkaRobotsSvar } from "../src/robots.js";
 
 const LAWLINE_ROBOTS = `
 User-Agent: Googlebot
@@ -155,4 +155,40 @@ Allow: /
     egenUA: "mangdrabattkalkylator/1.0",
   });
   assert.equal(tillaten, false);
+});
+
+test("pathAllowed: * och $ i sökvägar tolkas som jokertecken", () => {
+  const nekad = (regel, sokvag) => pathAllowed(parseRobots(`User-agent: *\nDisallow: ${regel}`), "*", sokvag) === false;
+  assert.equal(nekad("/*fs/*.png", "/xfs/bild.png"), true); // regeln finns hos lagen.nu
+  assert.equal(nekad("/*fs/*.png", "/dom/nja/2009s300"), false);
+  assert.equal(nekad("/hk/*", "/hk/sida"), true); // aklagare.se
+  assert.equal(nekad("/*.pdf$", "/a/b.pdf"), true);
+  assert.equal(nekad("/*.pdf$", "/a/b.pdf?x=1"), false);
+  assert.equal(nekad("/a$", "/a"), true);
+  assert.equal(nekad("/a$", "/ab"), false);
+  assert.equal(nekad("/a*a$", "/a"), false); // samma tecken får inte räknas två gånger
+  assert.equal(nekad("/*?sok=", "/lista?sok=ran"), true);
+});
+
+test("pathAllowed: Allow vinner över en lika lång Disallow, oavsett ordning", () => {
+  assert.equal(pathAllowed(parseRobots("User-agent: *\nDisallow: /a\nAllow: /a"), "*", "/a"), true);
+  assert.equal(pathAllowed(parseRobots("User-agent: *\nAllow: /a\nDisallow: /a"), "*", "/a"), true);
+});
+
+test("beslutaOmAtkomst: agentnamn jämförs utan versionsnummer", () => {
+  const beslut = (agent, egenUA) => beslutaOmAtkomst(
+    parseRobots(`User-agent: ${agent}\nDisallow: /\nUser-agent: *\nAllow: /`), "/sida",
+    { namngivnaAgenter: ["claudebot"], egenUA }
+  );
+  assert.equal(beslut("MangdrabattKalkylator", "mangdrabattkalkylator/1.0"), false);
+  assert.equal(beslut("MangdrabattKalkylator/2.0", "mangdrabattkalkylator"), false);
+  assert.equal(beslut("ClaudeBot/1.0", "mangdrabattkalkylator"), false);
+  assert.equal(beslut("AnnanBot", "mangdrabattkalkylator"), true);
+});
+
+test("tolkaRobotsSvar: serverfel och 429 nekar, 404 betyder inga regler", () => {
+  assert.equal(tolkaRobotsSvar(503, ""), null);
+  assert.equal(tolkaRobotsSvar(429, ""), null);
+  assert.deepEqual(tolkaRobotsSvar(404, "User-agent: *\nDisallow: /"), {});
+  assert.deepEqual(tolkaRobotsSvar(200, "User-agent: *\nDisallow: /")["*"].rules, [{ path: "/", allow: false }]);
 });

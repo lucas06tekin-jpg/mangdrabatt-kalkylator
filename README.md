@@ -19,7 +19,7 @@ appen för någon annan; all beräkning sker i webbläsaren.
 
 ## Köra/utveckla lokalt
 
-Kräver bara [Node.js](https://nodejs.org/) 22 eller senare (inget Python behövs). Node
+Kräver bara [Node.js](https://nodejs.org/) 22.13 eller senare (inget Python behövs). Node
 används bara som byggverktyg (uppdatera källcachen + exportera JSON) och för en enkel
 lokal förhandsgranskningsserver – inte för att driva den publicerade sajten.
 
@@ -55,6 +55,8 @@ har inget eget byggsteg, den serverar bara det som ligger i `docs/`.
     riktiga robots.txt-filerna för lawline.se, domstol.se och lagen.nu som lästes av under
     research. Innehåller ett regressionstest för just upptäckten att lawline.se nekar
     "ClaudeBot" trots att `User-agent: *` annars tillåter allt.
+  - `test/scraper.test.js` – tester för återförsök, omdirigeringar och stoppet när många
+    källor fallerar (utan riktiga nätverksanrop).
   - `test/seedSources.test.js` – dataintegritetstester: att varje `brottstyper`-id i en
     referensdom faktiskt finns i `straffskalor.js`, att inga id:n dubbleras, att varje
     straffskala har ett `familj`-fält. Skriven efter en genomgång inför utökningen till
@@ -942,6 +944,23 @@ Brottsdatumet avgör nu vilka ungdomsregler som används. De strängare reglerna
 - Ger brotten olika kvoter visas ett spann mellan den lägsta och den högsta, eftersom det inte
   finns någon fast formel för hur de ska vägas samman.
 
+### Livstid, sökning och källkontroll (2026-12-23)
+
+- **Livstid:** har mer än ett brott 12 års maxstraff visas nu att rätten får döma till livstid
+  (26 kap. 2 § fjärde stycket BrB, SFS 2026:1318). I appen gäller det synnerligen grov
+  misshandel från 1 augusti 2026. Före dess fanns inget brott med 12 års maxstraff, så någon
+  övergångsregel behövs inte (prop. 2025/26:218, avsnitt 8). Den som var under 18 år vid brottet
+  kan inte få livstid (29 kap. 7 § BrB).
+- **Brottstypssökningen:** ett helt brottsnamn väljs även när fler brott innehåller samma ord.
+  Tidigare gick bland annat rån, stöld och misshandel inte att välja med Enter.
+- **Källkontrollen:** en källa märks som otillgänglig först efter tre misslyckade försök. Fallerar
+  fler än 10 % av källorna avbryts körningen, och inget sparas eller publiceras.
+- **robots.txt:** `*` och `$` tolkas som jokertecken, agentnamn jämförs utan versionsnummer,
+  serverfel betyder nej, Allow vinner över en lika lång Disallow, och varje steg i en
+  omdirigering kontrolleras.
+- All text från datafilerna escapas innan den visas. Tabellen `kallstatus` i `cache.db`
+  användes aldrig och är borttagen.
+
 ## Testa
 
 ```bash
@@ -958,7 +977,8 @@ felet där gränsdragningsmål rankades lika högt som faktiska flerfaldighetsex
 
 `.github/workflows/refresh-cache.yml` kör `npm test` + `npm run build` i backend/ varje
 måndag (och kan triggas manuellt via GitHub-fliken "Actions" → "Uppdatera källcache" →
-"Run workflow"). Om något ändrats i `docs/data/*.json` (t.ex. att en källa blivit
+"Run workflow"). Fallerar fler än 10 % av källorna misslyckas körningen utan att något
+publiceras. Om något ändrats i `docs/data/*.json` (t.ex. att en källa blivit
 otillgänglig) committas och pushas det automatiskt, med tester som en gate innan det
 sker. Detta uppdaterar bara tillgänglighetsstatusen på redan verifierade källor - att
 lägga till nya referensdomar kräver fortsatt manuell research och en redigering av

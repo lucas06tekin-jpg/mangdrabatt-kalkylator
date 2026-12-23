@@ -39,6 +39,37 @@ function aldreTak(maxManader) {
   return maxManader + 48;
 }
 
+// För text som läggs in med innerHTML, både som innehåll och i attribut som title="...".
+export function escapaHtml(text) {
+  const tecken = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(text ?? "").replace(/[&<>"']/g, (t) => tecken[t]);
+}
+
+export function sokBrottstyper(straffskalor, text) {
+  const sok = text.trim().toLowerCase();
+  return straffskalor.filter((s) => s.namn.toLowerCase().includes(sok));
+}
+
+// Brottstypen som texten entydigt pekar ut, annars null. Exakt namn går före delträffar:
+// "Rån" ska välja rån även om "Grovt rån" också matchar.
+export function entydigBrottstyp(straffskalor, text) {
+  const traffar = sokBrottstyper(straffskalor, text);
+  const exakt = traffar.find((s) => s.namn.toLowerCase() === text.trim().toLowerCase());
+  return exakt ?? (traffar.length === 1 ? traffar[0] : null);
+}
+
+// 26 kap. 2 § fjärde stycket BrB (SFS 2026:1318): har mer än ett av brotten 12 års maxstraff
+// får det dömas till livstid. Före 1 aug 2026 fanns inget brott med 12 års maxstraff, så äldre
+// brott räknas inte (prop. 2025/26:218 s. 172-173). Den som var under 18 år vid brottet kan
+// inte få mer än 18 år (29 kap. 7 § andra stycket BrB).
+export const LIVSTID_MAXSTRAFF_MANADER = 144;
+
+export function livstidMojligt(brott, straffskalor, alderVidBrott = null) {
+  if (alderVidBrott != null && alderVidBrott < 18) return false;
+  return brott.filter((b) => !b.foreReform
+    && skalaForBrott(straffskalor, b).max_manader >= LIVSTID_MAXSTRAFF_MANADER).length > 1;
+}
+
 export function sorteradeBrott(brott) {
   return [...brott].sort((a, b) => b.manader - a.manader);
 }
@@ -205,6 +236,7 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
     golvManader, takManader, takRegel, svarasteTyp, justeratResultat,
     mangdrabattManader, mangdrabattProcent, modell,
     alderVidBrott, ungdomsfraktion: ungdomsfraktionMax, ungdomsfraktionMin, straffmatningsvarde, straffmatningsvardeMin, ejStraffbara,
+    livstidMojligt: livstidMojligt(sorterade, straffskalor, alderVidBrott),
   };
 }
 

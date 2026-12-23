@@ -32,15 +32,6 @@ CREATE TABLE IF NOT EXISTS forklarande_kallor (
     tillganglig INTEGER NOT NULL DEFAULT 1,
     auto_uppdateras INTEGER NOT NULL DEFAULT 1
 );
-
-CREATE TABLE IF NOT EXISTS kallstatus (
-    kalla TEXT PRIMARY KEY,
-    kategori TEXT NOT NULL,
-    robots_tillater INTEGER,
-    senast_forsokt TEXT,
-    status TEXT,
-    meddelande TEXT
-);
 `;
 
 let _db = null;
@@ -82,17 +73,6 @@ export function upsertForklarandeKalla(row) {
        granskningsdjup=excluded.granskningsdjup,
        senast_kontrollerad=excluded.senast_kontrollerad,
        tillganglig=excluded.tillganglig, auto_uppdateras=excluded.auto_uppdateras`
-  ).run(row);
-}
-
-export function upsertKallstatus(row) {
-  const db = getDb();
-  db.prepare(
-    `INSERT INTO kallstatus (kalla, kategori, robots_tillater, senast_forsokt, status, meddelande)
-     VALUES (@kalla, @kategori, @robots_tillater, @senast_forsokt, @status, @meddelande)
-     ON CONFLICT(kalla) DO UPDATE SET
-       kategori=excluded.kategori, robots_tillater=excluded.robots_tillater,
-       senast_forsokt=excluded.senast_forsokt, status=excluded.status, meddelande=excluded.meddelande`
   ).run(row);
 }
 
