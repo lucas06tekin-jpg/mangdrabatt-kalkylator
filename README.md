@@ -856,14 +856,10 @@ beställa avgörandet direkt från tingsrätten.
   källor): "Vart går gränsen för grovt narkotikabrott för heroin?" (mängdriktmärken
   per preparat, med hänvisning till SvJT 2013 s. 53 och NJA 1997 s. 193) och "Straff
   vid synnerligt grovt narkotikabrott" (bekräftar straffskalan 6-10 år).
-- **HD B 4262-12 (2013-12-20)** - en riktig HD-fulltext, inte bara ett
-  pressmeddelande: en kvinna utnyttjade sin äldre, psykiskt sjuka systers
-  oförstånd till att under tre veckor 2009 lura henne på värdepapper, kontanter
-  och en fastighet - sammanlagt ca 2 082 000 kr fördelat på tre transaktioner.
-  Tingsrätten dömde grovt ocker, hovrätten friade helt, HD återställde en fällande
-  dom men bara för ocker av normalgraden (en skiljaktig justitieråd ville döma
-  grovt). Ett rikt, verkligt HD-fall för `ocker`/`grovt_ocker` - som tidigare bara
-  hade ett enda, tunnare exempel vardera.
+- **HD B 4262-12 (2013-12-20)** - HD-fulltext om ocker mellan systrar (gåvor om
+  ca 2 082 000 kr). Rättad 2026-12-23: posten angav tidigare att HD dömde för ocker,
+  men HD fastställde hovrättens friande dom (3-2). Den fällande bedömningen (grovt
+  ocker, straffvärde 1 år) kommer från de två skiljaktiga justitieråden.
 
 **Bugg hittad och fixad under research**: `kontrolleraUrl()` i `scraper.js`
 försökte HEAD före GET för att spara bandbredd, men om HEAD-anropet kastade ett
