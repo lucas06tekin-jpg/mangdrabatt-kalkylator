@@ -1836,7 +1836,240 @@
       "verifieringsstatus": "manuell_fulltext",
       "senast_kontrollerad": "2026-12-23T11:13:39.380Z",
       "tillganglig": 1
+    },
+    {
+      "id": "NJA 2010 s. 485",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2010s485",
+      "domstol": "Högsta domstolen (mål B 2377-09, 2010-10-19) - \"Den kroniska sjukdomen\"",
+      "brott_sammanfattning": "En man deltog med slag och sparkar i ett överfall där medgärningsmannen också använde kniv. Han hade Crohns sjukdom och ville ha ett lindrigare straff. HD: sjukdom sänker straffet bara om den gör fängelsetiden särskilt plågsam eller förvärrar hälsan allvarligt. Så var det inte här.",
+      "straffvarde_text": "Grov misshandel: straffvärde 1 år 6 månader, fängelse 1 år 6 månader (HD fastställde hovrättens dom). Minimistraffet för grov misshandel var då 1 år, lägre än i dag.",
+      "brottstyper": [
+        "grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2010 s. 592",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2010s592",
+      "domstol": "Högsta domstolen (mål B 1720-10, 2010-11-29)",
+      "brott_sammanfattning": "GROV NARKOTIKASMUGGLING - 40 477 gram cannabisharts och 5 959 gram kokain. Den dömde riskerade att stängas ute från Schengenområdet där han hade bott i cirka 20 år. HD: när straffvärdet klart överstiger vad som krävs för maxstraffet behövs det mer för att sådana följder ska sänka straffet.",
+      "straffvarde_text": "Fängelse 10 år, då maxstraffet för ett enstaka brott (hovrätten: 9 år 6 månader).",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2011 s. 563",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2011s563",
+      "domstol": "Högsta domstolen (mål B 2130-11, 2011-09-16)",
+      "brott_sammanfattning": "En berusad och läkemedelspåverkad man högg två personer med kniv i en lägenhet. HD: berusning ersätter inte uppsåt, utan vanliga uppsåtsregler gäller även vid självförvållat rus. Uppsåt att döda var därför inte bevisat, och gärningarna bedömdes som grov misshandel i stället för försök till dråp.",
+      "straffvarde_text": "Grov misshandel mot två personer: samlat fängelse 3 år 6 månader (hovrätten: 9 år för försök till dråp). Minimistraffet för grov misshandel var då 1 år, lägre än i dag.",
+      "brottstyper": [
+        "grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2011 s. 799",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2011s799",
+      "domstol": "Högsta domstolen (mål B 2521-11, 2011-12-06)",
+      "brott_sammanfattning": "NÄTHANDEL MED NARKOTIKA - mefedron och MDPV såldes via hemsidor. HD: de olika delarna i den organiserade handeln hängde så nära samman att de blev ett enda grovt narkotikabrott för varje deltagare. Rollen och att handeln skedde på nätet vägde tyngre än mängden.",
+      "straffvarde_text": "Huvudmannen 7 år (hovrätten: 14 år), den som skötte hemsidan 4 år, en person med betydande roll 4 år, förvaring vid två tillfällen 3 år, förvaring vid ett tillfälle 2 år. Huvudmannens och hemsideskötarens övriga brott påverkade inte straffvärdet. Minimistraffet för grovt narkotikabrott var då 2 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 16",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s16",
+      "domstol": "Högsta domstolen (mål B 5566-11, 2012-01-31)",
+      "brott_sammanfattning": "En 18-åring stal varor för 766 kr i en butik (snatteri, i dag ringa stöld). HD: ungdomsreduktion gäller även böter för den som är 18-20 år. För ett enstaka bötesbrott bör 120 dagsböter vara det högsta i den åldern.",
+      "straffvarde_text": "Straffvärde för en vuxen: 110 dagsböter. Efter ungdomsreduktion: 80 dagsböter (HD fastställde hovrättens dom).",
+      "brottstyper": [
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 45",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s45",
+      "domstol": "Högsta domstolen (mål B 4234-11, 2012-03-07) - \"Samurajsvärdet\"",
+      "brott_sammanfattning": "En man högg sin flickvän minst tio gånger med ett svärd. Skadorna var livshotande. HD: uppsåt att döda var inte bevisat, men våldet var livsfarligt, riktades mot en nästan försvarslös person och gav bestående men. Hans psykiska störning och att han kan ha trott sig vara angripen sänkte straffvärdet.",
+      "straffvarde_text": "Synnerligen grov misshandel: fängelse 5 år (tingsrätten och hovrätten: 8 år för försök till mord). Minimistraffet var då 4 år.",
+      "brottstyper": [
+        "synnerligen_grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 70",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s70",
+      "domstol": "Högsta domstolen (mål B 4468-11, 2012-03-09)",
+      "brott_sammanfattning": "En man lät sin langare förvara 481 gram amfetamin i hans källarförråd som en väntjänst. HD: trots den stora mängden var brottet inte grovt, eftersom hans roll var tillfällig, passiv och utan betalning. Han dömdes också för innehav av 127 gram amfetamin med mera för eget bruk, rattfylleri och ringa narkotikabrott.",
+      "straffvarde_text": "Förvaringen: 1 år 6 månader. Alla övriga brott gav ett tillägg på 3 månader. Samlat: fängelse 1 år 9 månader (hovrätten: 3 år).",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 115",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s115",
+      "domstol": "Högsta domstolen (mål B 3851-11, 2012-03-23)",
+      "brott_sammanfattning": "En man lagrade, packade och skickade ecstasy (350 gram MDMA) som en kamrat sålde på nätet. HD: förvärv, förvaring och försäljning av samma parti är ett brott, inte flera. Nätförsäljningen, hans viktiga roll och vinstsyftet gjorde brottet grovt.",
+      "straffvarde_text": "Grovt narkotikabrott: fängelse 3 år. Innehav av 4,31 gram amfetamin (ringa brott) påverkade inte det samlade straffvärdet. Minimistraffet för grovt narkotikabrott var då 2 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 144",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s144",
+      "domstol": "Högsta domstolen (mål B 4343-11, 2012-03-26)",
+      "brott_sammanfattning": "En man körde och förvarade 97 kilo cannabisharts under två dagar mot begränsad betalning. HD: mängden ensam kan göra brottet grovt och ge klart mer än minimistraffet, men den övre delen av straffskalan är till för särskilt farliga eller hänsynslösa fall. Hans underordnade roll sänkte straffvärdet något.",
+      "straffvarde_text": "Fängelse 4 år (HD fastställde hovrättens dom). Ringa narkotikabrott och rattfylleri påverkade inte märkbart det samlade straffvärdet. Minimistraffet för grovt narkotikabrott var då 2 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 614",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s614",
+      "domstol": "Högsta domstolen (mål B 2811-12, 2012-10-12)",
+      "brott_sammanfattning": "OLIKA BROTT - visar hur mindre brott lägger till. En man dömdes för två narkotikabrott av normalgraden (bland annat 120 tabletter oxykodon åt någon annan), flera ringa narkotikabrott, grov olovlig körning, rattfylleri, brott mot knivlagen och vapenbrott. Han friades från övergrepp i rättssak.",
+      "straffvarde_text": "Narkotikabrotten: minst 7 månader. Samlat för alla brott: fängelse 8 månader (hovrätten: 1 år).",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2012 s. 968",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s968",
+      "domstol": "Högsta domstolen (mål B 2224-11, 2012-12-20) - \"Samhällstjänst och frihetsberövande\"",
+      "brott_sammanfattning": "En man slog ett barn i nioårsåldern flera gånger med ett bälte och hotade barnet vid två tillfällen. HD: att han suttit häktad före domen gör inte att antalet timmar samhällstjänst ska bli lägre.",
+      "straffvarde_text": "Samlat för en misshandel och två olaga hot: straffvärde 2 månader. Påföljd: villkorlig dom med samhällstjänst 75 timmar.",
+      "brottstyper": [
+        "misshandel",
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2013 s. 321",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2013s321",
+      "domstol": "Högsta domstolen (mål B 1346-11, 2013-04-30)",
+      "brott_sammanfattning": "NARKOTIKASMUGGLING - två tillfällen med mefedron, 3,40 gram i ett brev avsett för en intagen på anstalt och 2,53 gram med låg renhet vid egen inresa. HD: renheten ska beaktas. Den första var inte ringa eftersom narkotikan skulle in på anstalt, den andra var ringa.",
+      "straffvarde_text": "Samlat straffvärde: 1 månad. Det ringa brottet lade inte till något. Eftersom den dömda suttit häktad i över fem månader blev straffet 30 dagsböter (hovrätten: fängelse 8 månader).",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2013 s. 1155",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2013s1155",
+      "domstol": "Högsta domstolen (mål B 5204-13, 2013-12-20)",
+      "brott_sammanfattning": "Två personer överföll en man bakifrån när han var på väg hem, med slag och sparkar mot huvud och kropp även när han låg ner. HD: skadorna var inte särskilt allvarliga, men angreppet var så överraskande och skrämmande att misshandeln var särskilt hänsynslös och därför grov.",
+      "straffvarde_text": "Grov misshandel: fängelse 1 år, det dåvarande minimistraffet (HD fastställde hovrättens dom).",
+      "brottstyper": [
+        "grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2014 s. 415",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2014s415",
+      "domstol": "Högsta domstolen (mål B 1310-14, 2014-06-03) - \"Butiksstölden på Datavägen\"",
+      "brott_sammanfattning": "En EU-medborgare stal kött för drygt 2 000 kr i en butik och hade två tidigare stölder i Sverige. HD: butiksstölder av den här storleken är inte ett tillräckligt allvarligt hot för att utvisa en EES-medborgare.",
+      "straffvarde_text": "Stöld: fängelse 1 månad. Utvisningen upphävdes.",
+      "brottstyper": [
+        "stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2014 s. 658",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2014s658",
+      "domstol": "Högsta domstolen (mål B 1296-14, 2014-09-26)",
+      "brott_sammanfattning": "En pojke som nyss fyllt 17 år hade använt cannabis. HD: ungdomsreduktion görs vid höga dagsböter men inte vid de lägsta bötesstraffen.",
+      "straffvarde_text": "Ringa narkotikabrott: 30 dagsböter, utan ungdomsreduktion.",
+      "brottstyper": [
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1
     }
   ],
-  "antal": 117
+  "antal": 132
 }

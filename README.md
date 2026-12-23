@@ -899,6 +899,10 @@ Varje post jämfördes med domens originaltext (för sju domar finns bara pressm
 
 Alla rättsfall på lagen.nu för åren (490 stycken, varav 128 brottmål) jämfördes med databasen. 16 fanns redan. Tillagda: tolv referensdomar och tre principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
 
+### HD:s domar 2010-2014 kontrollerade (2026-12-23)
+
+Alla rättsfall på lagen.nu för åren (456 stycken, varav 102 brottmål) jämfördes med databasen. 14 fanns redan. Tillagda: 15 referensdomar och sex principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
 ## Testa
 
 ```bash

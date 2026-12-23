@@ -1,6 +1,78 @@
 {
   "forklarande_kallor": [
     {
+      "id": "nja-2011s627",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Polisbomberna\" (NJA 2011 s. 627)",
+      "kalla_url": "https://lagen.nu/dom/nja/2011s627",
+      "sammanfattning": "Samlat straffvärde för helt olika brott. En man hade köpt kemikalier för att göra bomber riktade mot poliser. HD bedömde det som förberedelse till allmänfarlig ödeläggelse, inte förberedelse till mord. Tillsammans med de övriga brotten, bland annat hot mot tjänsteman, grovt rattfylleri och narkotikabrott, blev det samlade straffvärdet 1 år 6 månader.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2012s247",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Vildvittra\" (NJA 2012 s. 247)",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s247",
+      "sammanfattning": "Ett samlat straffvärde för flera ekonomiska brott. En företagare dömdes för bokföringsbrott, skattebrott och försvårande av skattekontroll. Hennes depression sänkte straffvärdet, som sammantaget blev 4 månader. HD: förmildrande omständigheter ska tillämpas relativt generöst.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2012s826",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Företagsboten och fängelsestraffet\" (NJA 2012 s. 826)",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s826",
+      "sammanfattning": "Räkneexempel från HD: 1 år 6 månader och 1 år 3 månader blev samlat drygt 2 år. En man hade inte skött bokföringen i två verksamheter, vilket var två grova bokföringsbrott. Det mindre brottet gav alltså ett tillägg på ungefär hälften av sitt straffvärde. Straffet blev fängelse 2 år, bland annat på grund av näringsförbud och att lång tid hade gått.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2012s886",
+      "kalla": "Högsta domstolen",
+      "titel": "Flera utbetalningar är flera brott (NJA 2012 s. 886)",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s886",
+      "sammanfattning": "Bidrag som betalas ut varje månad: varje felaktig utbetalning är ett eget brott, inte ett enda grovt brott. Målet gällde sjukersättning från Försäkringskassan under flera år. Varje utbetalning var högst cirka 13 500 kr och skulle bedömas för sig, vilket gjorde att de äldsta var preskriberade. Mannen friades helt eftersom uppsåt inte var bevisat.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2014s559",
+      "kalla": "Högsta domstolen",
+      "titel": "\"De kinesiska kullagren\" (NJA 2014 s. 559)",
+      "kalla_url": "https://lagen.nu/dom/nja/2014s559",
+      "sammanfattning": "Samlat straffvärde för tre likadana brott. En man sålde kullager med SKF:s varumärke olovligen, vilket var tre varumärkesintrång. HD vägde in vinstsyftet, omfattningen och risken för att någon skulle skadas. Samlat straffvärde: 8 månader. Påföljden blev villkorlig dom och 140 dagsböter.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2014s990",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Tidaholmsfallet\" (NJA 2014 s. 990)",
+      "kalla_url": "https://lagen.nu/dom/nja/2014s990",
+      "sammanfattning": "Upprepning väger ibland lätt. HD: att det var tio tillfällen, och därmed flera brott, höjde straffvärdet bara marginellt eftersom de ingick i samma sammanhängande relation. Brottet var sexuellt utnyttjande av barn. Samlat straffvärde: 4 månader, 3 månader efter ungdomsreduktion. Påföljden blev villkorlig dom med samhällstjänst 100 timmar.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T11:18:47.993Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
       "id": "nja-2016s540",
       "kalla": "Högsta domstolen",
       "titel": "Samband mellan olika brott (NJA 2016 s. 540)",
