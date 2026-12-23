@@ -528,27 +528,6 @@ export const REFERENSDOMAR = [
     autoUppdateras: true,
   },
   {
-    id: "HD B 8157-25",
-    kalla: "domstol.se (pressmeddelande)",
-    kalla_url:
-      "https://www.domstol.se/nyheter/2026/05/om-antalet-brott-och-om-pafoljd-vid-flera-forsaljningar-av-narkotika/",
-    domstol: "Högsta domstolen (mål B 8157-25, publicerad 2026-05-08) - " +
-      "\"Upprepade försäljningar av narkotika II\"",
-    brott_sammanfattning:
-      "Mycket starkt, färskt flerfaldighetsexempel: elva försäljningstillfällen av " +
-      "kokain under ca tre veckor hösten 2024. HD fastslog principiellt att \"varje " +
-      "försäljning utgjorde en fullbordad och avgränsad gärning\" och dömde för ELVA " +
-      "separata narkotikabrott av normalgraden, inte ett sammanfattat brott.",
-    straffvarde_text:
-      "Straffvärde för varje enskild försäljning: 6 månader eller strax däröver (med " +
-      "beaktande av det golv på 6 månader för försäljningsgärningar som infördes " +
-      "2023-07-01). Samlat straffvärde: fängelse 1 år 10 månader.",
-    brottstyper: ["narkotikabrott"],
-    flerfaldighetsexempel: true,
-    verifieringsstatus: "manuell_pressmeddelande",
-    autoUppdateras: true,
-  },
-  {
     id: "RH 2005:57",
     kalla: "lagen.nu",
     kalla_url: "https://lagen.nu/dom/rh/2005:57",
@@ -604,7 +583,7 @@ export const REFERENSDOMAR = [
       "försäljningsbrott) gav exakt samma samlade straffvärde, 1 år 10 månader, som " +
       "hovrättens ursprungliga bedömning av gärningarna som ett enda brott. Påföljd: " +
       "fängelse 1 år 9 månader (nedsatt något pga. lång häktningstid med restriktioner).",
-    brottstyper: ["narkotikabrott"],
+    brottstyper: ["narkotikabrott_forsaljning", "narkotikabrott"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
     autoUppdateras: true,

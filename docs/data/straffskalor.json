@@ -335,13 +335,23 @@
       "namn": "Narkotikabrott",
       "familj": "Narkotikabrott",
       "paragraf": "1 § narkotikastrafflagen (1968:64)",
-      "lagtext": "Den som olovligen överlåter narkotika, framställer narkotika som är avsedd för missbruk, förvärvar narkotika i överlåtelsesyfte, eller innehar, brukar eller tar annan befattning med narkotika döms för narkotikabrott till fängelse i högst tre år (första stycket). Den som säljer narkotika eller annars befattar sig med narkotika som är avsedd att säljas, eller bjuder ut narkotika till försäljning, döms till fängelse i lägst sex månader och högst tre år (andra och tredje styckena). Denna straffskala använder första styckets vidare intervall (0-3 år) som en förenkling - försäljningsrelaterade gärningar har i praktiken ett golv på 6 månader som inte återges separat här.",
+      "lagtext": "Den som olovligen överlåter narkotika, framställer narkotika som är avsedd för missbruk, förvärvar narkotika i överlåtelsesyfte, eller innehar, brukar eller tar annan befattning med narkotika döms för narkotikabrott till fängelse i högst tre år (första stycket). Försäljning och liknande gärningar har en strängare skala - se Narkotikabrott, försäljning.",
       "min_manader": 1,
       "max_manader": 36,
       "aldre": {
         "min_manader": 0.5
       },
-      "skala_text": "Fängelse i högst 3 år (försäljning: lägst 6 månader)"
+      "skala_text": "Fängelse i högst 3 år"
+    },
+    {
+      "id": "narkotikabrott_forsaljning",
+      "namn": "Narkotikabrott, försäljning",
+      "familj": "Narkotikabrott",
+      "paragraf": "1 § andra och tredje styckena narkotikastrafflagen (1968:64)",
+      "lagtext": "Om en gärning innebär att gärningsmannen säljer narkotika eller annars befattar sig med narkotika som är avsedd att säljas, döms till fängelse i lägst sex månader och högst tre år (andra stycket). Detsamma gäller den som olovligen bjuder ut narkotika till försäljning, förvarar eller befordrar vederlag för narkotika, förmedlar kontakter mellan säljare och köpare eller företar någon annan sådan åtgärd, om förfarandet är ägnat att främja narkotikahandel (tredje stycket). I kraft sedan 1 juli 2023.",
+      "min_manader": 6,
+      "max_manader": 36,
+      "skala_text": "Fängelse i lägst 6 månader och högst 3 år"
     },
     {
       "id": "grovt_narkotikabrott",

@@ -1,4 +1,4 @@
-import { formatManader, skalaFor, skalaForBrott, sorteradeBrott, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, ungdomsfraktion } from './calc.js';
+import { formatManader, skalaFor, skalaForBrott, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, ungdomsfraktion } from './calc.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
 
@@ -369,7 +369,6 @@ function rensaAllaBrott() {
 function rakenOmOchRendera() {
   sparaState();
   renderModellVal();
-  renderBrottLista();
   renderVikter();
   const res = berakna({
     brott: state.brott,
@@ -381,6 +380,7 @@ function rakenOmOchRendera() {
     modell: state.modell,
     alderVidBrott: state.alderVidBrott,
   });
+  renderBrottLista(res);
   renderTrappa(res);
   renderResultat(res);
   renderReferensdomar();
@@ -398,25 +398,25 @@ function renderModellVal() {
     : 'Vikterna är en förenklad illustration, inte en lagfäst formel – justera fritt.';
 }
 
-function renderBrottLista() {
+function renderBrottLista({ viktade }) {
   const ul = document.getElementById('brott-lista');
   ul.innerHTML = '';
-  const sorterade = sorteradeBrott(state.brott);
-  document.getElementById('rensa-brott').hidden = sorterade.length === 0;
-  if (sorterade.length === 0) {
+  document.getElementById('rensa-brott').hidden = viktade.length === 0;
+  if (viktade.length === 0) {
     const li = document.createElement('li');
     li.className = 'brott-tom';
     li.textContent = 'Inga brott tillagda ännu.';
     ul.appendChild(li);
     return;
   }
-  sorterade.forEach((b, i) => {
+  viktade.forEach((b, i) => {
     const skala = skalaFor(state.straffskalor, b.typId);
     const li = document.createElement('li');
     li.innerHTML = `
       <span><span class="brott-rank">${i + 1}</span>
         <span class="brott-namn">${skala.namn}</span>
         <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})${b.foreReform ? ' · före 1 aug 2026' : ''}</span>
+        ${b.vikt < 1 ? `<span class="brott-meta"> · räknas med ${formatManader(b.viktatVarde)} (${Math.round(b.vikt * 100)} %)</span>` : ''}
       </span>
     `;
     const btn = document.createElement('button');
