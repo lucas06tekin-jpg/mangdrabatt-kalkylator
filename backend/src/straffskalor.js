@@ -48,7 +48,7 @@ export const STRAFFSKALOR = [
     lagtext:
       "Den som olovligen tager vad annan tillhör med uppsåt att tillägna sig det, " +
       "dömes, om tillgreppet innebär skada, för stöld till fängelse i högst två år.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 24,
     skala_text: "Fängelse i högst 2 år",
   },
@@ -98,7 +98,7 @@ export const STRAFFSKALOR = [
       "Den som medelst vilseledande förmår någon till handling eller underlåtenhet, " +
       "som innebär vinning för gärningsmannen och skada för den vilseledde eller någon " +
       "i vars ställe denne är, dömes för bedrägeri till fängelse i högst två år.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 24,
     skala_text: "Fängelse i högst 2 år",
   },
@@ -137,7 +137,7 @@ export const STRAFFSKALOR = [
       "otillbörlig vinning av annans brottsliga förvärv, eller 3. genom krav, " +
       "överlåtelse eller på annat liknande sätt hävdar genom brott tillkommen fordran " +
       "döms för häleri till fängelse i högst två år.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 24,
     skala_text: "Fängelse i högst 2 år",
   },
@@ -206,7 +206,7 @@ export const STRAFFSKALOR = [
       "innebär vinning för gärningsmannen och skada för den tvingade eller någon i vars " +
       "ställe denne är döms, om inte brottet är att anse som rån eller grovt rån, för " +
       "utpressning till fängelse i högst tre år.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 36,
     skala_text: "Fängelse i högst 3 år",
   },
@@ -329,7 +329,7 @@ export const STRAFFSKALOR = [
       "försätter honom eller henne i vanmakt eller något annat sådant tillstånd, döms " +
       "för misshandel till fängelse i högst två år eller, om brottet är ringa, till " +
       "böter eller fängelse i högst sex månader.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 24,
     skala_text: "Fängelse i högst 2 år",
   },
@@ -411,7 +411,7 @@ export const STRAFFSKALOR = [
       "styckena). Denna straffskala använder första styckets vidare intervall (0-3 år) " +
       "som en förenkling - försäljningsrelaterade gärningar har i praktiken ett golv på " +
       "6 månader som inte återges separat här.",
-    min_manader: 0,
+    min_manader: 1,
     max_manader: 36,
     skala_text: "Fängelse i högst 3 år (försäljning: lägst 6 månader)",
   },

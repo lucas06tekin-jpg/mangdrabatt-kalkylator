@@ -73,3 +73,10 @@ test("Varje straffskala har minst en referensdom ELLER förklarande källa med m
     );
   }
 });
+
+test("STRAFFSKALOR: brott utan böter i skalan har minst 1 månad som undre gräns (26 kap. 1 § BrB)", () => {
+  for (const s of STRAFFSKALOR) {
+    if (/böter/i.test(s.skala_text)) assert.equal(s.min_manader, 0, s.id);
+    else assert.ok(s.min_manader >= 1, s.id);
+  }
+});

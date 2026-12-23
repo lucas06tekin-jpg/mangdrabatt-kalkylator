@@ -279,6 +279,10 @@ function markeraAktivtBrottstypAlternativ(alternativ) {
   }
 }
 
+// Senast automatiskt förifyllda värdet - byts ut vid byte av brottstyp, medan ett värde
+// som användaren själv skrivit lämnas orört.
+let forifylltStraffvarde = null;
+
 function uppdateraSkalaHint() {
   const typId = document.getElementById('brottstyp').value;
   const skala = skalaFor(state.straffskalor, typId);
@@ -288,7 +292,11 @@ function uppdateraSkalaHint() {
     hint.textContent = `Tillåtet intervall: ${skala.min_manader}–${skala.max_manader} månader`;
     input.min = skala.min_manader;
     input.max = skala.max_manader;
-    if (!input.value) input.value = skala.min_manader;
+    if (!input.value || input.value === forifylltStraffvarde) {
+      input.value = skala.min_manader;
+      forifylltStraffvarde = input.value;
+      input.setCustomValidity('');
+    }
   }
 }
 
@@ -315,7 +323,10 @@ function bindForm() {
   // setCustomValidity() består mellan valideringsförsök tills den nollställs manuellt -
   // annars förblir fältet "ogiltigt" med gammalt felmeddelande även efter att
   // användaren rättat värdet.
-  straffvardeInput.addEventListener('input', () => straffvardeInput.setCustomValidity(''));
+  straffvardeInput.addEventListener('input', () => {
+    straffvardeInput.setCustomValidity('');
+    forifylltStraffvarde = null;
+  });
 
   document.getElementById('brott-form').addEventListener('submit', (e) => {
     e.preventDefault();
