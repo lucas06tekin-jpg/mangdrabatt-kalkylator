@@ -96,6 +96,18 @@ export function upsertKallstatus(row) {
   ).run(row);
 }
 
+// Tar bort rader vars id inte längre finns i seedSources.js. Utan detta ligger borttagna
+// poster kvar i den lokala cache.db och följer med ut i docs/data vid nästa export.
+export function taBortForaldrade(table, giltigaIds, db = getDb()) {
+  const giltiga = new Set(giltigaIds);
+  const foraldrade = db.prepare(`SELECT id FROM ${table}`).all()
+    .map((r) => r.id)
+    .filter((id) => !giltiga.has(id));
+  const radera = db.prepare(`DELETE FROM ${table} WHERE id = ?`);
+  for (const id of foraldrade) radera.run(id);
+  return foraldrade;
+}
+
 export function fetchAll(table) {
   const db = getDb();
   return db.prepare(`SELECT * FROM ${table}`).all();

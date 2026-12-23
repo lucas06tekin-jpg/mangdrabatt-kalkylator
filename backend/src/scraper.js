@@ -16,12 +16,13 @@ import {
   upsertReferensdom,
   upsertForklarandeKalla,
   upsertKallstatus,
+  taBortForaldrade,
 } from "./db.js";
 import { REFERENSDOMAR, FORKLARANDE_KALLOR } from "./seedSources.js";
 import { parseRobots, beslutaOmAtkomst } from "./robots.js";
 
 const USER_AGENT =
-  "MangdrabattKalkylator/1.0 (kontakt: lucas06.tekin@gmail.com; enbart cache-uppdatering)";
+  "MangdrabattKalkylator/1.0 (enbart cache-uppdatering)";
 const TIMEOUT_MS = 10_000;
 const FORDROJNING_MS = 2000;
 // Domäner vi aldrig hämtar automatiskt ifrån, oavsett vad robots.txt råkar säga för vår
@@ -170,6 +171,11 @@ export async function uppdateraCache() {
     resultat.forklarandeKallor += 1;
     if (!manuellEndast && !tillganglig) resultat.otillgangliga.push({ id: post.id, meddelande });
   }
+
+  resultat.borttagna = [
+    ...taBortForaldrade("referensdomar", REFERENSDOMAR.map((p) => p.id)),
+    ...taBortForaldrade("forklarande_kallor", FORKLARANDE_KALLOR.map((p) => p.id)),
+  ];
 
   return resultat;
 }
