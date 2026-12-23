@@ -391,8 +391,8 @@ Tre nya brottsfamiljer, samtliga med genuina flerfaldighetsexempel:
   spänner över TRE brottsfamiljer samtidigt: synnerligen grov misshandel (en utdragen
   gärning), misshandel vid tre separata tillfällen, samt ringa narkotikabrott.
   Straffvärde: strax under 5 år 6 månader; HD skärpte till fängelse 6 år.
-- **HD B 8157-25** ("Upprepade försäljningar av narkotika II", maj 2026 - mycket färsk,
-  ännu utan fastställd NJA-referatbeteckning) - elva separata försäljningstillfällen av
+- **NJA 2026 s. 319** ("Upprepade försäljningar av narkotika II", maj 2026,
+  mål B 8157-25) - elva separata försäljningstillfällen av
   kokain på tre veckor. HD fastslog principiellt att varje försäljning är "en fullbordad
   och avgränsad gärning" och dömde för ELVA räknade brott - motsatsen till
   förskingringsfallens brottsenhets-mönster.
@@ -580,7 +580,7 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     granskning. Först därefter skickas den till Anthropic, som sparar den i 30 dagar.
     Ändras texten efter granskningen måste den granskas igen.
     Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
-  - Hela databasen skickas med varje fråga och cachas i fem minuter. Med 217 domar
+  - Hela databasen skickas med varje fråga och cachas i fem minuter. Med 242 domar
     kostar första frågan ungefär 4–5 kr och följdfrågor inom fem minuter under 1 kr. Efter en
     längre paus kostar nästa fråga ungefär som den första. Uppskattningen före sändning följer
     databasens storlek, och kostnaden visas efter varje svar. Priserna står i `PRIS` i `src/chatt.js`.
@@ -649,7 +649,7 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   `/begrepp/Ocker`, `/begrepp/Häleriförseelse` m.fl. - en mycket precisare ingång än
   fritextsökningen, eftersom lagen.nu taggar varje rättsfall med sina juridiska
   ämnesord) gav tre nya, verifierade poster i `REFERENSDOMAR`:
-  - **HD B 8157-25 (2026-05-08)**, "Upprepade försäljningar av narkotika II" - ett
+  - **NJA 2026 s. 319** (mål B 8157-25), "Upprepade försäljningar av narkotika II" - ett
     pedagogiskt skolboksexempel på asperationsprincipen: HD omrubricerade elva
     narkotikaförsäljningar från "ett brott" (hovrättens bedömning) till elva separata
     brott, men landade ändå i exakt samma samlade straffvärde (1 år 10 månader) när

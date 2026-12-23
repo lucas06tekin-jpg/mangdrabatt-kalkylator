@@ -876,6 +876,54 @@
       "senast_kontrollerad": "2026-12-21T14:14:49.325Z",
       "tillganglig": 1,
       "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2025s1114",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Bilbesiktarens mutbrott\" (NJA 2025 s. 1114)",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s1114",
+      "sammanfattning": "Tretton mutbrott bedömdes som grova delvis för att de upprepades. HD: då kan rabatten bli större, så att upprepningen inte räknas två gånger. Varje brott var värt 6 månader. Samlat: fängelse 1 år 4 månader.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T19:54:28.507Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2024-12",
+      "kalla": "Svea hovrätt",
+      "titel": "Nyupptäckt brott efter friande dom (RH 2024:12)",
+      "kalla_url": "https://lagen.nu/dom/rh/2024:12",
+      "sammanfattning": "En man friades i tingsrätten, dömdes sedan för andra brott och fälldes till slut i hovrätten för det första. Hovrätten valde det alternativ som var bäst för honom: brottet räknades som nyupptäckt och fick rabatt mot den andra domen (34 kap. 2 § BrB). Grovt vapenbrott gav 1 år 6 månader.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T19:54:28.507Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-1995s711",
+      "kalla": "Högsta domstolen",
+      "titel": "Straff i skilda domar (NJA 1995 s. 711)",
+      "kalla_url": "https://lagen.nu/dom/nja/1995s711",
+      "sammanfattning": "En man fick först fängelse för rån och sedan fängelse för tretton olovliga körningar i en egen dom. HD ändrade i efterhand straffet för körningarna till 90 dagsböter, bland annat för att han hade slutat med droger och skött sig. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T19:54:28.507Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-1990s315",
+      "kalla": "Högsta domstolen",
+      "titel": "Inbrott i bostad som ett brott (NJA 1990 s. 315)",
+      "kalla_url": "https://lagen.nu/dom/nja/1990s315",
+      "sammanfattning": "En man krossade ett fönster och tog sig in i en okänd kvinnas lägenhet. Det var också skadegörelse och egenmäktigt förfarande, men HD dömde för ett enda brott: grovt hemfridsbrott. Påföljden blev villkorlig dom och 25 dagsböter. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T19:54:28.507Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
     }
   ]
 }
