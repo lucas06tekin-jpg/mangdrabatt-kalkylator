@@ -580,7 +580,7 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     granskning. Först därefter skickas den till Anthropic, som sparar den i 30 dagar.
     Ändras texten efter granskningen måste den granskas igen.
     Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
-  - Hela databasen skickas med varje fråga och cachas i fem minuter. Med 275 domar
+  - Hela databasen skickas med varje fråga och cachas i fem minuter. Med 294 domar
     kostar första frågan ungefär 4–5 kr och följdfrågor inom fem minuter under 1 kr. Efter en
     längre paus kostar nästa fråga ungefär som den första. Uppskattningen före sändning följer
     databasens storlek, och kostnaden visas efter varje svar. Priserna står i `PRIS` i `src/chatt.js`.

@@ -936,6 +936,54 @@
       "senast_kontrollerad": "2026-12-23T20:08:23.298Z",
       "tillganglig": 1,
       "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2006s582",
+      "kalla": "Högsta domstolen",
+      "titel": "Avtjänad tid måste räknas av (NJA 2006 s. 582)",
+      "kalla_url": "https://lagen.nu/dom/nja/2006s582",
+      "sammanfattning": "En man hade skyddstillsyn med 3 månaders fängelse. När nya brott lades till fick han 1 år 8 månader för allt, utan att domstolarna räknade av det han redan hade avtjänat. HD ändrade domen i efterhand till 1 år 5 månader. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2020s734",
+      "kalla": "Högsta domstolen",
+      "titel": "Skattetillägg kan sänka straffet (NJA 2020 s. 734)",
+      "kalla_url": "https://lagen.nu/dom/nja/2020s734",
+      "sammanfattning": "En man dömdes för tre grova skattebrott och tre bokföringsbrott och fick betala omkring 430 000 kr i skattetillägg. HD: när samma gärning ger både straff och skattetillägg ska det beaktas vid straffmätningen. Straffvärdet var något över 1 år och straffet blev 1 års fängelse.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2012-43",
+      "kalla": "Svea hovrätt",
+      "titel": "Så mycket sänkte skattetillägget straffet (RH 2012:43)",
+      "kalla_url": "https://lagen.nu/dom/rh/2012:43",
+      "sammanfattning": "En man dömdes för två skattebrott med ett samlat straffvärde på 4 månader. Han hade betalat 400 000 kr i skattetillägg. Hovrätten drog av 1 månad: villkorlig dom med 100 timmars samhällstjänst, där fängelse annars hade blivit 3 månader.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "rh-2009-94",
+      "kalla": "Hovrätten för Västra Sverige",
+      "titel": "Två årsredovisningar är två brott (RH 2009:94)",
+      "kalla_url": "https://lagen.nu/dom/rh/2009:94",
+      "sammanfattning": "En man lämnade inte årsredovisningen i tid för två olika räkenskapsår. Hovrätten: varje räkenskapsår är ett eget bokföringsbrott, och inget av dem var ringa. Påföljden blev villkorlig dom och 40 dagsböter (tingsrätten: 80 dagsböter för ringa brott). OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
     }
   ]
 }

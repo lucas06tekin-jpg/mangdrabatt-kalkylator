@@ -4298,7 +4298,305 @@
       "verifieringsstatus": "manuell_fulltext",
       "senast_kontrollerad": "2026-12-23T20:08:23.298Z",
       "tillganglig": 1
+    },
+    {
+      "id": "RH 2025:31",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2025:31",
+      "domstol": "Göta hovrätt (mål B 485-25, 2025-03-25)",
+      "brott_sammanfattning": "ETT TUNGT BROTT DOMINERAR - en man försökte värva en 16-åring till att utföra ett mord (stämpling till mord). Han dömdes också för narkotikabrott, penningtvättsbrott och olaga hot.",
+      "straffvarde_text": "Tingsrätten: stämpling 4 år, narkotikabrott 6 månader och penningtvätt 2 månader, samlat 4 år 4 månader. Hovrätten höjde stämplingen till 6 år. Då påverkade de andra brotten knappt straffet: fängelse 6 år.",
+      "brottstyper": [
+        "narkotikabrott",
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2012:103",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2012:103",
+      "domstol": "Svea hovrätt (mål B 2182-12, 2012-04-11)",
+      "brott_sammanfattning": "FLERA SORTERS NARKOTIKA - en man sålde MDMA och cannabis via internet i företagsliknande former. Han hade också LSD och amfetamin för eget bruk. Allt bedömdes som ett grovt narkotikabrott.",
+      "straffvarde_text": "Minst 200 g MDMA och drygt 1 360 g cannabis: fängelse 2 år 6 månader. LSD och amfetamin påverkade inte straffvärdet märkbart.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "narkotikabrott_forsaljning"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2012:92",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2012:92",
+      "domstol": "Hovrätten över Skåne och Blekinge (mål B 2944-12, 2012-02-07)",
+      "brott_sammanfattning": "TAKET FÖR STRAFFET - en grupp planerade att föra in kokain från USA till Sverige. Tre huvudmän dömdes för grova narkotikabrott och för grov narkotikasmuggling eller försök till det.",
+      "straffvarde_text": "Två huvudmän låg bakom omkring 22 kg och en tredje omkring 4 kg: fängelse 14 år var, det högsta straffet då. Två andra som dömdes för ett av partierna: 6 respektive 4 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2008:7",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2008:7",
+      "domstol": "Hovrätten över Skåne och Blekinge (mål B 2953-07, 2008-01-30)",
+      "brott_sammanfattning": "SEPARATA BROTT - en man slog en kvinna på två olika dagar, den ena gången med ett bälte, och hotade henne i tre meddelanden. Hovrätten: det räckte inte för grov kvinnofridskränkning, så han dömdes för misshandel och olaga hot.",
+      "straffvarde_text": "Samlat: fängelse 3 månader (tingsrätten 6 månader för grov kvinnofridskränkning). OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "misshandel",
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 1995:281",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/1995:281",
+      "domstol": "Hovrätten för Västra Sverige (mål B 1222-95, 1995-11-22)",
+      "brott_sammanfattning": "SERIE AV INBROTT OCH ANNAT - en man gjorde sex villainbrott på några veckor och tog befattning med stöldgods. Han dömdes också för narkotikabrott, dopningsbrott, olovlig körning och urkundsförfalskning.",
+      "straffvarde_text": "Samlat: fängelse 3 år. Referatet anger inte vad varje brott var värt. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grov_stold",
+        "haleri",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 1993:180",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/1993:180",
+      "domstol": "Svea hovrätt (mål B 539-93, 1993-03-22)",
+      "brott_sammanfattning": "VILLAINBROTT OCH UPPHITTADE HJUL - en man stal silver och smycken för omkring 50 000 kr. Han behöll också bilhjul för 4 000 kr som han hade hittat.",
+      "straffvarde_text": "Grov stöld och olovligt förfogande, samlat: fängelse 9 månader. Han hade återfallit och återstående villkorlig frigivning förverkades. Referatet förklarar inte rabatten. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grov_stold",
+        "olovligt_forfogande"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 1993:166",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/1993:166",
+      "domstol": "Göta hovrätt (mål B 1252-92, 1993-01-28)",
+      "brott_sammanfattning": "BIL OCH INBROTT - en man tog en bil tillsammans med en annan person. De stal sedan gods för 112 700 kr från en golfklubb.",
+      "straffvarde_text": "Stöld och tillgrepp av fortskaffningsmedel, samlat: fängelse 8 månader. Han hade återfallit och återstående villkorlig frigivning förverkades. Referatet förklarar inte rabatten. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 1993:177",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/1993:177",
+      "domstol": "Göta hovrätt (mål B 162-93, 1993-03-08)",
+      "brott_sammanfattning": "TAXI, TÅG OCH PLÅNBOK - en man åkte taxi för 1 108 kr och tåg för 73 kr utan att betala. Han stal också en plånbok med omkring 1 000 kr.",
+      "straffvarde_text": "Bedrägeri, bedrägligt beteende (i dag ringa bedrägeri) och stöld, samlat: fängelse 4 månader. Han hade återfallit och återstående villkorlig frigivning förverkades. Referatet förklarar inte rabatten. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "bedrageri",
+        "ringa_bedrageri",
+        "stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2016:7",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2016:7",
+      "domstol": "Svea hovrätt (mål B 8498-15, 2015-11-20)",
+      "brott_sammanfattning": "TIDIGARE DOM FRÅN POLEN - en man dömdes för ett rån i en bostad. Efter rånet hade han fått 3 års fängelse i Polen för andra brott. Hovrätten räknade in den domen som om den vore svensk.",
+      "straffvarde_text": "Rånet var värt 3 år 3 månader. Straffet blev fängelse 2 år 2 månader (tingsrätten 3 år). OBS: reglerna i 34 kap. BrB ändrades 2016.",
+      "brottstyper": [
+        "ran"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2012:54",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2012:54",
+      "domstol": "Svea hovrätt (mål B 3331-12, 2012-06-12)",
+      "brott_sammanfattning": "TIDIGARE DOM FRÅN DANMARK - en man rånade en bank på 175 000 kr. Efter rånet hade han fått 2 år 3 månader i Danmark för ett annat rån. Hovrätten räknade in den domen som om den vore svensk.",
+      "straffvarde_text": "Tingsrätten: 3 år 6 månader. Hovrätten: fängelse 2 år 6 månader. En nämndeman ville döma till 3 år. OBS: reglerna i 34 kap. BrB ändrades 2016.",
+      "brottstyper": [
+        "ran"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2026:27",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2026:27",
+      "domstol": "Hovrätten för Västra Sverige (mål B 5733-25, 2026-09-16)",
+      "brott_sammanfattning": "TVÅ PÅFÖLJDER I STÄLLET FÖR EN - en man dömdes för mordbrand under en allvarlig psykisk störning och för misshandel och barnfridsbrott ett år tidigare. Hovrätten delade upp påföljden. Då görs ingen gemensam straffmätning.",
+      "straffvarde_text": "Mordbranden: skyddstillsyn. Misshandeln och barnfridsbrottet mättes för sig: fängelse 1 år (tingsrätten 3 månader).",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2026:9",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2026:9",
+      "domstol": "Göta hovrätt (mål B 4241-25, 2026-03-05)",
+      "brott_sammanfattning": "NYTT STRAFF FÖR TVÅ DOMAR - en ung man hade skyddstillsyn för penningtvättsbrott. En senare dom för försök till utpressning lades under samma skyddstillsyn. När den upphävdes bestämdes ett gemensamt fängelsestraff.",
+      "straffvarde_text": "Penningtvätten var värd 3 månader före avdrag för ungdom, och utpressningsförsöket 2 månader. Efter mängdrabatt (34 kap. 2 § BrB) och avdrag för skyddstillsynen: fängelse 1 månad 14 dagar (tingsrätten 3 månader).",
+      "brottstyper": [
+        "utpressning"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2009:21",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2009:21",
+      "domstol": "Svea hovrätt (mål B 8107-08, 2009-03-09)",
+      "brott_sammanfattning": "FÄNGELSE FÖR EN DEL, SKYDDSTILLSYN FÖR RESTEN - en man dömdes för bland annat grov stöld, rattfylleri och fem fall av grov olovlig körning. Han hade återfallit i trafikbrott, och därför delade hovrätten upp påföljden.",
+      "straffvarde_text": "Trafikbrotten: fängelse 2 månader. Övriga brott: skyddstillsyn. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grov_stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2010 s. 3",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2010s3",
+      "domstol": "Högsta domstolen (mål B 4878-08, 2010-01-04)",
+      "brott_sammanfattning": "SKYDDSTILLSYN FICK OMFATTA FLER BROTT - en kvinna dömdes för snatteri, knivbrott och narkotikabrott. Hon hade en skyddstillsyn från en annan dom och fick vård för sitt missbruk. HD lät den omfatta även de här brotten.",
+      "straffvarde_text": "Inget nytt straff, trots återfall (tingsrätten och hovrätten: fängelse 2 månader). OBS: reglerna i 34 kap. BrB ändrades 2016.",
+      "brottstyper": [
+        "ringa_stold",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2025 s. 211",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s211",
+      "domstol": "Högsta domstolen (mål B 4573-24, 2025-03-19)",
+      "brott_sammanfattning": "UNG MED MÅNGA OLIKA BROTT - en 18-åring dömdes för grovt rattfylleri, stöld, häleri, penningtvätt och flera andra brott. HD såg att han hade slutat med droger och bytt umgänge.",
+      "straffvarde_text": "Samlat, med hänsyn till åldern: 5 månader. HD: skyddstillsyn med 60 timmars samhällstjänst (tingsrätten: fängelse 5 månader, hovrätten: skyddstillsyn och fängelse 21 dagar).",
+      "brottstyper": [
+        "stold",
+        "haleri",
+        "haleriforseelse",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2024:37",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2024:37",
+      "domstol": "Hovrätten för Västra Sverige (mål B 5506-24, 2024-10-10)",
+      "brott_sammanfattning": "19-ÅRING MED KOKAIN - en 19-åring dömdes för narkotikabrott och förgripelse mot tjänsteman. Hovrätten: skyddstillsyn med fängelse kan användas mer generöst för den som är 18 till 21 år.",
+      "straffvarde_text": "Samlat straffvärde 1 år. Hovrätten: skyddstillsyn och fängelse 3 månader (tingsrätten: fängelse 1 år). Det mindre brottet påverkade knappt straffvärdet.",
+      "brottstyper": [
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2025 s. 793",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s793",
+      "domstol": "Högsta domstolen (mål B 294-25, 2025-07-11)",
+      "brott_sammanfattning": "UTREDNINGEN STOD STILL - en 16-åring erkände narkotikabrott direkt, men ärendet låg stilla hos polisen i ungefär ett år. HD: ett års dröjsmål ger ungefär samma lindring för barn som för vuxna, motsvarande en månads fängelse.",
+      "straffvarde_text": "Ungdomstjänst 50 timmar i stället för 80.",
+      "brottstyper": [
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2015 s. 769",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2015s769",
+      "domstol": "Högsta domstolen (mål B 410-15, 2015-11-11)",
+      "brott_sammanfattning": "ISOLERAD I HÄKTE - sex män i en narkotikahärva satt häktade med restriktioner i omkring ett år. HD: så lång isolering ska sänka straffet, men häktningstid utan restriktioner gör det normalt inte.",
+      "straffvarde_text": "Avdrag på 2 månader för var och en. Straffen blev mellan 1 år 4 månader och 7 år.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2004:48",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2004:48",
+      "domstol": "Svea hovrätt (mål B 6021-04, 2004-09-08)",
+      "brott_sammanfattning": "HOT OCH TELEFONSAMTAL - en man hotade sin tidigare fru vid fyra tillfällen och ringde henne ett mycket stort antal gånger. Hovrätten: varje gärning var ett eget brott, inte tillsammans grov kvinnofridskränkning.",
+      "straffvarde_text": "Olaga hot och ofredande, samlat: fängelse 4 månader (tingsrätten 7 månader för grov kvinnofridskränkning). En domare ville döma för grov kvinnofridskränkning. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
+      "tillganglig": 1
     }
   ],
-  "antal": 275
+  "antal": 294
 }
