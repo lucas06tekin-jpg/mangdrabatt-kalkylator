@@ -3804,8 +3804,8 @@ export const REFERENSDOMAR = [
 export const FORKLARANDE_KALLOR = [
   {
     id: "rh-2010-8",
-    kalla: "Hovrätten över Skåne och Blekinge (mål B 2931-09, 2010-01-21)",
-    titel: "Mängdrabatt när samma mängd narkotika förs in vid två resor",
+    kalla: "Hovrätten över Skåne och Blekinge",
+    titel: "Mängdrabatt när samma mängd narkotika förs in vid två resor (RH 2010:8)",
     kalla_url: "https://lagen.nu/dom/rh/2010:8",
     sammanfattning:
       "En kurir smugglade 54 respektive 70 kg kat vid två resor. Hovrätten: den vanliga " +
@@ -3818,8 +3818,8 @@ export const FORKLARANDE_KALLOR = [
   },
   {
     id: "nja-2011-s-524",
-    kalla: "Högsta domstolen (mål B 1661-10, 2011-08-30)",
-    titel: "Fullmakt till bankkonto: inte förskingring",
+    kalla: "Högsta domstolen",
+    titel: "Fullmakt till bankkonto: inte förskingring (NJA 2011 s. 524)",
     kalla_url: "https://lagen.nu/dom/nja/2011s524",
     sammanfattning:
       "En ekonomichef förde över cirka 15,5 miljoner kr från arbetsgivarens konto till sitt " +
