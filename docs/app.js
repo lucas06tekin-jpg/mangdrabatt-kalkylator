@@ -12,6 +12,7 @@ const state = {
   modell: 'halvering', // 'halvering' | 'andelsmodell'
   alderVidBrott: null, // år vid gärningstillfället - 29 kap. 7 § BrB, null = ingen ungdomsreduktion
   referensdomar: [], // laddas en gång, sorteras om vid varje omräkning
+  visaAllaRelevanta: false, // om listan över relevanta referensdomar är utfälld
   forklarandeKallor: [], // doktrin/förarbeten (kategori B), laddas en gång
 };
 
@@ -632,6 +633,8 @@ function byggReferensdomLi(r, poang) {
   return li;
 }
 
+const MAX_RELEVANTA_DOMAR = 5;
+
 function renderReferensdomar() {
   const ul = document.getElementById('refs-lista');
   const ulOvriga = document.getElementById('refs-lista-ovriga');
@@ -646,6 +649,7 @@ function renderReferensdomar() {
     bristNotis.hidden = true;
     tomNotis.hidden = true;
     detaljerOvriga.hidden = true;
+    document.getElementById('refs-visa-fler').hidden = true;
     return;
   }
 
@@ -674,7 +678,19 @@ function renderReferensdomar() {
     bristNotis.hidden = true;
   }
 
-  for (const { r, poang } of relevanta) ul.appendChild(byggReferensdomLi(r, poang));
+  // Med över 90 domar kan ett enda brott ge tio träffar eller fler. De bäst matchande visas
+  // direkt, resten med ett klick, så att sidan inte blir lång.
+  const synliga = state.visaAllaRelevanta ? relevanta : relevanta.slice(0, MAX_RELEVANTA_DOMAR);
+  for (const { r, poang } of synliga) ul.appendChild(byggReferensdomLi(r, poang));
+  const visaFler = document.getElementById('refs-visa-fler');
+  visaFler.hidden = relevanta.length <= MAX_RELEVANTA_DOMAR;
+  visaFler.textContent = state.visaAllaRelevanta
+    ? 'Visa färre'
+    : `Visa alla ${relevanta.length} relevanta domar`;
+  visaFler.onclick = () => {
+    state.visaAllaRelevanta = !state.visaAllaRelevanta;
+    renderReferensdomar();
+  };
   for (const { r, poang } of ovriga) ulOvriga.appendChild(byggReferensdomLi(r, poang));
 
   detaljerOvriga.hidden = ovriga.length === 0;
@@ -697,6 +713,14 @@ async function laddaForklaringar() {
       container.innerHTML = '<p class="tom-lista">Inga förklarande källor cachade ännu.</p>';
       return;
     }
+    // HD-domar är primärkällor och visas därför vid referensdomarna, inte bland Lawline-svaren.
+    const arPrincipdom = (f) => f.kalla === 'Högsta domstolen';
+    const principLista = document.getElementById('principdomar-lista');
+    principLista.innerHTML = '';
+    const antalPrincip = rader.filter(arPrincipdom).length;
+    document.getElementById('principdomar-details').hidden = antalPrincip === 0;
+    document.getElementById('principdomar-summary').textContent =
+      `Så räknar HD mängdrabatt: ${antalPrincip} vägledande domar`;
     for (const f of rader) {
       const div = document.createElement('div');
       div.className = 'forklaring-item';
@@ -709,7 +733,7 @@ async function laddaForklaringar() {
         <p>${f.sammanfattning}</p>
         <a class="ref-link" href="${f.kalla_url}" target="_blank" rel="noopener">${f.kalla} ↗</a>
       `;
-      container.appendChild(div);
+      (arPrincipdom(f) ? principLista : container).appendChild(div);
     }
   } catch (e) {
     container.innerHTML = '<p class="tom-lista">Kunde inte hämta förklarande källor.</p>';

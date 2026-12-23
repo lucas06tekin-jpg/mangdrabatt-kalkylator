@@ -1223,9 +1223,720 @@ export const REFERENSDOMAR = [
     verifieringsstatus: "manuell_fulltext",
     autoUppdateras: true,
   },
+  {
+    id: "NJA 2007 s. 973",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2007s973",
+    domstol: "Högsta domstolen (mål B 4554-06, 2007-12-10) - \"Socialbidragen\"",
+    brott_sammanfattning:
+      "25 felaktigt utbetalade socialbidrag under drygt 2,5 år, tillsammans 115 980 kr men " +
+      "högst 6 300 kr per gång. HD: varje utbetalning var ett eget bedrägeri av " +
+      "normalgraden. Att brotten är många gör dem inte grova; antalet ska i stället beaktas " +
+      "när det gemensamma straffet bestäms (26 kap. 2 § BrB).",
+    straffvarde_text:
+      "Ingen påföljd: brott av normalgraden var preskriberade, så åtalet ogillades. Visar " +
+      "att rubriceringen kan avgöra hela målet.",
+    brottstyper: ["bedrageri", "grovt_bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 560",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s560",
+    domstol: "Högsta domstolen (mål B 2659-22, 2023-06-16) - \"Fruktkniven\"",
+    brott_sammanfattning:
+      "Gränsen mellan misshandel och grov misshandel. En man tog struptag och högg med en " +
+      "fruktkniv, men skadorna blev lindriga. HD: misshandel av normalgraden. Han dömdes " +
+      "även för ytterligare en misshandel, tre fall av olaga hot och ringa narkotikabrott.",
+    straffvarde_text:
+      "Svåraste misshandeln: något över 1 år. Samlat straffvärde och påföljd: fängelse 1 år " +
+      "4 månader (hovrätten: 1 år 8 månader).",
+    brottstyper: ["misshandel", "grov_misshandel", "olaga_hot"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2012 s. 510",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2012s510",
+    domstol: "Högsta domstolen (mål B 965-12, 2012-07-11) - \"Bagageutrymmesdomen\"",
+    brott_sammanfattning:
+      "En man förvarade 4 973 ecstasytabletter i en bil under ungefär ett dygn och dömdes " +
+      "även för grovt vapenbrott m.m. HD: narkotikabrott av normalgraden, eftersom " +
+      "befattningen var begränsad. Riktpunkten för grovt brott är omkring 5 000 " +
+      "ecstasytabletter eller 500 gram amfetamin, men mängden är inte ensamt avgörande.",
+    straffvarde_text:
+      "Narkotikabrottet: 1 år 6 månader. Samlat med de övriga brotten: fängelse 2 år 6 " +
+      "månader.",
+    brottstyper: ["narkotikabrott", "grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2012 s. 535",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2012s535",
+    domstol: "Högsta domstolen (mål B 1018-12, 2012-07-17) - \"Cannabissmugglingsdomen\"",
+    brott_sammanfattning:
+      "Två kurirer transporterade nästan 68 kg cannabis från Danmark till Sverige. HD: " +
+      "grovt narkotikabrott, men mängden får allt mindre betydelse ju större den är. " +
+      "Riktpunkten för grovt brott är omkring 5 kg cannabis.",
+    straffvarde_text:
+      "Straffvärde och påföljd: fängelse 4 år 6 månader för den ene (underinstanserna: 6 " +
+      "år) och 4 år för den andre, som var drygt 20 år. En mindre narkotikasmuggling " +
+      "påverkade inte det samlade straffvärdet.",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2011 s. 357",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2011s357",
+    domstol: "Högsta domstolen (mål B 5412-10, 2011-06-16) - \"Mefedrondomen\"",
+    brott_sammanfattning:
+      "Två inköp av vardera 1 kg mefedron samt försök och stämpling till ytterligare inköp. " +
+      "HD: mängd och sort får inte tillämpas schematiskt; en helhetsbedömning ska göras av " +
+      "bl.a. preparatets farlighet, gärningsmannens roll och vinstsyftet.",
+    straffvarde_text:
+      "Samlat straffvärde och påföljd: fängelse 4 år (tingsrätten: 6 år). En medtilltalad " +
+      "som försökt köpa 100 gram: straffvärde 3 månader, villkorlig dom med samhällstjänst " +
+      "100 timmar.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2012 s. 650",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2012s650",
+    domstol: "Högsta domstolen (mål B 5908-10, 2012-10-31) - \"Andra mefedrondomen\"",
+    brott_sammanfattning:
+      "Internethandel med mefedron mellan säljare, mellanhand och köpare. Köparnas " +
+      "upprepade innehav bedömdes som fristående brott: fem gram eller mer räknades som " +
+      "normalgraden, mindre mängder som ringa. Tydligt exempel på hur många små brott vägs " +
+      "samman.",
+    straffvarde_text:
+      "Köpare med 16 innehav (elva av normalgraden à 14 dagar, fem ringa): samlat 2 " +
+      "månader. Köpare med 8 respektive 9 innehav: 3 månader vardera. Säljarna: fängelse 3 " +
+      "år respektive 1 år 8 månader (den senare var 19 år).",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2012 s. 849",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2012s849",
+    domstol: "Högsta domstolen (mål B 5579-11, 2012-12-05) - \"Femtiotablettersdomen\"",
+    brott_sammanfattning:
+      "Tre innehav av ecstasy: ett med 50 tabletter, varav fem gavs bort till vänner, och " +
+      "två med fem tabletter vardera. HD: 50 tabletter är narkotikabrott av normalgraden, " +
+      "medan innehaven av fem tabletter är ringa brott värda 50 dagsböter var.",
+    straffvarde_text:
+      "Det större innehavet: något över 14 dagar. Samlat straffvärde: 21 dagar. Påföljd: " +
+      "villkorlig dom och 140 dagsböter (underinstanserna: fängelse 8 månader).",
+    brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2008 s. 653",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2008s653",
+    domstol: "Högsta domstolen (mål B 301-08, 2008-06-03) - \"0,73 gram kokain\"",
+    brott_sammanfattning:
+      "Gränsen för ringa narkotikabrott vid kokain. En man innehade 0,73 gram för eget " +
+      "bruk. HD: innehav av mer än 0,6 gram kokain är normalt inte ringa.",
+    straffvarde_text:
+      "Narkotikabrott av normalgraden: villkorlig dom och 90 dagsböter (hovrätten: fängelse " +
+      "1 månad).",
+    brottstyper: ["narkotikabrott", "ringa_narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2017 s. 415",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2017s415",
+    domstol: "Högsta domstolen (mål B 4368-16, 2017-05-19) - \"Det delvis förbrukade narkotikainnehavet\"",
+    brott_sammanfattning:
+      "Ska den som både innehaft och använt samma narkotika dömas för två brott? HD: nej, " +
+      "bruket ingår i innehavet när det gäller samma narkotika. Då räknas det som ett " +
+      "brott, och ingen sammanläggning ska göras.",
+    straffvarde_text:
+      "40 dagsböter för innehavet och ett senare bruk vid ett annat tillfälle (HD " +
+      "fastställde).",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 3",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s3",
+    domstol: "Högsta domstolen (mål B 978-20, 2021-02-22) - \"Den andra sortens narkotika\"",
+    brott_sammanfattning:
+      "Uppföljning av NJA 2017 s. 415. HD: bruk av en annan sorts narkotika än den som " +
+      "innehafts är ett eget brott. Den tilltalade dömdes därför för tre ringa " +
+      "narkotikabrott.",
+    straffvarde_text:
+      "Samlat: 120 dagsböter (hovrätten: 110).",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2019 s. 1032",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2019s1032",
+    domstol: "Högsta domstolen (mål B 5524-18, 2019-12-27) - \"Tablettförvaringen\"",
+    brott_sammanfattning:
+      "En person förvarade drygt 2 500 tramadoltabletter och knappt 6 300 " +
+      "bensodiazepintabletter åt en vän. Frågan var om skyddstillsyn kombinerad med ett " +
+      "kort fängelsestraff kunde ersätta ett längre fängelsestraff. HD: det kräver starka " +
+      "skäl, t.ex. personliga förhållanden, och ordnad social situation räckte inte.",
+    straffvarde_text:
+      "Narkotikabrott av normalgraden, straffvärde drygt 1 år. Påföljd: fängelse 1 år (HD " +
+      "fastställde).",
+    brottstyper: ["narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 525",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s525",
+    domstol: "Högsta domstolen (mål B 6249-20, 2021-06-30) - \"Narkotikadistributören\"",
+    brott_sammanfattning:
+      "Två fall av grovt narkotikabrott. En man packade och skickade narkotika som sålts " +
+      "via Darknet och greps vid en överlämning. Han berättade tidigt och utförligt om " +
+      "allt. HD: uppgifter av väsentlig betydelse för utredningen ska ge ett märkbart " +
+      "avdrag på straffet (29 kap. 5 § BrB).",
+    straffvarde_text:
+      "Samlat straffvärde 5 år 3 månader, sänkt med 6 månader för medverkan i utredningen " +
+      "och därutöver för ovanligt svåra häktningsförhållanden. Påföljd: fängelse 4 år 6 " +
+      "månader (hovrätten: 5 år).",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2019 s. 553",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2019s553",
+    domstol: "Högsta domstolen (mål B 549-19, 2019-06-19) - \"Människorovet\"",
+    brott_sammanfattning:
+      "Människorov och grov misshandel vid samma händelse. HD: lindrigare våld ingår " +
+      "normalt i människorovet, men grov misshandel ska bestraffas särskilt. Eftersom " +
+      "brotten överlappar kan det behöva beaktas så att det samlade straffet inte blir för " +
+      "strängt.",
+    straffvarde_text:
+      "Samlat med övriga brott, bl.a. ett mindre grovt människorov mot en annan person: " +
+      "fängelse 5 år 6 månader (HD fastställde; tingsrätten: 2 år 6 månader).",
+    brottstyper: ["grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2016 s. 763",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2016s763",
+    domstol: "Högsta domstolen (mål B 379-16, 2016-07-14) - \"Knivhugget mot mopedisten\"",
+    brott_sammanfattning:
+      "Ett enda knivhugg i ryggen ledde till döden. HD: uppsåt att döda var inte styrkt, så " +
+      "gärningen var synnerligen grov misshandel och grovt vållande till annans död i " +
+      "stället för mord. Mannens psykiska störning var förmildrande. Ett skiljaktigt " +
+      "justitieråd ville döma för mord.",
+    straffvarde_text:
+      "Samlat straffvärde och påföljd: fängelse 6 år (hovrätten: 14 år för mord). " +
+      "Minimistraffet för synnerligen grov misshandel var då 4 år.",
+    brottstyper: ["synnerligen_grov_misshandel", "grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2018 s. 574",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2018s574",
+    domstol: "Högsta domstolen (mål B 4885-17, 2018-07-05) - \"Brevinkastet\"",
+    brott_sammanfattning:
+      "Två personer kastade in en tänd smällare genom ett brevinkast. Den exploderade i " +
+      "målsägandens hand och gav betydande skador. HD: grov misshandel, bl.a. därför att " +
+      "angreppet var oprovocerat och skedde i hemmet, trots att skadorna inte var svåra i " +
+      "lagens mening. Domen klargör också när asperation gäller vid tidigare domar (34 kap. " +
+      "BrB).",
+    straffvarde_text:
+      "Fängelse 1 år 2 månader. Hovrätten hade bedömt misshandeln som normalgraden. " +
+      "Minimistraffet för grov misshandel var då lägre än i dag.",
+    brottstyper: ["grov_misshandel", "misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2013 s. 922",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2013s922",
+    domstol: "Högsta domstolen (mål B 2089-12, 2013-11-01) - \"Misshandeln i Delsbo\"",
+    brott_sammanfattning:
+      "Val av påföljd vid misshandel med högt straffvärde. HD: när varken villkorlig dom " +
+      "eller skyddstillsyn räcker ensamt kan skyddstillsyn förenas med ett kort " +
+      "fängelsestraff.",
+    straffvarde_text:
+      "Straffvärde 10 månader. Påföljd: skyddstillsyn och fängelse 2 månader (HD " +
+      "fastställde).",
+    brottstyper: ["misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2025 s. 1408",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2025s1408",
+    domstol: "Högsta domstolen (mål B 4130-24, 2025-12-30) - \"Andnöden\"",
+    brott_sammanfattning:
+      "Struptag under 10-15 sekunder som gav andnöd. HD: andnöd räknas i regel som smärta, " +
+      "och utrymmet är litet för att bedöma en sådan gärning som ringa. Här var det med " +
+      "marginal misshandel av normalgraden. Den tilltalade dömdes även för barnfridsbrott.",
+    straffvarde_text:
+      "Villkorlig dom med samhällstjänst 75 timmar; fängelse hade annars blivit 2 månader " +
+      "(HD fastställde).",
+    brottstyper: ["misshandel", "ringa_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2025 s. 530",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2025s530",
+    domstol: "Högsta domstolen (mål B 5190-24, 2025-05-22) - \"Det filmade hotet\"",
+    brott_sammanfattning:
+      "Ett hot uttalades till målsägandens far i ett samtal som filmades, och han visade " +
+      "senare filmen för målsäganden. HD: även ett hot som förs vidare av någon annan kan " +
+      "vara olaga hot, om det fanns en beaktansvärd risk för det och den som hotade var " +
+      "likgiltig inför risken. Domen var oenig (3-2): två justitieråd ville fria.",
+    straffvarde_text:
+      "Olaga hot: 60 dagsböter (HD fastställde).",
+    brottstyper: ["olaga_hot"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2009 s. 559",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2009s559",
+    domstol: "Högsta domstolen (mål B 3439-07, 2009-09-29) - \"Fickstölden\"",
+    brott_sammanfattning:
+      "Grov stöld och försök till grov stöld genom fickstölder från äldre. HD: fickstöld " +
+      "som är grov är brott av sådan art att fängelse normalt ska väljas. Ett skiljaktigt " +
+      "justitieråd ville döma till villkorlig dom.",
+    straffvarde_text:
+      "Fängelse 6 månader för båda brotten (HD fastställde). Minimistraffet för grov stöld " +
+      "var då 6 månader.",
+    brottstyper: ["grov_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 740",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s740",
+    domstol: "Högsta domstolen (mål B 6641-20, 2021-10-08) - \"Kaféstölden\"",
+    brott_sammanfattning:
+      "Stöld av en ryggsäck som stod alldeles intill ägaren på ett kafé. HD: stölden var " +
+      "grov, men presumtionen för fängelse vid fickstölder (NJA 2009 s. 559) ska inte " +
+      "utvidgas till detta fall.",
+    straffvarde_text:
+      "Villkorlig dom i stället för underinstansens fängelse 6 månader. Inga dagsböter, " +
+      "eftersom mannen redan varit frihetsberövad 14 dagar.",
+    brottstyper: ["grov_stold"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 9",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s9",
+    domstol: "Högsta domstolen (mål B 6172-21, 2023-02-02) - \"Fentanylstölden\"",
+    brott_sammanfattning:
+      "En sjuksköterska stal vid upprepade tillfällen narkotikaklassade läkemedel på " +
+      "arbetsplatsen. HD: flera fall av stöld av normalgraden, inte grov stöld, samt " +
+      "narkotikabrott.",
+    straffvarde_text:
+      "Samlat straffvärde 10 månader. Påföljd: fängelse 6 månader med hänsyn till bl.a. " +
+      "förlorad anställning och lång handläggning (hovrätten: 1 år).",
+    brottstyper: ["stold", "grov_stold", "narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2003 s. 121",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2003s121",
+    domstol: "Högsta domstolen (mål B 719-03, 2003-04-01) - \"Den öppna dörren\"",
+    brott_sammanfattning:
+      "En väska togs från hallen i en villa vars ytterdörr stod öppen. HD: intrång i bostad " +
+      "talar för grov stöld men är inte ensamt avgörande. Detta var en impulshandling, " +
+      "intrånget var lindrigt och värdet ringa, så brottet var stöld av normalgraden. Domen " +
+      "är äldre än det särskilda brottet inbrottsstöld, så utgången kan bli en annan i dag.",
+    straffvarde_text:
+      "Fängelse 6 månader tillsammans med ytterligare en stöld (tingsrätten: 8 månader).",
+    brottstyper: ["stold", "grov_stold", "inbrottsstold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1981 s. 273",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1981s273",
+    domstol: "Högsta domstolen (mål B 16-81, 1981-02-04) - \"Rånet i lägenheten\"",
+    brott_sammanfattning:
+      "Tre unga män lockade en man till en lägenhet, överraskade honom där och fick honom " +
+      "att lämna ifrån sig sin plånbok. Den dömde tog tag i honom och måttade ett slag. HD: " +
+      "mannen var ensam mot tre i ett utsatt läge och upplevde trängande fara, så gärningen " +
+      "var rån och inte stöld i kombination med olaga hot.",
+    straffvarde_text:
+      "Fängelse 1 år (HD fastställde; tingsrätten: 3 månader). Minimistraffet för rån var " +
+      "då lägre än i dag.",
+    brottstyper: ["ran", "stold", "olaga_hot"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2008 s. 900",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2008s900",
+    domstol: "Högsta domstolen (mål B 104-08, 2008-09-30) - \"Två DVD-filmer\"",
+    brott_sammanfattning:
+      "En man snattade två filmer för 118 kr och slog väktaren flera gånger när han " +
+      "stoppades. HD: våldet var så omfattande att gärningen var rån trots det låga värdet. " +
+      "Domen var oenig (3-2): två justitieråd ville döma för snatteri och våld mot " +
+      "tjänsteman.",
+    straffvarde_text:
+      "Fängelse 1 år, inklusive ett ringa narkotikabrott. Minimistraffet för rån var då 1 " +
+      "år.",
+    brottstyper: ["ran", "ringa_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 540",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s540",
+    domstol: "Högsta domstolen (mål B 1598-22, 2023-06-14) - \"Chauffören och rånförsöket\"",
+    brott_sammanfattning:
+      "En man körde rånarna till och från platsen för ett rånförsök. HD: han var " +
+      "medhjälpare, inte gärningsman, eftersom det inte var visat att han deltagit i " +
+      "planering eller genomförande. Att köra någon till eller från brottsplatsen är " +
+      "typiskt sett medhjälp. Han dömdes även för ringa narkotikabrott.",
+    straffvarde_text:
+      "Skyddstillsyn och fängelse 2 månader (underinstanserna: 3 månader).",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2023 s. 177",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2023s177",
+    domstol: "Högsta domstolen (mål B 5666-22, 2023-03-22) - \"Medhjälparen i Linanäs\"",
+    brott_sammanfattning:
+      "En man följde med till ett rån, visste vad som skulle hända och stod med på platsen. " +
+      "HD: redan närvaron kan vara medhjälp när den ger stöd åt gärningsmannen. Tingsrätten " +
+      "hade friat.",
+    straffvarde_text:
+      "Medhjälp till rån: straffvärde och påföljd fängelse 1 år (hovrätten: 1 år 3 " +
+      "månader).",
+    brottstyper: ["ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1989 s. 810",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1989s810",
+    domstol: "Högsta domstolen (mål B 814-88, 1989-12-20) - \"Bedrägeriet mot Fiskars\"",
+    brott_sammanfattning:
+      "Två personer beställde, var för sig, varor för ca 185 000 kr och förteg att de " +
+      "saknade vilja och förmåga att betala. HD: grovt bedrägeri på grund av beloppen, " +
+      "trots att säljaren inte kontrollerat köparna. Ett justitieråd var skiljaktigt i " +
+      "fråga om rubriceringen.",
+    straffvarde_text:
+      "Villkorlig dom för båda (underinstanserna: fängelse 8 respektive 10 månader).",
+    brottstyper: ["grovt_bedrageri", "bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2016 s. 39",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2016s39",
+    domstol: "Högsta domstolen (mål B 5336-14, 2016-02-24) - \"Budgivningsbedrägeriet\"",
+    brott_sammanfattning:
+      "Falska bud lämnades för att driva upp priset på en bostadsrätt till säljarnas " +
+      "fördel. HD: det är bedrägeri mot köparna. Skada uppstår genom att budgivningen sätts " +
+      "ur spel, även om det är oklart vad priset annars hade blivit.",
+    straffvarde_text:
+      "Villkorlig dom och 50 dagsböter samt skadestånd 200 000 kr. Hovrätten hade friat.",
+    brottstyper: ["bedrageri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2024 s. 763",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2024s763",
+    domstol: "Högsta domstolen (mål B 394-23, 2024-11-20) - \"Bolånebedrägeriet\"",
+    brott_sammanfattning:
+      "Ett bolån på 1 581 950 kr beviljades med hjälp av falska handlingar. HD: banken led " +
+      "skada redan genom den ökade risken, trots att den hade pant och lånet sköttes.",
+    straffvarde_text:
+      "Grovt bedrägeri: villkorlig dom och 100 dagsböter (HD fastställde hovrättens dom; " +
+      "tingsrätten: normalgraden och 50 dagsböter).",
+    brottstyper: ["grovt_bedrageri", "bedrageri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2003 s. 414",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2003s414",
+    domstol: "Högsta domstolen (mål B 2100-02, 2003-10-14) - \"Fondmäklaren på Alfred Berg\"",
+    brott_sammanfattning:
+      "En fondmäklare dömdes för grov trolöshet mot huvudman och grov förskingring. HD: " +
+      "oskäligt lång handläggning, här nära nio år, ska ge en tydlig strafflindring.",
+    straffvarde_text:
+      "Samlat straffvärde 3 år, halverat till 1 år 6 månader på grund av tidsutdräkten. " +
+      "Påföljd: fängelse 1 år efter hänsyn även till bl.a. avskedande.",
+    brottstyper: ["grov_troloshet_mot_huvudman", "troloshet_mot_huvudman"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1984 s. 564",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1984s564",
+    domstol: "Högsta domstolen (mål B 1118-83, 1984-07-13) - \"Omegaklockorna\"",
+    brott_sammanfattning:
+      "När preskriptionstiden börjar löpa vid häleri. HD: tiden räknas från den första " +
+      "fullbordade hälerihandlingen, även om befattningen med stöldgodset fortsätter. Två " +
+      "av hälerierna var därför preskriberade och ska inte räknas med i det samlade " +
+      "straffet.",
+    straffvarde_text:
+      "Åtalet för två hälerier föll. Straffet för de övriga brotten, fängelse 6 månader, " +
+      "stod fast.",
+    brottstyper: ["haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "HD B 3736-25 (2026-11-04)",
+    kalla: "Högsta domstolen",
+    kalla_url: "https://rattspraxis.etjanst.domstol.se/sok/publicering/8ece2634-a389-4b3b-b92b-96f6e2288aea",
+    domstol: "Högsta domstolen (mål B 3736-25, 2026-11-04) - \"Underhållsstödet i Landskrona\"",
+    brott_sammanfattning:
+      "BIDRAGSBROTT - ledning för gränsen mellan ringa bedrägeri och bedrägeri. Fem " +
+      "utbetalningar av underhållsstöd på vardera 1 723 kr. HD: värdet bör som utgångspunkt " +
+      "väga lika vid olika ringa förmögenhetsbrott, så värdegränsen är densamma som för " +
+      "ringa stöld, numera 1 500 kr. Vid bidragsbrott och bedrägeri finns dock särskild " +
+      "anledning att också se till övriga omständigheter.",
+    straffvarde_text:
+      "Bidragsbrott av normalgraden, men straffet sattes under minimum eftersom kvinnan " +
+      "pressats till gärningarna (23 kap. 5 § BrB): 80 dagsböter (underinstanserna: " +
+      "villkorlig dom och böter).",
+    brottstyper: ["ringa_bedrageri", "bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
 ];
 
 export const FORKLARANDE_KALLOR = [
+  {
+    id: "nja-2019s238",
+    kalla: "Högsta domstolen",
+    titel: "\"Upprepade grova våldtäkter mot barn\" (NJA 2019 s. 238)",
+    kalla_url: "https://lagen.nu/dom/nja/2019s238",
+    sammanfattning:
+      "HD:s tydligaste genomgång av metoden. Utgå från det allvarligaste brottet, lägg till " +
+      "en efter hand minskande del av de övriga och kontrollera till sist att slutsumman är " +
+      "proportionerlig. Omkring hundra grova våldtäkter mot barn där det allvarligaste " +
+      "brottet motsvarade 5 år gav samlat fängelse 12 år (hovrätten: 9 år).",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2018s378",
+    kalla: "Högsta domstolen",
+    titel: "\"De upprepade förfalskningarna\" (NJA 2018 s. 378)",
+    kalla_url: "https://lagen.nu/dom/nja/2018s378",
+    sammanfattning:
+      "Minst hundra falska urkunder, vardera värd 2-4 månader, gav samlat fängelse 1 år 6 " +
+      "månader. HD: upprepning gör normalt inte det enskilda brottet grovt, men om brotten " +
+      "är systematiska och hör ihop kan rabatten bli något mindre.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2018s634",
+    kalla: "Högsta domstolen",
+    titel: "\"De upprepade skattebrotten\" (NJA 2018 s. 634)",
+    kalla_url: "https://lagen.nu/dom/nja/2018s634",
+    sammanfattning:
+      "Nio skattebrott på vardera 2-3 månader gav samlat straffvärde 10 månader och " +
+      "fängelse 8 månader. HD: upprepning räcker inte för grovt brott, men ett tydligt " +
+      "samband och viss systematik kan göra rabatten mindre. Två justitieråd var " +
+      "skiljaktiga, bl.a. om näringsförbudet.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2019s747",
+    kalla: "Högsta domstolen",
+    titel: "\"Upprepade övergrepp i rättssak\" (NJA 2019 s. 747)",
+    kalla_url: "https://lagen.nu/dom/nja/2019s747",
+    sammanfattning:
+      "Flera övergrepp i rättssak mot samma person. Det värsta motsvarade något över 1 år 6 " +
+      "månader och samlat blev det fängelse 2 år. HD: vid flera brott av normalgraden får " +
+      "även den del av straffskalan användas som överlappar grovt brott.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2020s703",
+    kalla: "Högsta domstolen",
+    titel: "\"GPS-puckarna\" (NJA 2020 s. 703)",
+    kalla_url: "https://lagen.nu/dom/nja/2020s703",
+    sammanfattning:
+      "Rabatten är inte fast. HD: den kan bli mindre när brotten ingår i samma plan eller " +
+      "riktas mot samma person, och större när ett brott är ett led i ett annat. " +
+      "Förberedelse till mord (5 år 6 månader), grovt vapenbrott, grovt häleri och en " +
+      "tidigare dom för grov utpressning gav samlat 7 år. Visar också steg för steg hur en " +
+      "tidigare dom räknas av enligt 34 kap. 2 § BrB.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2018s1010",
+    kalla: "Högsta domstolen",
+    titel: "\"Penningtvättshjälpen I-III\" (NJA 2018 s. 1010)",
+    kalla_url: "https://lagen.nu/dom/nja/2018s1010",
+    sammanfattning:
+      "HD förklarar varför mängdrabatten finns: annars nås straffskalans tak för snabbt, " +
+      "och många lindriga brott skulle kunna ge samma straff som ett betydligt " +
+      "allvarligare. Två grova penningtvättsbrott gav i det ena målet samlat straffvärde 4 " +
+      "år 6 månader.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2014s859",
+    kalla: "Högsta domstolen",
+    titel: "\"Fildelningsbrotten\" (NJA 2014 s. 859)",
+    kalla_url: "https://lagen.nu/dom/nja/2014s859",
+    sammanfattning:
+      "Mängdrabatt vid böter. 51 upphovsrättsbrott gav samlat 180 dagsböter. HD: principen " +
+      "om avtagande tillägg gäller även på bötesnivå, och högsta antalet dagsböter för " +
+      "flera brott är 200.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2026s387",
+    kalla: "Högsta domstolen",
+    titel: "\"Den tidigare bötesdomen\" (NJA 2026 s. 387)",
+    kalla_url: "https://lagen.nu/dom/nja/2026s387",
+    sammanfattning:
+      "Den som redan dömts till böter får inte automatiskt avdrag när äldre bötesbrott " +
+      "prövas senare. HD: regeln om samordning med tidigare dom (34 kap. 2 § BrB) gäller " +
+      "inte rena bötesdomar. Straffet blev 200 dagsböter trots en tidigare dom på 100. " +
+      "Undantagsvis kan dock ett orimligt strängt straff sättas ned.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2012s79",
+    kalla: "Högsta domstolen",
+    titel: "\"Rydaholmsfallet\" (NJA 2012 s. 79)",
+    kalla_url: "https://lagen.nu/dom/nja/2012s79",
+    sammanfattning:
+      "En dödsolycka med grovt vållande till annans död, grovt rattfylleri och grov " +
+      "vårdslöshet i trafik. HD: omständigheter som är gemensamma för flera brott får inte " +
+      "räknas fullt ut för varje brott, och små brott vid sidan av påverkar obetydligt. " +
+      "Samlat: fängelse 3 år.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2020s216",
+    kalla: "Högsta domstolen",
+    titel: "\"Nio månaders förföljelse\" (NJA 2020 s. 216)",
+    kalla_url: "https://lagen.nu/dom/nja/2020s216",
+    sammanfattning:
+      "Olaga förföljelse (7 månader), två dataintrång och grovt förtal gav samlat minst 8 " +
+      "månader. HD: när brotten har ett tydligt samband blir rabatten mindre. Påföljden " +
+      "stannade vid villkorlig dom.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2024s632",
+    kalla: "Högsta domstolen",
+    titel: "\"Den grova kvinnofridskränkningen II\" (NJA 2024 s. 632)",
+    kalla_url: "https://lagen.nu/dom/nja/2024s632",
+    sammanfattning:
+      "Tre relativt lindriga misshandlar mot samma person under drygt ett år kan " +
+      "tillsammans utgöra ett fridskränkningsbrott i stället för flera separata brott. HD " +
+      "vägde in tidigare allvarligare våld och att gärningarna skedde inför barnen. Då " +
+      "bestäms ett straff för helheten i stället för en sammanläggning av misshandlarna.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2025s233",
+    kalla: "Högsta domstolen",
+    titel: "\"Mordet i Hagalund\" (NJA 2025 s. 233)",
+    kalla_url: "https://lagen.nu/dom/nja/2025s233",
+    sammanfattning:
+      "Flera mycket allvarliga brott begångna av en 16-åring. HD: ungdomsreduktionen räknas " +
+      "från 18 års fängelse när brottet motsvarar livstid, men ytterligare allvarliga brott " +
+      "får höja straffet. Samlat: fängelse 8 år 10 månader. Domen avser reglerna före " +
+      "reformen den 10 september 2026.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
   {
     id: "lawline-asperationsprincipen",
     kalla: "Lawline",

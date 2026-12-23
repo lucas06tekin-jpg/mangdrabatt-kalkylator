@@ -878,6 +878,12 @@ Rubrikerna för NJA 1981-2026 på lagen.nu filtrerades på appens brottstyper. H
 domskäl och domslut lästes för varje tillagd dom; skiljaktiga meningar, föredragandens
 förslag och underinstansernas utgång anges bara när de är tydligt märkta som sådana.
 
+### HD:s lista över namngivna rättsfall genomgången (2026-12-23)
+
+Listan har 1 691 rättsfall. Den matchades mot Domstolsverkets öppna rättspraxis-API, 459 brottmål hämtades i fulltext och söktes igenom automatiskt efter flerfaldig brottslighet och appens brottstyper. För de utvalda lästes HD:s egna domskäl (inte underinstansernas domar i sin helhet). Resultat: 32 nya referensdomar och 12 principdomar om mängdrabatt (andra brottstyper, därför utan `brottstyper`; visas i en egen utfällbar lista under referensdomarna). Tvistemål och brottmål utan koppling till straffmätning lades inte in. NJA 2020 s. 216: domtexten anger 13 mars 2020, API:t 19 mars.
+
+"Underhållsstödet i Landskrona" gäller bidragsbrott men är taggad som ringa bedrägeri, eftersom HD där uttalar sig om värdegränsen för ringa förmögenhetsbrott i allmänhet. Fortfarande utan referensdom: ringa utpressning och grovt olovligt förfogande.
+
 ## Testa
 
 ```bash
