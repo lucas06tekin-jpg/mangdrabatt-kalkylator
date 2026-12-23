@@ -4208,6 +4208,529 @@ export const REFERENSDOMAR = [
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
   },
+  // Sökning i den lokala domdatabasen, omgång 2 (2026-12-23).
+  {
+    id: "RH 2012:132",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:132",
+    domstol: "Svea hovrätt (mål B 5786-12, 2012-08-31)",
+    brott_sammanfattning:
+      "TVÅ LIKA GROVA BROTT - en man medverkade till två grova narkotikasmugglingar: " +
+      "97 kg cannabis och 49 kg amfetamin. Hovrätten räknade ut värdet av varje " +
+      "brott och sedan det samlade.",
+    straffvarde_text:
+      "6 år för varje brott. Samlat: fängelse 9 år (tingsrätten 10 år).",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:70",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:70",
+    domstol: "Hovrätten för Västra Sverige (mål B 4121-12, 2012-11-16)",
+    brott_sammanfattning:
+      "30 GROVA STÖLDER - en man stal från äldre och andra utsatta. Han dömdes också " +
+      "för fem bedrägerier och brott mot utlänningslagen.",
+    straffvarde_text:
+      "Varje stöld var värd mer än 6 månader. Samlat straffvärde 4 år (tingsrätten 5 " +
+      "år). Återfallet höjde till 4 år 9 månader och utvisningen sänkte med 6 " +
+      "månader: fängelse 4 år 3 månader.",
+    brottstyper: ["grov_stold", "bedrageri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2024:44",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2024:44",
+    domstol: "Svea hovrätt (mål B 6269-23, 2024-10-18)",
+    brott_sammanfattning:
+      "VÅLD I NÄRA RELATION - grov misshandel, grov fridskränkning och flera andra " +
+      "brott. Den dömda hade redan fullföljt sin skyddstillsyn när hovrätten dömde.",
+    straffvarde_text:
+      "Grov misshandel 1 år 6 månader och grov fridskränkning 1 år. Samlat " +
+      "straffvärde 2 år 3 månader. Avdrag 9 månader för det som redan verkställts, " +
+      "därefter fängelse 1 år 3 månader.",
+    brottstyper: ["grov_misshandel", "misshandel", "olaga_hot"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2014:68",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2014:68",
+    domstol: "Svea hovrätt (mål B 10116-14, 2014-12-19)",
+    brott_sammanfattning:
+      "INSPÄRRAD OCH MISSHANDLAD - två män höll en man inlåst och misshandlade honom " +
+      "svårt. Den ena dömdes också för rån.",
+    straffvarde_text:
+      "Synnerligen grov misshandel (minst 4 år) och olaga frihetsberövande (2 år), " +
+      "för den ena även rån (1 år). Samlat: fängelse 5 år 6 månader för var och en, " +
+      "efter hänsyn till återfall.",
+    brottstyper: ["synnerligen_grov_misshandel", "ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:99",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:99",
+    domstol: "Hovrätten för Västra Sverige (mål B 1435-12, 2012-04-03)",
+    brott_sammanfattning:
+      "ETT PARTI OCH FEM FÖRSÄLJNINGAR - en man innehade 92,7 g kokain för " +
+      "försäljning och sålde 1 g vid fem tillfällen. Hovrätten: varje sålt gram var " +
+      "värd fängelse och inte ringa brott.",
+    straffvarde_text:
+      "Samlat: fängelse 2 år 3 månader. Leverantören, som bara dömdes för partiet, " +
+      "fick 2 år.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott", "narkotikabrott_forsaljning"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2024:23",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2024:23",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 1991-24, 2024-07-12)",
+    brott_sammanfattning:
+      "TRE GÄRNINGAR BLEV ETT BROTT - oxikodon såldes i organiserad form. " +
+      "Tingsrätten dömde huvudmännen för tre grova brott, hovrätten för ett. En dos " +
+      "räknades som 20 mg och gränsen för grovt brott sattes vid 3 000 doser.",
+    straffvarde_text:
+      "Huvudmännen: fängelse 6 år 6 månader. En säljare hade en äldre dom på 1 år 6 " +
+      "månader och brottet var nyupptäckt. Därför blev hans straff 3 år i stället " +
+      "för 3 år 9 månader (34 kap. 2 § BrB).",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott_forsaljning"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2025:2",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2025:2",
+    domstol: "Hovrätten för Västra Sverige (mål B 1671-25, 2025-03-05)",
+    brott_sammanfattning:
+      "INGEN NY RABATT - en man dömdes för grovt narkotikabrott och " +
+      "penningtvättsbrott och hade en tidigare dom för stöld. Narkotikabrottet " +
+      "begicks efter den domen, och rabatt hade redan getts för de nyupptäckta " +
+      "brotten. Hovrätten lade därför ihop straffen rakt av.",
+    straffvarde_text:
+      "3 år för de nya brotten och 3 månader för den tidigare domen. Gemensamt: " +
+      "fängelse 3 år 3 månader. En domare ville stanna vid 3 år.",
+    brottstyper: ["grovt_narkotikabrott", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1996:2",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1996:2",
+    domstol: "Svea hovrätt (mål B 1166-95, 1995-10-03)",
+    brott_sammanfattning:
+      "PENGAR FRÅN POSTEN - en kassör förskingrade 256 000 kr och stal 200 000 kr. " +
+      "Hon dömdes också för grovt osant intygande.",
+    straffvarde_text:
+      "Samlat: fängelse 1 år. Tingsrätten vägde in att hon hade förlorat jobbet, och " +
+      "hovrätten ändrade inget. OBS: äldre dom. Reglerna om straffmätning och " +
+      "påföljd har ändrats sedan dess.",
+    brottstyper: ["stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2007:106",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2007:106",
+    domstol: "Svea hovrätt (mål B 5783-07, 2007-09-27)",
+    brott_sammanfattning:
+      "UNGA MED FLERA RÅN - tre personer, 16 och 17 år, dömdes för rån, grovt rån " +
+      "med mera. Hovrätten sänkte straffen mycket mer för ungdom än tingsrätten.",
+    straffvarde_text:
+      "För vuxna: över 5 år, 7 år och 8 år. Sluten ungdomsvård: 1 år 2 månader, 1 år " +
+      "4 månader och 1 år 6 månader. OBS: äldre dom. Reglerna om straffmätning och " +
+      "påföljd har ändrats sedan dess.",
+    brottstyper: ["ran", "grovt_ran", "grov_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1997:136",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1997:136",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 198-97, 1997-04-23)",
+    brott_sammanfattning:
+      "TVÅ TAXIRÅN OCH MER - fyra ungdomar, 16 och 17 år, dömdes för olika delar av " +
+      "en serie brott: rån, medhjälp till rån, förberedelse till rån, stöld och " +
+      "biltillgrepp.",
+    straffvarde_text:
+      "Två av dem: skyddstillsyn och fängelse 3 månader. De andra två: skyddstillsyn " +
+      "med 180 respektive 150 timmars samhällstjänst. OBS: äldre dom. Reglerna om " +
+      "straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["ran", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1997:137",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1997:137",
+    domstol: "Svea hovrätt (mål B 588-97, 1997-04-29)",
+    brott_sammanfattning:
+      "INBROTT OCH BRÄNDER - tre ungdomar, 15 och 16 år, gjorde en rad inbrott. Två " +
+      "av dem tände eld vid två tillfällen, den tredje var med vid ett.",
+    straffvarde_text:
+      "Tingsrätten: fängelse 8, 8 och 4 månader. Hovrätten: skyddstillsyn med " +
+      "fängelse 2, 2 och 1 månad. OBS: äldre dom. Reglerna om straffmätning och " +
+      "påföljd har ändrats sedan dess.",
+    brottstyper: ["stold", "grov_stold", "inbrottsstold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2002:87",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2002:87",
+    domstol: "Svea hovrätt (mål B 9031-02, 2002-12-16)",
+    brott_sammanfattning:
+      "BUTIKSRÅN OCH INBROTT - en ung man rånade en butik på nästan 50 000 kr med " +
+      "pistol eller attrapp. Han hade också gjort inbrott i en villa.",
+    straffvarde_text:
+      "Straffvärde minst 2 år. Hovrätten: sluten ungdomsvård 10 månader (tingsrätten " +
+      "6 månader). OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats " +
+      "sedan dess.",
+    brottstyper: ["ran", "grov_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2020:5",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2020:5",
+    domstol: "Svea hovrätt (mål B 11878-19, 2019-12-17)",
+    brott_sammanfattning:
+      "SMUGGLING ELLER NARKOTIKABROTT - en man förde in narkotika och åkte vidare " +
+      "med tåg från Malmö till Stockholm. Hovrätten: resan var en direkt " +
+      "fortsättning på smugglingen. Han dömdes därför inte också för narkotikabrott.",
+    straffvarde_text:
+      "Bara grov narkotikasmuggling: fängelse 5 år.",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1995:134",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1995:134",
+    domstol: "Hovrätten för Västra Sverige (mål B 1300-95, 1995-12-20)",
+    brott_sammanfattning:
+      "FLERA SMÅ INNEHAV - en kvinna köpte små mängder heroin för eget bruk vid fem " +
+      "tillfällen. Hovrätten: varje gärning var ett ringa brott, men upprepningen " +
+      "gjorde att fängelse kunde ingå i bedömningen.",
+    straffvarde_text:
+      "Skyddstillsyn med vård, som i tingsrätten. OBS: äldre dom. Reglerna om " +
+      "straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2016:29",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2016:29",
+    domstol: "Svea hovrätt (mål B 10341-15, 2016-01-29)",
+    brott_sammanfattning:
+      "KORT RELATION - en man misshandlade en kvinna vid fyra tillfällen under drygt " +
+      "två månader. Hovrätten: de var inte närstående i lagens mening. Han dömdes " +
+      "därför för varje misshandel för sig, inte för fridskränkning.",
+    straffvarde_text:
+      "Tre misshandlar, en ringa misshandel, stöld och grov skadegörelse: " +
+      "skyddstillsyn med behandling. Fängelse hade annars blivit 8 månader.",
+    brottstyper: ["misshandel", "ringa_misshandel", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2014:66",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2014:66",
+    domstol: "Hovrätten för Övre Norrland (mål B 379-14, 2014-06-25)",
+    brott_sammanfattning:
+      "GRÄNSEN FÖR SYNNERLIGEN GROV - en man högg en kvinna i låret när hon hade " +
+      "deras spädbarn intill sig. En nerv gick av. Hovrätten: skadan och " +
+      "hänsynslösheten räckte inte för synnerligen grov misshandel.",
+    straffvarde_text:
+      "Grov misshandel. Straffets längd framgår inte av referatet.",
+    brottstyper: ["grov_misshandel", "synnerligen_grov_misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2025:17",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2025:17",
+    domstol: "Svea hovrätt (mål B 4492-25, 2025-09-16)",
+    brott_sammanfattning:
+      "KOKAIN SOM INTE GICK ATT VÄGA - en person innehade en mängd kokain som var " +
+      "för liten att mäta. Hovrätten utgick från minsta möjliga mängd.",
+    straffvarde_text:
+      "30 dagsböter, det lägsta antalet.",
+    brottstyper: ["ringa_narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 1995:149",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/1995:149",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 921-95, 1995-09-28)",
+    brott_sammanfattning:
+      "TVÅ SNATTERIER - en kvinna tog kläder för 298 kr och 797 kr i två butiker. " +
+      "Åklagaren angav 40 och 120 dagsböter som praxis för brotten var för sig. " +
+      "Hovrätten: 150 dagsböter var för högt för brotten tillsammans.",
+    straffvarde_text:
+      "Samlat: 120 dagsböter (tingsrätten 150). OBS: äldre dom. Reglerna om " +
+      "straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["ringa_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:88",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:88",
+    domstol: "Göta hovrätt (mål B 3216-11, 2012-01-24)",
+    brott_sammanfattning:
+      "CANNABIS I VINSTSYFTE - en man skaffade 3 kg cannabis åt en uppdragsgivare. " +
+      "Han dömdes även för annan brottslighet, som inte beskrivs i referatet.",
+    straffvarde_text:
+      "Grovt narkotikabrott 2 år. Samlat med övriga brott: 2 år 3 månader.",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:112",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:112",
+    domstol: "Göta hovrätt (mål B 1284-12, 2012-05-10)",
+    brott_sammanfattning:
+      "ODLING - en man odlade 66 cannabisplantor. Hovrätten: inte grovt brott, men " +
+      "högt straffvärde. Han dömdes även för annan brottslighet, som inte beskrivs i " +
+      "referatet.",
+    straffvarde_text:
+      "Narkotikabrott 1 år 6 månader. Samlat med övriga brott: 2 år.",
+    brottstyper: ["narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:114",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:114",
+    domstol: "Svea hovrätt (mål B 2619-12, 2012-05-16)",
+    brott_sammanfattning:
+      "NARKOTIKA OCH VAPEN - en person hanterade bland annat omkring 500 g " +
+      "metamfetamin och hade ingen framträdande roll. Personen dömdes för fyra brott.",
+    straffvarde_text:
+      "Grovt narkotikabrott (minst 2 år), två narkotikabrott och vapenbrott. Samlat: " +
+      "fängelse 2 år 2 månader.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:89",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:89",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2271-12, 2012-01-30)",
+    brott_sammanfattning:
+      "UTSPÄTT KOKAIN - en person hanterade 200 g kokain med bara 7 procents renhet " +
+      "och 1 400 ecstasytabletter. Den låga renheten halverade i princip värdet, så " +
+      "inget av brotten blev grovt.",
+    straffvarde_text:
+      "Två narkotikabrott, samlat: fängelse 2 år 3 månader. En annan person med ett " +
+      "brott: 1 år.",
+    brottstyper: ["narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:143",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:143",
+    domstol: "Hovrätten för Västra Sverige (mål B 4402-12, 2012-11-30)",
+    brott_sammanfattning:
+      "NARKOTIKA OCH GROVT VAPENBROTT - en man innehade omkring 1 kg kokain, annan " +
+      "narkotika och vapen.",
+    straffvarde_text:
+      "Grovt narkotikabrott och grovt vapenbrott. Samlat: fängelse 6 år. " +
+      "Transportören, som bara dömdes för narkotikan, fick 5 år.",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:97",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:97",
+    domstol: "Svea hovrätt (mål B 892-12, 2012-03-15)",
+    brott_sammanfattning:
+      "LEDANDE ROLL - en man dömdes för grova narkotikabrott och försök till grov " +
+      "smuggling av kokain. Två andra var med i en del av verksamheten.",
+    straffvarde_text:
+      "Mannen med flera brott: fängelse 8 år. De andra två: 4 år respektive 2 år.",
+    brottstyper: ["grovt_narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2001:75",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2001:75",
+    domstol: "Hovrätten för Västra Sverige (mål B 2248-01, 2001-05-28)",
+    brott_sammanfattning:
+      "KONTRAKTSVÅRD - en man med pågående skyddstillsyn dömdes för försök till " +
+      "stöld och häleri. Hovrätten: straffet som anges vid kontraktsvård ska bara " +
+      "gälla de nya brotten, inte dem i den tidigare domen.",
+    straffvarde_text:
+      "Skyddstillsynen fick omfatta även de nya brotten. Alternativt fängelse: 4 " +
+      "månader (tingsrätten: fängelse 8 månader för alla brotten). OBS: äldre dom. " +
+      "Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["stold", "haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2012:107",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2012:107",
+    domstol: "Hovrätten för Övre Norrland (mål B 254-12, 2012-04-18)",
+    brott_sammanfattning:
+      "SEX ÖVERLÅTELSER BLEV ETT BROTT - en man överlät amfetamin och cannabis sex " +
+      "gånger på en månad. Mängden räckte inte ensam för grovt brott, men " +
+      "verksamheten var yrkesmässig.",
+    straffvarde_text:
+      "Ett grovt narkotikabrott: straffvärde 2 år 2 månader. Återfallet höjde till " +
+      "fängelse 2 år 8 månader.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott_forsaljning"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2018:7",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2018:7",
+    domstol: "Svea hovrätt (mål B 5542-17, 2017-10-31)",
+    brott_sammanfattning:
+      "INNEHAV OCH EGET BRUK - en man innehade narkotika och hade använt av samma " +
+      "sort. Hovrätten: den som döms för innehavet döms inte också för bruket.",
+    straffvarde_text:
+      "Ett ringa narkotikabrott i stället för två, plus ett snatteri. Samlat: 120 " +
+      "dagsböter (tingsrätten 140).",
+    brottstyper: ["ringa_narkotikabrott", "ringa_stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2015:56",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2015:56",
+    domstol: "Svea hovrätt (mål B 4656-14, 2015-04-30)",
+    brott_sammanfattning:
+      "ALLT INGICK I ETT BROTT - en man hölls fången i flera timmar på grund av en " +
+      "skuld. Misshandel, hot och försök till utpressning ingick i ett människorov, " +
+      "mindre grovt brott.",
+    straffvarde_text:
+      "Fängelse 2 år, även för ringa narkotikabrott. En domare ville fria från " +
+      "människorovet.",
+    brottstyper: ["utpressning", "misshandel", "olaga_hot"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2007:100",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2007:100",
+    domstol: "Göta hovrätt (mål B 697-07, 2007-05-21)",
+    brott_sammanfattning:
+      "GROVT RÅN SOM 16-ÅRING - en ung person begick flera brott runt sin 16-årsdag " +
+      "och det följande året. Hovrätten: ett fängelsestraff hade satts ned till " +
+      "ungefär en fjärdedel av en vuxens.",
+    straffvarde_text:
+      "För en vuxen: minst 5 år. Hovrätten: sluten ungdomsvård 1 år 2 månader " +
+      "(tingsrätten 2 år 6 månader). OBS: äldre dom. Reglerna om straffmätning och " +
+      "påföljd har ändrats sedan dess.",
+    brottstyper: ["grovt_ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2002:92",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2002:92",
+    domstol: "Svea hovrätt (mål B 4879-02, 2002-06-12)",
+    brott_sammanfattning:
+      "TAXIRÅN MED KNIV OCH LUFTPISTOL - en ung person rånade en taxichaufför och " +
+      "tvingade honom att köra vidare. Dessförinnan hade personen tagit en bil.",
+    straffvarde_text:
+      "Grovt rån, grovt olaga tvång och biltillgrepp, för en vuxen över 5 år. " +
+      "Hovrätten: sluten ungdomsvård 1 år 2 månader (tingsrätten 1 år 6 månader). " +
+      "OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["grovt_ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2002:101",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2002:101",
+    domstol: "Göta hovrätt (mål B 1123-01, 2002-01-07)",
+    brott_sammanfattning:
+      "INBROTT OCH MISSHANDEL - en ung man stal för minst 110 000 kr i en bostad. " +
+      "Tre månader senare misshandlade han en person tillsammans med en kamrat.",
+    straffvarde_text:
+      "Grov stöld och grov misshandel, för en vuxen 2 år. Hovrätten: sluten " +
+      "ungdomsvård 8 månader (tingsrätten 10 månader). OBS: äldre dom. Reglerna om " +
+      "straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["grov_stold", "grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2007:109",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2007:109",
+    domstol: "Hovrätten för Västra Sverige (mål B 3154-07, 2007-12-21)",
+    brott_sammanfattning:
+      "FÖRE OCH EFTER 18 - en ung person begick grov misshandel som 17-åring och " +
+      "misshandel efter 18-årsdagen. Tingsrätten dömde för mord, hovrätten för grov " +
+      "misshandel.",
+    straffvarde_text:
+      "För en vuxen: samlat 2 år. Hovrätten: sluten ungdomsvård 8 månader " +
+      "(tingsrätten 3 år). OBS: äldre dom. Reglerna om straffmätning och påföljd har " +
+      "ändrats sedan dess.",
+    brottstyper: ["grov_misshandel", "misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2002:105",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2002:105",
+    domstol: "Hovrätten för Nedre Norrland (mål B 221-01, B 536-02 och B 617-02, 2002-07-11)",
+    brott_sammanfattning:
+      "TVÅ DOMAR SLOGS IHOP - en 15-åring hade fått en dom för narkotika och doping " +
+      "och en annan för grov misshandel. Hovrätten prövade dem samtidigt och " +
+      "bestämde ett gemensamt straff.",
+    straffvarde_text:
+      "Tingsrätten: sluten ungdomsvård 6 månader, och i den andra domen villkorlig " +
+      "dom med 80 dagsböter. Hovrätten: sluten ungdomsvård 4 månader för allt. OBS: " +
+      "äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: ["grovt_narkotikabrott", "grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
 ];
 
 export const FORKLARANDE_KALLOR = [
@@ -5257,6 +5780,19 @@ export const FORKLARANDE_KALLOR = [
       "var också skadegörelse och egenmäktigt förfarande, men HD dömde för ett enda " +
       "brott: grovt hemfridsbrott. Påföljden blev villkorlig dom och 25 dagsböter. " +
       "OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+    brottstyper: [],
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2007s557",
+    kalla: "Högsta domstolen",
+    titel: "Två åtal för samma narkotika (NJA 2007 s. 557)",
+    kalla_url: "https://lagen.nu/dom/nja/2007s557",
+    sammanfattning:
+      "En man åtalades två gånger för narkotika som han hade tagit emot vid ett och " +
+      "samma tillfälle. HD: det var samma gärning, även om åtalen gällde olika " +
+      "sorter och mängder och en del senare flyttades. Det andra åtalet fick därför " +
+      "inte prövas.",
     brottstyper: [],
     granskningsdjup: "fulltext",
   },
