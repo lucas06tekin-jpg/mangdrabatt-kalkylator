@@ -921,7 +921,7 @@ All kod gicks igenom. Rättat, med tester för beräkningsfelen:
   4 års fängelse i skalan (1 kap. 6 § BrB), med en femtedel som riktmärke (prop. 2025/26:293
   s. 267). För övriga brott, och för den som är yngre, visas i stället en varning.
 - Brottsdatumet har ett tredje val, 1 augusti-9 september 2026, eftersom de äldre
-  ungdomsreglerna gäller då. Appen varnar men räknar inte på de äldre reglerna.
+  ungdomsreglerna gäller då (se nästa avsnitt).
 - Vikter över 100 % godtogs, och ett ändrat golv per brott påverkade inte tillagda brott.
 - Ett gammalt felmeddelande spärrade formuläret efter byte av brottstyp, viktfälten tappade
   fokus, och brottstypslistan visade bara det redan valda brottet.
@@ -929,6 +929,18 @@ All kod gicks igenom. Rättat, med tester för beräkningsfelen:
 - `npm run export-static` och `npm run refresh-cache` gjorde ingenting på Windows. Exporten
   avbryts nu också om `cache.db` är äldre än `seedSources.js`, så att den inte skriver över
   nyare domar.
+
+### Äldre ungdomsreduktion (2026-12-23)
+
+Brottsdatumet avgör nu vilka ungdomsregler som används. De strängare reglerna från den
+10 september 2026 får inte tillämpas på tidigare brott (prop. 2025/26:293, avsnitt 12).
+
+- Före 10 september 2026: 15 år 1/5, 16 år 1/4, 17 år 1/3, 18 år 1/2, 19 år 2/3, 20 år 4/5.
+  För 18-20-åringar gäller ingen reduktion vid brott med minst 1 års fängelse i skalan eller i
+  straffvärde (SFS 2021:1103).
+- Från 10 september 2026: 15 år 2/5, 16 år 3/5, 17 år 4/5.
+- Ger brotten olika kvoter visas ett spann mellan den lägsta och den högsta, eftersom det inte
+  finns någon fast formel för hur de ska vägas samman.
 
 ## Testa
 

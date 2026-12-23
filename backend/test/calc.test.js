@@ -219,6 +219,36 @@ test("berakna: 14-åringar kan bara dömas för brott med minst 4 års fängelse
   assert.equal(rakna(null, brott("stold", 5)).ejStraffbara.length, 0);
 });
 
+test("ungdomsfraktion: brott före 10 sep 2026 följer de äldre kvoterna för 15-20 år", () => {
+  const aldre = (alder) => ungdomsfraktion(alder, { aldreRegler: true });
+  assert.deepEqual([15, 16, 17, 18, 19, 20, 21].map(aldre), [1 / 5, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 4 / 5, 1]);
+});
+
+test("berakna: brottsdatumet avgör vilka ungdomsregler som används", () => {
+  const stold = (manader, instId, falt = {}) => ({ ...brott("stold", manader, instId), ...falt });
+  const rakna = (alderVidBrott, ...b) => {
+    const r = berakning({ brott: b, alderVidBrott });
+    return [r.straffmatningsvardeMin, r.straffmatningsvarde];
+  };
+  assert.deepEqual(rakna(16, stold(10, 1)), [6, 6]);
+  assert.deepEqual(rakna(16, stold(10, 1, { foreUngdomsreform: true })), [2.5, 2.5]);
+  assert.deepEqual(rakna(16, stold(10, 1, { foreReform: true })), [2.5, 2.5]); // äldre sparade brott
+  // Blandade datum ger ett spann på hela resultatet (10 + 5 = 15).
+  assert.deepEqual(rakna(16, stold(10, 1, { foreUngdomsreform: true }), stold(10, 2)), [15 * 0.25, 15 * 0.6]);
+});
+
+test("berakna: 18-20-åringar får äldre reduktion bara för mindre allvarliga brott", () => {
+  const f = (alderVidBrott, ...b) => {
+    const r = berakning({ brott: b.map(([typ, m], i) => ({ ...brott(typ, m, i + 1), foreUngdomsreform: true })), alderVidBrott });
+    return [r.ungdomsfraktionMin, r.ungdomsfraktion];
+  };
+  assert.deepEqual(f(18, ["stold", 10]), [0.5, 0.5]);
+  assert.deepEqual(f(18, ["stold", 12]), [1, 1]); // straffvärde 1 år
+  assert.deepEqual(f(18, ["grov_stold", 12]), [1, 1]); // minst 1 år i skalan
+  assert.deepEqual(f(18, ["grov_stold", 12], ["stold", 5]), [0.5, 1]);
+  assert.deepEqual(f(17, ["grov_stold", 12]), [1 / 3, 1 / 3]); // undantaget gäller inte under 18
+});
+
 test("ungdomsfraktion: 14-17 år följer författningskommentarens kvotdelar (29 kap. 7 § BrB efter SFS 2026:1528)", () => {
   assert.equal(ungdomsfraktion(14), 1 / 5);
   assert.equal(ungdomsfraktion(15), 2 / 5);

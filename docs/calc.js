@@ -97,10 +97,39 @@ export const UNGDOMSREDUKTION_TABELL = [
   { alder: 17, fraktion: 4 / 5 },
 ];
 
-export function ungdomsfraktion(alderVidBrott) {
-  if (alderVidBrott == null || alderVidBrott >= 18) return 1;
-  const rad = UNGDOMSREDUKTION_TABELL.find((r) => r.alder === Math.floor(alderVidBrott));
+// Praxis för brott begångna före den 10 sep 2026 (NJA 2000 s. 421, NJA 2025 s. 233; återges i
+// prop. 2025/26:293). De nya, strängare reglerna får inte tillämpas på dem (2 kap. 10 § RF,
+// 5 § BrP), så brottsdatumet avgör vilken tabell som gäller.
+export const UNGDOMSREDUKTION_TABELL_ALDRE = [
+  { alder: 15, fraktion: 1 / 5 },
+  { alder: 16, fraktion: 1 / 4 },
+  { alder: 17, fraktion: 1 / 3 },
+  { alder: 18, fraktion: 1 / 2 },
+  { alder: 19, fraktion: 2 / 3 },
+  { alder: 20, fraktion: 4 / 5 },
+];
+
+export function ungdomsfraktion(alderVidBrott, { aldreRegler = false } = {}) {
+  if (alderVidBrott == null) return 1;
+  const tabell = aldreRegler ? UNGDOMSREDUKTION_TABELL_ALDRE : UNGDOMSREDUKTION_TABELL;
+  const rad = tabell.find((r) => r.alder === Math.floor(alderVidBrott));
   return rad ? rad.fraktion : 1;
+}
+
+export function harAldreUngdomsregler(brott) {
+  return Boolean(brott.foreReform || brott.foreUngdomsreform);
+}
+
+// 29 kap. 7 § tredje stycket BrB i lydelsen 2 jan 2022 - 9 sep 2026 (SFS 2021:1103): ingen
+// reduktion för 18-20-åringar vid brott med minst 1 års fängelse i skalan eller i straffvärde.
+export function undantagetFranAldreReduktion(alderVidBrott, brott, straffskalor) {
+  return alderVidBrott >= 18 && alderVidBrott < 21 && harAldreUngdomsregler(brott)
+    && (skalaForBrott(straffskalor, brott).min_manader >= 12 || brott.manader >= 12);
+}
+
+export function ungdomsfraktionForBrott(alderVidBrott, brott, straffskalor) {
+  if (undantagetFranAldreReduktion(alderVidBrott, brott, straffskalor)) return 1;
+  return ungdomsfraktion(alderVidBrott, { aldreRegler: harAldreUngdomsregler(brott) });
 }
 
 const LAGSTA_MINIMUM_FOR_14_ARING = 48; // 4 år
@@ -108,7 +137,7 @@ const LAGSTA_MINIMUM_FOR_14_ARING = 48; // 4 år
 // 1 kap. 6 § BrB: 15 år är huvudregeln, 14 år gäller för de allvarligaste brotten.
 export function straffbarVidAlder(alderVidBrott, brott, straffskalor) {
   if (alderVidBrott == null || alderVidBrott >= 15) return true;
-  if (alderVidBrott < 14 || brott.foreReform || brott.foreUngdomsreform) return false;
+  if (alderVidBrott < 14 || harAldreUngdomsregler(brott)) return false;
   return skalaForBrott(straffskalor, brott).min_manader >= LAGSTA_MINIMUM_FOR_14_ARING;
 }
 
@@ -160,15 +189,22 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
 
   // Ungdomsreduktionen (29 kap. 7 § BrB) tillämpas i ett sista steg, på det redan
   // tak/golv-justerade resultatet - inte på de enskilda brottens straffvärden var för sig.
-  const ungdomsfraktionVarde = ungdomsfraktion(alderVidBrott);
-  const straffmatningsvarde = justeratResultat * ungdomsfraktionVarde;
+  // Gäller olika kvoter för olika brott (t.ex. brott på båda sidor om den 10 sep 2026) finns
+  // ingen given formel för helheten. Då anges ett spann mellan den lägsta och högsta kvoten.
+  const fraktioner = sorterade.length > 0
+    ? sorterade.map((b) => ungdomsfraktionForBrott(alderVidBrott, b, straffskalor))
+    : [ungdomsfraktion(alderVidBrott)];
+  const ungdomsfraktionMin = Math.min(...fraktioner);
+  const ungdomsfraktionMax = Math.max(...fraktioner);
+  const straffmatningsvardeMin = justeratResultat * ungdomsfraktionMin;
+  const straffmatningsvarde = justeratResultat * ungdomsfraktionMax;
   const ejStraffbara = sorterade.filter((b) => !straffbarVidAlder(alderVidBrott, b, straffskalor));
 
   return {
     sorterade, viktade, renKumulation, halveringssumma,
     golvManader, takManader, takRegel, svarasteTyp, justeratResultat,
     mangdrabattManader, mangdrabattProcent, modell,
-    alderVidBrott, ungdomsfraktion: ungdomsfraktionVarde, straffmatningsvarde, ejStraffbara,
+    alderVidBrott, ungdomsfraktion: ungdomsfraktionMax, ungdomsfraktionMin, straffmatningsvarde, straffmatningsvardeMin, ejStraffbara,
   };
 }
 

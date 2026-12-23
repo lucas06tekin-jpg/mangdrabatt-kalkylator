@@ -1,6 +1,6 @@
 import {
   formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna,
-  avrundaMangdrabatt, relevansPoang, analyseraTackning,
+  avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
 } from './calc.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
@@ -560,14 +560,19 @@ function renderResultat(res) {
   const modellLabel = arAndelsmodell ? 'Andelsmodell (SOU 2023:1)' : 'Halveringsmodell';
   const modellLabelGenitiv = arAndelsmodell ? 'andelsmodellens' : 'halveringsmodellens';
   // Ungdomsreduktionen (29 kap. 7 § BrB) visas bara som en extra rad när den faktiskt slår
-  // till (ålder ifylld och under 18, sedan SFS 2026:1528) - annars är faktorn 1 och raden
+  // till (rätt ålder för de regler som gällde vid brottet) - annars är faktorn 1 och raden
   // vore bara brus.
-  const visaUngdomsRad = res.ungdomsfraktion !== 1 && res.ejStraffbara.length === 0;
+  const visaUngdomsRad = res.ungdomsfraktionMin !== 1 && res.ejStraffbara.length === 0;
+  const arSpann = res.ungdomsfraktionMin !== res.ungdomsfraktion;
+  const antalAldre = res.sorterade.filter(harAldreUngdomsregler).length;
+  const blandadeDatum = antalAldre > 0 && antalAldre < res.sorterade.length;
+  const regelText = blandadeDatum ? 'äldre och nya regler'
+    : antalAldre > 0 ? 'regler före 10 sep 2026' : 'regler från 10 sep 2026';
   const ungdomsRad = visaUngdomsRad
     ? `<div class="resultat-rad highlight ungdom">
         <span class="label">e) Straffmätningsvärde efter ungdomsreduktion (29 kap. 7 § BrB,
-          ${res.alderVidBrott} år vid gärningstillfället — faktor ${Math.round(res.ungdomsfraktion * 100)} %)</span>
-        <span class="varde">${formatManader(res.straffmatningsvarde)}</span>
+          ${res.alderVidBrott} år vid gärningstillfället, ${regelText} — faktor ${arSpann ? `${Math.round(res.ungdomsfraktionMin * 100)}–` : ''}${Math.round(res.ungdomsfraktion * 100)} %)</span>
+        <span class="varde">${arSpann ? `${formatTal(res.straffmatningsvardeMin)}–` : ''}${formatManader(res.straffmatningsvarde)}</span>
       </div>`
     : '';
   const bara14 = res.alderVidBrott >= 14;
@@ -576,26 +581,38 @@ function renderResultat(res) {
         ? `en 14-åring kan inte dömas till påföljd för ${[...new Set(res.ejStraffbara.map((b) =>
             skalaFor(state.straffskalor, b.typId).namn.toLowerCase() + datumText(b)))].join(', ')}. 14 år räcker bara
           för brott med minst 4 års fängelse i straffskalan, begångna från den 10 september 2026
-          (1 kap. 6 § BrB). Ta bort de andra brotten för att se rätt resultat.`
+          (1 kap. 6 § BrB).${res.ejStraffbara.length < res.sorterade.length ? ' Ta bort de brotten för att se rätt resultat.' : ''}`
         : 'den som var under 14 år vid brottet kan inte dömas till påföljd (1 kap. 6 § BrB). Resultatet ovan gäller en vuxen.'}</p>`
     : '';
   const botesNotis = res.golvManader === 0 && res.justeratResultat < state.allmantGolvManader
     ? `<p class="resultat-notis-golv"><strong>Bötesnivå:</strong> straffvärdet är under en månad. Fängelse kan inte
         dömas ut på kortare tid än så, så det motsvarar böter.</p>`
+    : visaUngdomsRad && res.straffmatningsvarde < state.allmantGolvManader
+    ? `<p class="resultat-notis-golv"><strong>Bötesnivå:</strong> efter ungdomsreduktionen är straffet under en månad.
+        Det motsvarar böter eller en ungdomspåföljd.</p>`
     : '';
   // Skrivs ut bara när schablonen sannolikt är för mild: prop. 2025/26:293 s. 268.
-  const grovtBrottNotis = visaUngdomsRad && res.sorterade.some((b) => skalaForBrott(state.straffskalor, b).max_manader >= 144)
+  const grovtBrottNotis = visaUngdomsRad && res.sorterade.some((b) => !harAldreUngdomsregler(b) && skalaForBrott(state.straffskalor, b).max_manader >= 144)
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> för brott med minst 12 års fängelse som maxstraff ska
         ungdomsreduktionen ofta vara mindre än schablonen. Straffet kan därför bli längre än rad e visar.</p>`
     : '';
-  // SFS 2026:1528 (10 sep 2026) skärpte ungdomsreduktionen. För äldre brott gäller den
-  // mildare, tidigare ordningen, som appen inte räknar på.
-  const ungdomsNotis = res.alderVidBrott != null && res.alderVidBrott >= 15 && res.alderVidBrott < 21
-    && res.sorterade.some((b) => b.foreReform || b.foreUngdomsreform)
-    ? `<p class="resultat-notis-golv"><strong>Observera:</strong> ungdomsreduktionen räknas här enbart enligt
-        reglerna från 10 september 2026. För brott begångna dessförinnan ska normalt de äldre, mildare
-        reglerna användas (reduktion upp till 21 år) – räkna den delen manuellt.</p>`
-    : '';
+  // Förklarar spannet i rad e, och varför en 18-20-åring kan sakna reduktion för vissa brott.
+  const undantagna = res.sorterade.filter((b) => undantagetFranAldreReduktion(res.alderVidBrott, b, state.straffskalor));
+  const ungdomsNotiser = [];
+  if (visaUngdomsRad && arSpann && blandadeDatum) {
+    ungdomsNotiser.push(`brotten har begåtts både före och efter den 10 september 2026, då ungdomsreduktionen blev
+      mindre. Det lägre värdet i rad e gäller om allt bedöms enligt de äldre reglerna, det högre om allt bedöms enligt de nya.
+      Det finns ingen fast formel för hur de vägs samman. Ju mer av straffvärdet som kommer från de nyare brotten,
+      desto närmare det högre värdet.`);
+  }
+  if (undantagna.length > 0) {
+    ungdomsNotiser.push(`18–20-åringar får ingen ungdomsreduktion för brott med minst 1 års fängelse i straffskalan
+      eller ett straffvärde på minst 1 år. Det gäller här ${[...new Set(undantagna.map((b) =>
+        skalaFor(state.straffskalor, b.typId).namn.toLowerCase()))].join(', ')}.${visaUngdomsRad && arSpann && !blandadeDatum
+        ? ' Rad e visar därför ett spann. Ju mer av straffvärdet som kommer från de brotten, desto närmare det högre värdet.' : ''}`);
+  }
+  const ungdomsNotis = ungdomsNotiser
+    .map((text) => `<p class="resultat-notis-golv"><strong>Observera:</strong> ${text}</p>`).join('');
   container.innerHTML = `
     <div class="resultat-rad">
       <span class="label">a) Ren kumulation (summa av alla straffvärden)</span>
