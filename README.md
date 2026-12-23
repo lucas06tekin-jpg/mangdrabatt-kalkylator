@@ -856,7 +856,7 @@ beställa avgörandet direkt från tingsrätten.
   källor): "Vart går gränsen för grovt narkotikabrott för heroin?" (mängdriktmärken
   per preparat, med hänvisning till SvJT 2013 s. 53 och NJA 1997 s. 193) och "Straff
   vid synnerligt grovt narkotikabrott" (bekräftar straffskalan 6-10 år).
-- **HD B 4262-12 (2013-12-20)** - HD-fulltext om ocker mellan systrar (gåvor om
+- **NJA 2013 s. 1130** (mål B 4262-12) - HD-fulltext om ocker mellan systrar (gåvor om
   ca 2 082 000 kr). Rättad 2026-12-23: posten angav tidigare att HD dömde för ocker,
   men HD fastställde hovrättens friande dom (3-2). Den fällande bedömningen (grovt
   ocker, straffvärde 1 år) kommer från de två skiljaktiga justitieråden.
@@ -871,6 +871,12 @@ failed" trots att en vanlig GET fungerade perfekt. `domstol.se` svarar tydligen
 inte alls på HEAD-förfrågningar för PDF:er under den sökvägen. Fixat genom att
 fånga ett eventuellt HEAD-fel separat och ändå försöka GET efteråt, i stället för
 att låta ett kastat HEAD-fel avbryta hela kontrollen.
+
+### 17 NJA-domar tillagda från lagen.nu (2026-12-23)
+
+Rubrikerna för NJA 1981-2026 på lagen.nu filtrerades på appens brottstyper. HD:s egna
+domskäl och domslut lästes för varje tillagd dom; skiljaktiga meningar, föredragandens
+förslag och underinstansernas utgång anges bara när de är tydligt märkta som sådana.
 
 ## Testa
 

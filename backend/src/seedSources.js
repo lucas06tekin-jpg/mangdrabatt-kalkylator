@@ -887,10 +887,10 @@ export const REFERENSDOMAR = [
     autoUppdateras: true,
   },
   {
-    id: "HD B 4262-12 (2013-12-20)",
-    kalla: "domstol.se",
-    kalla_url: "https://www.domstol.se/globalassets/filer/domstol/hogstadomstolen/avgoranden/2013/b-4262-12.pdf",
-    domstol: "Högsta domstolen (mål B 4262-12, 2013-12-20)",
+    id: "NJA 2013 s. 1130",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2013s1130",
+    domstol: "Högsta domstolen (mål B 4262-12, 2013-12-20) - \"Ocker?\"",
     brott_sammanfattning:
       "FRIANDE DOM (3-2) - visar var gränsen för ocker går, INTE ett flerfaldighetsexempel. " +
       "En kvinna fick under tre veckor 2009 värdepapper, 800 000 kr och en fastighet, " +
@@ -905,6 +905,320 @@ export const REFERENSDOMAR = [
       "NJA 2013 s. 654), men villkorlig dom och 200 dagsböter eftersom det gått mer än fyra " +
       "år sedan brottet.",
     brottstyper: ["ocker", "grovt_ocker"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2013 s. 654",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2013s654",
+    domstol: "Högsta domstolen (mål B 2360-12, 2013-06-25) - \"Pälshäleriet\"",
+    brott_sammanfattning:
+      "Gradindelning och påföljd vid häleri. En kvinna förvarade 13 stulna pälsar och 18 " +
+      "par jeans (värde ca 533 000 kr) i sin lägenhet i två-tre månader och medverkade till " +
+      "viss del vid försäljningen. HD: samma värdegräns som för stöld gäller för häleri - " +
+      "omkring fem förhöjda prisbasbelopp talar för grovt brott - och omkring 18 basbelopp " +
+      "talar för ett straffvärde på 1 år. Andra omständigheter ska alltid vägas in.",
+    straffvarde_text:
+      "Grovt häleri, straffvärde 10 månader. Påföljd: villkorlig dom och 180 dagsböter. HD " +
+      "mildrade underinstansernas fängelse 1 år.",
+    brottstyper: ["grovt_haleri", "haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1990 s. 351",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1990s351",
+    domstol: "Högsta domstolen (mål B 780-89, 1990-06-25)",
+    brott_sammanfattning:
+      "Hur stöldgodsets värde ska beräknas vid häleri. En man köpte ett stort parti stulna " +
+      "jeanskläder för 25 000 kr för att sälja vidare. HD: värdet utgår normalt från den " +
+      "bestulnes eget försäljningspris, här grossistpris ca 100 000 kr. Värdet räckte inte " +
+      "ensamt för grovt brott, men det affärsmässiga upplägget gjorde häleriet grovt.",
+    straffvarde_text:
+      "Grovt häleri: fängelse 8 månader (HD fastställde underinstansernas straff).",
+    brottstyper: ["grovt_haleri", "haleri"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1985 s. 444",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1985s444",
+    domstol: "Högsta domstolen (mål B 559-84, 1985-06-07)",
+    brott_sammanfattning:
+      "En serie av sex stölder och ett stort antal hälerier under knappt fyra år. HD bedömde " +
+      "stölderna och de senare hälerierna som grova eftersom de var led i en systematisk " +
+      "brottslig verksamhet, trots att hovrätten inte ansett något av brotten grovt sett " +
+      "för sig. Två tidiga hälerier låg så långt före de andra att de inte räknades som " +
+      "grova; ett av dem var därför preskriberat.",
+    straffvarde_text:
+      "Fängelse 1 år för den samlade brottsligheten (HD behöll hovrättens straff trots " +
+      "strängare rubricering). Ett skiljaktigt justitieråd ville döma till villkorlig dom " +
+      "och böter på grund av sjukdom.",
+    brottstyper: ["grov_stold", "stold", "grovt_haleri", "haleri"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2003 s. 295",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2003s295",
+    domstol: "Högsta domstolen (mål B 1176-03, 2003-06-19)",
+    brott_sammanfattning:
+      "Försök till grov utpressning och grovt vapenbrott. En man höll en skarpladdad pistol " +
+      "mot en annans panna, avfyrade den intill hans huvud och krävde 15 000 kr. HD: " +
+      "ledning ska inte hämtas från straffskalan för grovt rån, eftersom lagstiftaren sett " +
+      "strängare på rån. När vapnet redan beaktats vid utpressningen får vapenbrottet " +
+      "begränsad inverkan på det samlade straffet.",
+    straffvarde_text:
+      "Fängelse 1 år 4 månader för båda brotten (HD fastställde). Skalan för grov " +
+      "utpressning var då 6 månader-6 år, alltså lägre än i dag.",
+    brottstyper: ["grov_utpressning"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1997 s. 507",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1997s507",
+    domstol: "Högsta domstolen (mål B 1047-96, 1997-07-09) - \"Utpressningen i Östersund\"",
+    brott_sammanfattning:
+      "Gränsen mellan rån och utpressning. En man lät en okänd person hota en säljare med " +
+      "vapen och kniv i hemmet för att få tillbaka köpeskillingen för en glassmaskin. " +
+      "Betalningen skedde två dagar senare. HD: hotet var då inte omedelbart överhängande, " +
+      "så det var utpressning av normalgraden och inte rån som underinstanserna ansett.",
+    straffvarde_text:
+      "Utpressning: fängelse 1 år (samma straff som underinstanserna dömt ut för anstiftan " +
+      "av rån).",
+    brottstyper: ["utpressning", "ran"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 73",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s73",
+    domstol: "Högsta domstolen (mål B 423-20, 2021-03-04) - \"Torpeden\"",
+    brott_sammanfattning:
+      "Försök till grov misshandel och ringa narkotikabrott. En man försökte mot betalning " +
+      "krossa en knäskål på målsäganden men övermannades snabbt. HD: skadan han avsåg " +
+      "skulle inte ha varit bestående i lagens mening, så försöket gällde grov och inte " +
+      "synnerligen grov misshandel. Visar även hur straffvärdet sänks vid försök.",
+    straffvarde_text:
+      "Fullbordat brott hade motsvarat 3 år 6 månader; försöket drygt 2 år. " +
+      "Narkotikabrottet påverkade inte det samlade straffvärdet. Påföljd: fängelse 2 år med " +
+      "hänsyn till en tidigare villkorlig dom (34 kap. 2 § BrB). Hovrätten hade dömt till 3 " +
+      "år.",
+    brottstyper: ["grov_misshandel", "synnerligen_grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2011 s. 89",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2011s89",
+    domstol: "Högsta domstolen (mål B 53-11, 2011-04-19) - \"Synnerligen grov misshandel?\"",
+    brott_sammanfattning:
+      "Gränsen mellan grov och synnerligen grov misshandel. Två män sparkade en liggande " +
+      "man upprepade gånger mot huvud och kropp, gick därifrån och återkom. Skadorna var " +
+      "delvis livshotande men inte bestående. HD: misshandeln var grov, inte synnerligen " +
+      "grov. Den uppsåtliga skadans omfattning är i allmänhet avgörande för graden. Hoten " +
+      "under misshandeln bestraffades inte särskilt.",
+    straffvarde_text:
+      "Straffvärde och påföljd: fängelse 3 år för båda. Att den ene även dömdes för en " +
+      "stöld ledde inte till längre straff. Minimistraffen var då lägre än i dag.",
+    brottstyper: ["synnerligen_grov_misshandel", "grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2021 s. 139",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2021s139",
+    domstol: "Högsta domstolen (mål B 5575-20, 2021-03-19) - \"Fiskekniven\"",
+    brott_sammanfattning:
+      "Grov misshandel och grovt vållande till annans död genom samma gärning: två knivhugg " +
+      "i låret som ledde till döden. HD: när omständigheterna är desamma för båda brotten " +
+      "får de inte fullt genomslag för vart och ett av dem i den samlade bedömningen.",
+    straffvarde_text:
+      "Samlat straffvärde och påföljd: fängelse 4 år. HD sänkte hovrättens 5 år; " +
+      "tingsrätten hade dömt till 3 år 6 månader.",
+    brottstyper: ["grov_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2017 s. 1129",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2017s1129",
+    domstol: "Högsta domstolen (mål B 1776-17, 2017-12-22) - \"Skärpet\"",
+    brott_sammanfattning:
+      "Gränsen mellan ringa misshandel och normalgraden när offret är ett barn. En förälder " +
+      "slog sin åttaåriga dotter en gång över benen med ett skärp, vilket gav kortvarig och " +
+      "lindrig smärta. HD: ringa brott, även om det är försvårande att offret var ett litet " +
+      "barn i hemmet och att ett föremål användes.",
+    straffvarde_text:
+      "Ringa misshandel: 100 dagsböter (HD höjde hovrättens 60).",
+    brottstyper: ["ringa_misshandel", "misshandel"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2024 s. 335",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2024s335",
+    domstol: "Högsta domstolen (mål B 406-24, 2024-05-31) - \"Vinkelslipen\"",
+    brott_sammanfattning:
+      "En cykeltjuv dödshotade en person med en påslagen vinkelslip. HD: vinkelslipen " +
+      "räknas som vapen, men hotet var inte så akut att det påtagligt förstärkts, eftersom " +
+      "han inte gjorde utfall och höll avstånd. Olaga hot av normalgraden, inte grovt som " +
+      "underinstanserna ansett.",
+    straffvarde_text:
+      "Samlat straffvärde för hotet och stölden: 10 månader. Påföljd: fängelse 10 månader " +
+      "(sänkt från 1 år) på grund av brottets art och återfall.",
+    brottstyper: ["olaga_hot", "grovt_olaga_hot", "stold"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2020 s. 510",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2020s510",
+    domstol: "Högsta domstolen (mål B 6337-19, 2020-06-12) - \"Hotet mot gymnasieskolan\"",
+    brott_sammanfattning:
+      "En 16-åring skrev på Snapchat att han skulle skjuta alla på sin gymnasieskola, ca 2 " +
+      "500 personer. HD: eleverna och personalen är en avgränsad krets, så hotet är ett " +
+      "olaga hot och inte ett hot mot en obestämd allmänhet. Domen var oenig (3-2): två " +
+      "justitieråd ville fria eftersom uppsåtet inte var styrkt.",
+    straffvarde_text:
+      "Ungdomstjänst 30 timmar (HD fastställde). Hovrätten bedömde straffvärdet till ett " +
+      "par månaders fängelse för en vuxen.",
+    brottstyper: ["olaga_hot"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2008 s. 1010",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2008s1010",
+    domstol: "Högsta domstolen (mål B 4684-07, 2008-11-03)",
+    brott_sammanfattning:
+      "Misshandel och olaga hot vid samma tillfälle samt övergrepp i rättssak. En man drog " +
+      "en kvinna nedför en trappa, tryckte en kniv mot hennes hals och hotade att skära av " +
+      "den. HD: huvudregeln är att döma för alla brott när en gärning uppfyller flera " +
+      "brottsbeskrivningar. Misshandeln var mer än en underordnad del av hotet, så han " +
+      "dömdes för båda. Hotet var allvarligt men inte grovt.",
+    straffvarde_text:
+      "Samlat straffvärde: 4 månader. Påföljd: villkorlig dom med samhällstjänst 120 " +
+      "timmar. Två skiljaktiga justitieråd ansåg hotet grovt och ville döma till fängelse 6 " +
+      "månader.",
+    brottstyper: ["olaga_hot", "grovt_olaga_hot", "misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2002 s. 270",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2002s270",
+    domstol: "Högsta domstolen (mål B 1234-02, 2002-05-27)",
+    brott_sammanfattning:
+      "En 20-åring rånade en taxiförare under hot med laddad gaspistol och förde bort " +
+      "henne. Han dömdes för grovt rån, olaga frihetsberövande, grov våldtäkt, stöld och " +
+      "tillgrepp av fortskaffningsmedel. HD bedömde rånet som grovt, främst eftersom " +
+      "vapenhotet riktades mot en så utsatt yrkesgrupp; hovrätten hade ansett det vara rån " +
+      "av normalgraden.",
+    straffvarde_text:
+      "Samlat straffvärde för en vuxen: mellan 7 och 8 år. Påföljd: fängelse 5 år på grund " +
+      "av ålder och bristande mognad. Minimistraffet för grovt rån var då 4 år.",
+    brottstyper: ["grovt_ran"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2017 s. 814",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2017s814",
+    domstol: "Högsta domstolen (mål B 3492-17, 2017-11-09) - \"Grillen\"",
+    brott_sammanfattning:
+      "Gränsen mellan grovt och synnerligen grovt narkotikabrott. En man ledde organiserad " +
+      "försäljning av kokain (drygt 1 kg) och cannabis (drygt 700 g) från en grillkiosk " +
+      "under en knapp månad. HD: mängden var särskilt stor men inte synnerligen stor, och " +
+      "verksamheten var lokal med få inblandade. Därför grovt brott, inte synnerligen grovt " +
+      "som tingsrätten ansett.",
+    straffvarde_text:
+      "Straffvärde 5 år 6 månader. Påföljd: fängelse 5 år 4 månader med hänsyn till " +
+      "häktning med restriktioner.",
+    brottstyper: ["grovt_narkotikabrott", "synnerligen_grovt_narkotikabrott"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2012 s. 528",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2012s528",
+    domstol: "Högsta domstolen (mål B 1158-12, 2012-07-13)",
+    brott_sammanfattning:
+      "Riktpunkt för kokain. En man innehade 87,53 gram kokain för försäljning och dömdes " +
+      "även för innehav och bruk av cannabis. HD: omkring 100 gram kokain är en riktpunkt " +
+      "för grovt brott. Mängden låg strax under, men försäljnings- och vinstsyftet gjorde " +
+      "brottet grovt.",
+    straffvarde_text:
+      "Straffvärde och påföljd: fängelse 2 år 3 månader (höjt från 1 år 9 månader). " +
+      "Cannabisbrotten påverkade inte det samlade straffvärdet nämnvärt.",
+    brottstyper: ["grovt_narkotikabrott", "narkotikabrott"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1981 s. 718",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1981s718",
+    domstol: "Högsta domstolen (mål B 246-79, 1981-06-18)",
+    brott_sammanfattning:
+      "FRIANDE DOM - visar gränsen för ocker vid gåvor. En man tog emot frimärksalbum värda " +
+      "ca 100 000 kr av en äldre man som påstods handla i oförstånd. HD: vid gåva krävs att " +
+      "mottagaren på något sätt har förmått eller påverkat givaren. Att bara ta emot gåvan " +
+      "räcker inte, och någon påverkan hade åklagaren inte påstått.",
+    straffvarde_text:
+      "Ingen påföljd - åtalet ogillades. Hovrätten hade dömt till villkorlig dom och 50 " +
+      "dagsböter.",
+    brottstyper: ["ocker"],
+    flerfaldighetsexempel: false,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 1996 s. 152",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/1996s152",
+    domstol: "Högsta domstolen (mål B 5321-93, 1996-03-12)",
+    brott_sammanfattning:
+      "FRIANDE DOM - visar gränsen för trolöshet mot huvudman. En styrelseordförande lät " +
+      "ett börsbolag köpa aktier av bolagets VD till ett pris över börskursen. HD: det var " +
+      "inte styrkt att ordföranden missbrukat sin ställning. VD:n var jävig och företrädde " +
+      "inte bolaget i affären, och kunde därför inte heller dömas.",
+    straffvarde_text:
+      "Ingen påföljd - åtalen ogillades. Hovrätten hade dömt båda för trolöshet mot " +
+      "huvudman till villkorlig dom och dagsböter.",
+    brottstyper: ["troloshet_mot_huvudman", "grov_troloshet_mot_huvudman"],
     flerfaldighetsexempel: false,
     verifieringsstatus: "manuell_fulltext",
     autoUppdateras: true,
