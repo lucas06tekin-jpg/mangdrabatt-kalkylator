@@ -1781,9 +1781,76 @@ export const REFERENSDOMAR = [
     verifieringsstatus: "manuell_fulltext",
     autoUppdateras: true,
   },
+  {
+    id: "NJA 2025 s. 992",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2025s992",
+    domstol: "Högsta domstolen (mål B 2105-25, 2025-10-08) - \"Vapenbilden\"",
+    brott_sammanfattning:
+      "HOT MOT TJÄNSTEMAN - ledning även för gränsen mellan olaga hot och grovt olaga hot, " +
+      "som har liknande kvalifikationsgrunder. En man skickade upprepade dödshot och en " +
+      "bild där han riktade en pistol mot kameran till en socialtjänsthandläggare. HD: en " +
+      "bild på ett vapen räcker normalt inte för att hotet ska vara påtagligt förstärkt med " +
+      "vapen, men en samlad bedömning gjorde ändå brottet grovt.",
+    straffvarde_text:
+      "Samlat med brott mot knivlagen, våldsamt motstånd och tre ringa narkotikabrott: " +
+      "fängelse 1 år 2 månader (HD fastställde; tingsrätten: 1 år 6 månader).",
+    brottstyper: ["grovt_olaga_hot", "olaga_hot"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
+  {
+    id: "NJA 2025 s. 1203",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/nja/2025s1203",
+    domstol: "Högsta domstolen (mål B 1462-25, 2025-12-09) - \"Datorsalen\"",
+    brott_sammanfattning:
+      "En 15-årig elev misshandlade sin lärare efter en diskussion som trappats upp mot " +
+      "hans vilja. HD: en neuropsykiatrisk funktionsnedsättning kan sänka straffvärdet när " +
+      "den gjort det svårare att kontrollera handlandet, särskilt om den tilltalade inte " +
+      "ensam skapat situationen.",
+    straffvarde_text:
+      "Misshandeln: 2 månader, sänkt till 1 månad. En ringa misshandel vid sidan av " +
+      "påverkade inte det samlade straffvärdet. Påföljd: ungdomsvård (straffmätningsvärde " +
+      "100 dagsböter).",
+    brottstyper: ["misshandel", "ringa_misshandel"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+    autoUppdateras: true,
+  },
 ];
 
 export const FORKLARANDE_KALLOR = [
+  {
+    id: "nja-2025s1167",
+    kalla: "Högsta domstolen",
+    titel: "\"De tre sprängningarna\" (NJA 2025 s. 1167)",
+    kalla_url: "https://lagen.nu/dom/nja/2025s1167",
+    sammanfattning:
+      "HD:s senaste genomgång av mängdrabatten. Den blir mindre när brotten hålls samman av " +
+      "systematik och planering, och större när brotten överlappar varandra, t.ex. " +
+      "mordförsök och allmänfarlig ödeläggelse genom samma sprängning. Två medhjälpsbrott " +
+      "på ungefär 9 år vardera samt två grova brott med explosiva varor och ett grovt " +
+      "vapenbrott gav samlat drygt 14 år. Den som placerade två sprängladdningar fick " +
+      "livstids fängelse.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
+  {
+    id: "nja-2025s326",
+    kalla: "Högsta domstolen",
+    titel: "\"TV-rummet\" (NJA 2025 s. 326)",
+    kalla_url: "https://lagen.nu/dom/nja/2025s326",
+    sammanfattning:
+      "När ska en händelse räknas som flera brott? HD: döm normalt för flera brott om " +
+      "bestämmelserna skyddar olika intressen, men inte om det ena redan har beaktats i det " +
+      "andra eller om resultatet blir orimligt. Ett sexuellt övergrepp mot ett barn inför " +
+      "ett annat barn gav tre brott i stället för fyra. Samlat: fängelse 2 år. Ett " +
+      "justitieråd var skiljaktigt.",
+    brottstyper: [], // principdom om mängdrabatt, annan brottstyp än appens
+    granskningsdjup: "fulltext",
+  },
   {
     id: "nja-2019s238",
     kalla: "Högsta domstolen",

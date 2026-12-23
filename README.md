@@ -884,6 +884,10 @@ Listan har 1 691 rättsfall. Den matchades mot Domstolsverkets öppna rättsprax
 
 "Underhållsstödet i Landskrona" gäller bidragsbrott men är taggad som ringa bedrägeri, eftersom HD där uttalar sig om värdegränsen för ringa förmögenhetsbrott i allmänhet. Fortfarande utan referensdom: ringa utpressning och grovt olovligt förfogande.
 
+### HD:s domar från 2025 kontrollerade (2026-12-23)
+
+Samtliga 94 rättsfall på lagen.nu/dom/nja/2025 jämfördes med databasen. 35 är brottmål och fem av dem fanns redan ("Jackan" och "Ringa stöld-gränsen II" ligger under målnummer respektive egen post). Tillagda: NJA 2025 s. 326, 992, 1167 och 1203. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, utvisning, bevisning och sexualbrott.
+
 ## Testa
 
 ```bash

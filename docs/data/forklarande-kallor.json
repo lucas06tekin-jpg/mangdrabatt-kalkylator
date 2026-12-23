@@ -1,6 +1,30 @@
 {
   "forklarande_kallor": [
     {
+      "id": "nja-2025s1167",
+      "kalla": "Högsta domstolen",
+      "titel": "\"De tre sprängningarna\" (NJA 2025 s. 1167)",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s1167",
+      "sammanfattning": "HD:s senaste genomgång av mängdrabatten. Den blir mindre när brotten hålls samman av systematik och planering, och större när brotten överlappar varandra, t.ex. mordförsök och allmänfarlig ödeläggelse genom samma sprängning. Två medhjälpsbrott på ungefär 9 år vardera samt två grova brott med explosiva varor och ett grovt vapenbrott gav samlat drygt 14 år. Den som placerade två sprängladdningar fick livstids fängelse.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T10:56:12.855Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2025s326",
+      "kalla": "Högsta domstolen",
+      "titel": "\"TV-rummet\" (NJA 2025 s. 326)",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s326",
+      "sammanfattning": "När ska en händelse räknas som flera brott? HD: döm normalt för flera brott om bestämmelserna skyddar olika intressen, men inte om det ena redan har beaktats i det andra eller om resultatet blir orimligt. Ett sexuellt övergrepp mot ett barn inför ett annat barn gav tre brott i stället för fyra. Samlat: fängelse 2 år. Ett justitieråd var skiljaktigt.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-23T10:56:12.855Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 0
+    },
+    {
       "id": "nja-2019s238",
       "kalla": "Högsta domstolen",
       "titel": "\"Upprepade grova våldtäkter mot barn\" (NJA 2019 s. 238)",

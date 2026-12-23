@@ -1445,7 +1445,39 @@
       "verifieringsstatus": "manuell_fulltext",
       "senast_kontrollerad": "2026-12-23T10:47:55.492Z",
       "tillganglig": 1
+    },
+    {
+      "id": "NJA 2025 s. 992",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s992",
+      "domstol": "Högsta domstolen (mål B 2105-25, 2025-10-08) - \"Vapenbilden\"",
+      "brott_sammanfattning": "HOT MOT TJÄNSTEMAN - ledning även för gränsen mellan olaga hot och grovt olaga hot, som har liknande kvalifikationsgrunder. En man skickade upprepade dödshot och en bild där han riktade en pistol mot kameran till en socialtjänsthandläggare. HD: en bild på ett vapen räcker normalt inte för att hotet ska vara påtagligt förstärkt med vapen, men en samlad bedömning gjorde ändå brottet grovt.",
+      "straffvarde_text": "Samlat med brott mot knivlagen, våldsamt motstånd och tre ringa narkotikabrott: fängelse 1 år 2 månader (HD fastställde; tingsrätten: 1 år 6 månader).",
+      "brottstyper": [
+        "grovt_olaga_hot",
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T10:56:12.855Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2025 s. 1203",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2025s1203",
+      "domstol": "Högsta domstolen (mål B 1462-25, 2025-12-09) - \"Datorsalen\"",
+      "brott_sammanfattning": "En 15-årig elev misshandlade sin lärare efter en diskussion som trappats upp mot hans vilja. HD: en neuropsykiatrisk funktionsnedsättning kan sänka straffvärdet när den gjort det svårare att kontrollera handlandet, särskilt om den tilltalade inte ensam skapat situationen.",
+      "straffvarde_text": "Misshandeln: 2 månader, sänkt till 1 månad. En ringa misshandel vid sidan av påverkade inte det samlade straffvärdet. Påföljd: ungdomsvård (straffmätningsvärde 100 dagsböter).",
+      "brottstyper": [
+        "misshandel",
+        "ringa_misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-23T10:56:12.855Z",
+      "tillganglig": 1
     }
   ],
-  "antal": 92
+  "antal": 94
 }
