@@ -1,2 +1,26 @@
 node_modules/
+
+# Lokal databas
 cache.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Hemligheter - får aldrig committas (repot är publikt)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets/
+.npmrc
+
+# Lokala inställningar
+.claude/settings.local.json
+.vercel/
