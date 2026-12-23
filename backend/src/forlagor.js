@@ -48,6 +48,8 @@ const NAMNORD = "\\p{Lu}[\\p{L}'’]+(?:-\\p{Lu}[\\p{L}'’]+)*";
 const STORT_ORD = "\\p{Lu}\\p{Ll}[\\p{L}'’]*(?:-\\p{Lu}\\p{Ll}+)*";
 const PARTIKEL = "(?:(?:von|van|af|de|la|al|el|bin)[ \\t]+)?";
 const HELT_NAMN = `${NAMNORD}(?:,?[ \\t]+${PARTIKEL}${NAMNORD}){1,3}`;
+// "Efternamn, Förnamn", även utan mellanslag, med radbrytning efter kommat eller med initial.
+const OMVANT_NAMN = `(?<![\\p{L}-])(?<!\\p{Lu}[\\p{L}'’-]+[ \\t]+)(${NAMNORD})[ \\t]?,[ \\t]*\\n?[ \\t]*(${NAMNORD}(?:[ \\t]+${NAMNORD}){0,2}|\\p{Lu}(?!\\p{L}))`;
 const PNR = "(?<!\\d)(?:19|20)?\\d{6}[ \\t]?[-–+][ \\t]?(?:\\d{4}|[xX]{4})(?!\\d)";
 
 const ROLLER = {
@@ -71,11 +73,20 @@ const VANLIGA = new Set(`den det de detta denna dessa en ett han hon hen man jag
   november december måndag tisdag onsdag torsdag fredag lördag söndag stämningsansökan yttrande plädering överklagande svaromål
   grov grovt ringa försök medhjälp anstiftan förhör förhöret handlingarna utredningen ja nej ansökan stämning kammare kammaren
   särskilt ärende ärendenummer kammaråklagare chefsåklagare målsägandebiträde brb rb hd hovrätt tingsrätt domstol sakframställning omständigheter staten statens justitiekanslern
+  personalia personbevis hörd hörs
   hur vad varför vem vilka vilken vilket var finns kan ska skulle borde är har hade gäller erkänner förnekar ge visa jämför
   förklara skriv hitta tidigare ostraffad åtalad hans hennes hens nu tack rånet stölden`.split(/\s+/)
   .concat(STRAFFSKALOR.flatMap((s) => s.namn.toLowerCase().split(/[\s,]+/))));
 
-const arVanligt = (ord) => VANLIGA.has(ord.toLowerCase());
+// Vanliga ord som också är namn. De döljs när de skrivs som namn, men inte i datum.
+const MANADSNAMN = ["mars", "april", "maj", "juni", "juli"];
+const TVETYDIGA = new Set([...MANADSNAMN, "hans", "mark"]);
+const arTvetydigt = (ord) => TVETYDIGA.has(ord.toLowerCase());
+const arVanligt = (ord) => VANLIGA.has(ord.toLowerCase()) && !arTvetydigt(ord);
+const MANADER = "(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)";
+const DATUM_EFTER = new RegExp(`^(?:[ \\t]*(?:[-–/,]|och|till)[ \\t]*(?:\\d{1,2}[ \\t]+)?${MANADER})*[ \\t]*,?[ \\t]*\\d{4}(?!\\d)`, "iu");
+const arDatum = (ord, text, index) => MANADSNAMN.includes(ord.toLowerCase())
+  && (/(?<!\d)\d{1,2}[.:]?[ \t]*$/.test(text.slice(Math.max(0, index - 6), index)) || DATUM_EFTER.test(text.slice(index + ord.length, index + ord.length + 60)));
 const flykta = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const NUMMER = [
@@ -98,15 +109,32 @@ export function anonymisera(original, doljOcksa = []) {
   const personer = [];
   const laggTill = (roll, namn) => {
     const delar = namn.split(/[,\s]+/).filter((d) => /^\p{Lu}/u.test(d));
-    if (delar.length < 2 || delar.some(arVanligt)) return;
+    if (delar.length < 2 || delar.some(arVanligt) || delar.every(arTvetydigt)) return;
     const nyckel = delar.map((d) => d.toUpperCase());
     if (personer.some((p) => nyckel.every((d) => p.nyckel.includes(d)))) return;
     personer.push({ nyckel, etikett: `[${roll} ${personer.filter((p) => p.roll === roll).length + 1}]`, roll });
   };
   for (const [roll, ord] of Object.entries(ROLLER)) {
-    for (const m of original.matchAll(new RegExp(`(?<!\\p{L})(?:${ord})[ \\t]*(?:\\d+[ \\t]*)?:?\\s+(${HELT_NAMN})`, "gu"))) laggTill(roll, m[1]);
+    for (const m of original.matchAll(new RegExp(`(?<!\\p{L})(?:${ord})[ \\t]*(?:\\d+[ \\t]*)?:?\\s+(${HELT_NAMN})`, "gu"))) {
+      // "Exempel, Kim, målsägande" sist på raden gäller inte namnet på nästa rad.
+      const mellan = m[0].slice(0, -m[1].length);
+      if (!(mellan.includes("\n") && /,[ \t]*$/.test(original.slice(Math.max(0, m.index - 5), m.index)))) laggTill(roll, m[1]);
+    }
   }
   for (const m of original.matchAll(new RegExp(`(${HELT_NAMN})[,;\\s(]+${PNR}`, "gu"))) laggTill("PERSON", m[1]);
+
+  const dolda = new Set();
+  for (const m of original.matchAll(new RegExp(`(?=(${OMVANT_NAMN}))`, "gu"))) {
+    // Matchningarna får överlappa, så att alla par i "Bilaga, Testberg, Kim" prövas.
+    const delar = [m[2], ...m[3].split(/[ \t]+/).filter((d) => d.length > 1)];
+    while (delar.length > 2 && arVanligt(delar.at(-1))) delar.pop();
+    if (delar.some(arVanligt) || delar.every(arTvetydigt)) continue;
+    // I en uppräkning ("Kim, Anna och Olle") är det olika personer.
+    const efter = original.slice(m.index + m[1].length);
+    const upprakning = new RegExp(`^(?:,\\s*${NAMNORD}|\\s+(?:och|samt)\\s+${NAMNORD}(?!\\p{L}|,))`, "u").test(efter);
+    if (delar.length < 2 || upprakning) delar.forEach((d) => dolda.add(d));
+    else laggTill("PERSON", delar.join(" "));
+  }
 
   // Övriga för- och efternamn, så att samma person får samma etikett i hela texten.
   for (const m of original.matchAll(new RegExp(`(?<![\\p{L}-])${STORT_ORD}(?:[ \\t]+${PARTIKEL}${STORT_ORD})+(?!\\p{L})`, "gu"))) {
@@ -125,18 +153,26 @@ export function anonymisera(original, doljOcksa = []) {
   const byt = (delar, etikettFor) => {
     if (delar.length === 0) return;
     const ord = `(?:${delar.sort((a, b) => b.length - a.length).map((d) => flykta(d)).join("|")})[sS]?`;
-    text = text.replace(new RegExp(`(?<![\\p{L}\\[-])${ord}(?:,?[ \\t]+${PARTIKEL}${ord})*(?!\\p{L})`, "gu"), etikettFor);
+    text = text.replace(new RegExp(`(?<![\\p{L}\\[-])(?:(?:von|van|af)[ \\t]+)?${ord}(?:(?:,?[ \\t]+|[ \\t]?,[ \\t]*\\n?[ \\t]*)${PARTIKEL}${ord})*(?!\\p{L})`, "gu"),
+      (traff, index, hel) => (arDatum(traff, hel, index) ? traff : etikettFor(traff)));
   };
   const bada = (d) => [d, d.split(/(?<=[-'’])/).map((x) => x[0] + x.slice(1).toLowerCase()).join("")];
   const skrivsatt = new Set(personer.flatMap((p) => p.nyckel).flatMap(bada));
   for (const p of original.matchAll(new RegExp(NAMNORD, "gu"))) {
     if (personer.some((x) => x.nyckel.includes(p[0].toUpperCase()))) skrivsatt.add(p[0]);
   }
-  byt([...skrivsatt], (traff) => {
-    const delar = traff.toUpperCase().split(/[,\s]+/);
+  const etikett = (traff) => {
+    const delar = traff.split(/[,\s]+/).filter((d) => /^\p{Lu}/u.test(d)).map((d) => d.toUpperCase());
     const poang = (p) => delar.filter((d) => p.nyckel.includes(d) || p.nyckel.includes(d.replace(/S$/, ""))).length;
-    return personer.reduce((b, p) => (poang(p) > poang(b) ? p : b)).etikett;
-  });
+    const bast = personer.reduce((b, p) => (poang(p) > poang(b) ? p : b));
+    // Komma kan också skilja två personer åt: "Kim Exempel, Anna Testberg".
+    if (poang(bast) < delar.length && traff.includes(",")) return traff.split(/(,\s*)/).map((d, i) => (i % 2 ? d : etikett(d))).join("");
+    return bast.etikett;
+  };
+  byt([...skrivsatt], etikett);
+  byt([...dolda], () => "[EGENNAMN]");
+  // Månader skrivs med liten bokstav. "Maj" utanför ett datum är därför oftast ett namn.
+  byt(MANADSNAMN.flatMap((d) => [d[0].toUpperCase() + d.slice(1), d.toUpperCase()]), () => "[EGENNAMN]");
 
   text = text.replace(/(?<!\p{L})\p{Lu}\p{Ll}+(?:[ \t]\p{Lu}\p{Ll}+)*(?=[ \t](?:tingsrätt|hovrätt|åklagarkammare))/gu, "[ORT]");
 
@@ -157,7 +193,7 @@ export function anonymisera(original, doljOcksa = []) {
     // Efter en kort rad är ordet oftast en rubrik eller ett nytt stycke. Efter en lång rad fortsätter meningen.
     const fore = text.slice(0, index).split("\n");
     const radstart = !fore.at(-1).trim();
-    if (arVanligt(ord) || /^\s*\d{1,3}[.)]?\s*$/.test(fore.at(-1))) return ord;
+    if (arVanligt(ord) || arDatum(ord, text, index) || /^\s*\d{1,3}[.)]?\s*$/.test(fore.at(-1))) return ord;
     if (radstart && ((fore.at(-2) ?? "").trim().length < 50 || !/[\p{Ll}\d,]\s*$/u.test(fore.at(-2)) || gemener.has(ord.toLowerCase()))) return ord;
     kanda.add(ord);
     return "[EGENNAMN]";
@@ -165,7 +201,11 @@ export function anonymisera(original, doljOcksa = []) {
   byt([...kanda].filter((d) => d.length > 2), () => "[EGENNAMN]");
 
   const osakra = new Set((text.match(new RegExp(`(?<![\\p{L}\\[-])${STORT_ORD}(?![\\p{L}\\]])`, "gu")) ?? [])
-    .filter((d) => !arVanligt(d) && !gemener.has(d.toLowerCase())));
+    .filter((d) => !arVanligt(d) && (arTvetydigt(d) ? !MANADSNAMN.includes(d.toLowerCase()) : !gemener.has(d.toLowerCase()))));
+  // Namn i bara versaler går inte att skilja från rubriker och listas därför för kontroll.
+  for (const [d] of text.matchAll(/(?<![\p{L}\d\[-])\p{Lu}{3,}(?:-\p{Lu}+)*(?![\p{L}\d\]-])/gu)) {
+    if (!arVanligt(d) && !arTvetydigt(d) && !gemener.has(d.toLowerCase())) osakra.add(d);
+  }
   return { text, osakra: [...osakra].sort((a, b) => a.localeCompare(b, "sv")) };
 }
 

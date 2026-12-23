@@ -54,6 +54,31 @@ test("anonymisera: numrerade stycken och vanliga ord först på raden döljs int
   assert.equal(text, "1 Påföljden ska bestämmas till böter.\n2 Vi mötte [EGENNAMN] och pratade om påföljden för allt det som hade hänt\nPåföljden blev böter.");
 });
 
+test("anonymisera: efternamn före förnamn döljs alltid och får samma etikett", () => {
+  const { text } = anonymisera("Testberg, Maj hördes. Maj såg Provdotter,\nHans. Hans gick.\nEXEMPELSSON,KIM\nPåhittad , Olle\nFiktiv, E.");
+  assert.equal(text, "[PERSON 1] hördes. [PERSON 1] såg [PERSON 2]. [PERSON 2] gick.\n[PERSON 3]\n[PERSON 4]\n[EGENNAMN], E.");
+  assert.equal(anonymisera("Bilaga, TESTBERG, KIM").text, "Bilaga, [PERSON 1]");
+  assert.equal(anonymisera("von Testberg, Anna och Exempel, Kim kom.").text, "[PERSON 1] och [PERSON 2] kom.");
+});
+
+test("anonymisera: kommatecken mellan olika personer slår inte ihop dem", () => {
+  assert.equal(anonymisera("Där var Kim Exempel, Anna Testberg och Olle Prov.").text, "Där var [PERSON 1], [PERSON 2] och [PERSON 3].");
+  assert.equal(anonymisera("Kim, Anna och Olle åkte.").text, "[EGENNAMN] och [EGENNAMN] åkte.");
+  assert.equal(anonymisera("Exempel, Kim, målsägande\nTestberg, Maj, vittne").text, "[PERSON 1], målsägande\n[PERSON 2], vittne");
+});
+
+test("anonymisera: Maj och Hans döljs som namn men inte som månad eller pronomen", () => {
+  assert.equal(anonymisera("Enligt Maj var det sent. Maj ringde.").text, "Enligt [EGENNAMN] var det sent. [EGENNAMN] ringde.");
+  assert.equal(anonymisera("Maj Testberg kom. Majs son gick.").text, "[PERSON 1] kom. [PERSON 1] son gick.");
+  for (const t of ["Den 4 Maj 2020 och i maj–juni 2021.", "Maj 2020 var kall.", "Hans bil stod där.", "STÖLD, GROV", "Bilaga, Personbevis"]) {
+    assert.equal(anonymisera(t).text, t);
+  }
+});
+
+test("anonymisera: namn i bara versaler listas för kontroll", () => {
+  assert.deepEqual(anonymisera("KIM EXEMPELSSON slog henne.").osakra, ["EXEMPELSSON", "KIM"]);
+});
+
 test("delaIAvsnitt och dokumenttyp: avsnitten får typ och brott", () => {
   const { text } = anonymisera(HANDLING);
   assert.equal(dokumenttyp(text), "stamningsansokan");
