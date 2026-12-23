@@ -10,6 +10,20 @@ export function skalaFor(straffskalor, typId) {
   return straffskalor.find((s) => s.id === typId);
 }
 
+// Skalan som gäller för ett enskilt brott, beroende på om det begåtts före 1 aug 2026
+// (SFS 2026:1318). `aldre` innehåller bara de fält som avviker.
+export function skalaForBrott(straffskalor, { typId, foreReform }) {
+  const skala = skalaFor(straffskalor, typId);
+  return foreReform && skala && skala.aldre ? { ...skala, ...skala.aldre } : skala;
+}
+
+// 26 kap. 2 § BrB i lydelsen före 1 aug 2026: svåraste maxstraffet + 1, 2 eller 4 år.
+function aldreTak(maxManader) {
+  if (maxManader < 48) return maxManader + 12;
+  if (maxManader < 96) return maxManader + 24;
+  return maxManader + 48;
+}
+
 export function sorteradeBrott(brott) {
   return [...brott].sort((a, b) => b.manader - a.manader);
 }
@@ -75,16 +89,30 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
   let golvManader = allmantGolvManader;
   let takManader = takAllmantManader;
   let svarasteTyp = null;
+  let takRegel = 'ny';
 
   if (sorterade.length > 0) {
-    const typerMedd = sorterade.map((b) => skalaFor(straffskalor, b.typId));
+    const typerMedd = sorterade.map((b) => skalaForBrott(straffskalor, b));
     svarasteTyp = typerMedd.reduce((max, s) => (s.max_manader > max.max_manader ? s : max), typerMedd[0]);
     const summaMax = typerMedd.reduce((sum, s) => sum + s.max_manader, 0);
     // 26 kap. 2 § BrB, lydelse efter SFS 2026:1318 (i kraft 1 aug 2026): taket är det
     // högsta maximistraffet bland brotten, dubblerat - men aldrig mer än summan av
-    // maximistraffen eller 18 år. Den äldre stegvisa tilläggsregeln (+1/+2/+4 år) och
-    // den äldre golvregeln (strängaste minimistraffet) är avskaffade i samma reform.
-    takManader = Math.min(summaMax, svarasteTyp.max_manader * 2, takAllmantManader);
+    // maximistraffen eller 18 år. För brott begångna före ikraftträdandet gäller den äldre
+    // stegvisa tilläggsregeln. Blandas äldre och nya brott styr brottet med högst
+    // maximistraff, men dubbleringen av ett nytt brotts maxstraff används om den ger ett
+    // längre straff (övergångsbestämmelserna p. 2-3 till SFS 2026:1318).
+    const hogstaNya = Math.max(0, ...typerMedd.filter((_, i) => !sorterade[i].foreReform).map((s) => s.max_manader));
+    let tak = hogstaNya * 2;
+    if (hogstaNya < svarasteTyp.max_manader && aldreTak(svarasteTyp.max_manader) >= tak) {
+      tak = aldreTak(svarasteTyp.max_manader);
+      takRegel = 'aldre';
+    }
+    takManader = Math.min(summaMax, tak, takAllmantManader);
+    if (sorterade.every((b) => b.foreReform)) {
+      takRegel = 'aldre';
+      // Äldre golv: 14 dagar, och det svåraste av de lägsta straffen får inte underskridas.
+      golvManader = Math.max(0.5, ...typerMedd.map((s) => s.min_manader));
+    }
   }
 
   const justeratResultat = sorterade.length > 0
@@ -101,7 +129,7 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
 
   return {
     sorterade, viktade, renKumulation, halveringssumma,
-    golvManader, takManader, svarasteTyp, justeratResultat,
+    golvManader, takManader, takRegel, svarasteTyp, justeratResultat,
     mangdrabattManader, mangdrabattProcent, modell,
     alderVidBrott, ungdomsfraktion: ungdomsfraktionVarde, straffmatningsvarde,
   };

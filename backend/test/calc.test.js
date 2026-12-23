@@ -9,7 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, ungdomsfraktion } from "../../docs/calc.js";
+import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion } from "../../docs/calc.js";
 
 const ANDELSMODELL = "andelsmodell";
 
@@ -307,4 +307,41 @@ test("analyseraTackning: en förklarande källa utan brottstyper (generell doktr
   const forklarandeKallor = [{ brottstyper: [] }, { }];
   const rader = analyseraTackning([], STRAFFSKALOR, forklarandeKallor);
   assert.equal(rader.every((r) => r.doktrin === 0), true);
+});
+
+const MED_ALDRE = [
+  ...STRAFFSKALOR.filter((s) => s.id !== "grov_stold"),
+  { id: "grov_stold", namn: "Grov stöld", min_manader: 12, max_manader: 72, aldre: { min_manader: 6 } },
+  { id: "sgm", namn: "Synnerligen grov misshandel", min_manader: 72, max_manader: 144, aldre: { min_manader: 60, max_manader: 120 } },
+];
+const datum = (typId, manader, foreReform) => ({ instId: 1, typId, manader, foreReform });
+const tak = (...b) => { const r = berakning({ straffskalor: MED_ALDRE, brott: b }); return [r.takManader, r.takRegel, r.golvManader]; };
+
+test("skalaForBrott: äldre brott får äldre skala, nya brott och brott utan uppgift får dagens", () => {
+  assert.equal(skalaForBrott(MED_ALDRE, datum("grov_stold", 6, true)).min_manader, 6);
+  assert.equal(skalaForBrott(MED_ALDRE, datum("grov_stold", 6, false)).min_manader, 12);
+  assert.equal(skalaForBrott(MED_ALDRE, { typId: "grov_stold" }).min_manader, 12);
+  assert.equal(skalaForBrott(MED_ALDRE, datum("sgm", 60, true)).max_manader, 120);
+});
+
+test("berakna: enbart äldre brott ger det äldre taket (+1/+2/+4 år) och det äldre golvet", () => {
+  assert.deepEqual(tak(datum("stold", 5, true), datum("stold", 5, true)), [36, "aldre", 0.5]);
+  assert.deepEqual(tak(datum("grov_stold", 9, true), datum("grov_stold", 9, true)), [96, "aldre", 6]);
+  assert.deepEqual(tak(datum("sgm", 60, true), datum("sgm", 60, true)), [168, "aldre", 60]);
+  assert.deepEqual(tak(datum("stold", 5, true)), [24, "aldre", 0.5]); // aldrig över summan
+});
+
+test("berakna: blandade brott följer övergångsbestämmelserna till SFS 2026:1318", () => {
+  // Nytt brott har högst maxstraff: ny regel.
+  assert.deepEqual(tak(datum("grov_stold", 12, false), datum("grov_stold", 9, true), datum("stold", 5, true)), [144, "ny", 1]);
+  // Äldre brott har högst maxstraff och dubbleringen (48) ger inte längre straff: äldre regel.
+  assert.deepEqual(tak(datum("grov_stold", 9, true), datum("stold", 5, false), datum("stold", 5, false)), [96, "aldre", 1]);
+  // Nytt brott har högst maxstraff (144): dubblering, men högst 18 år.
+  assert.deepEqual(tak(datum("sgm", 60, true), datum("sgm", 72, false)), [216, "ny", 1]);
+});
+
+test("berakna: dubblering av nytt brott används när den ger längre straff än den äldre regeln", () => {
+  const skalor = [{ id: "a", max_manader: 72, min_manader: 6 }, { id: "b", max_manader: 60, min_manader: 1 }];
+  const r = berakning({ straffskalor: skalor, brott: [datum("a", 10, true), datum("b", 5, false)] });
+  assert.deepEqual([r.takManader, r.takRegel], [120, "ny"]); // 2x60=120 > 72+24=96
 });

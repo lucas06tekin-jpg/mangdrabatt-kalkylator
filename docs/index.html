@@ -38,6 +38,15 @@
     <h2 id="input-heading">1. Lägg till brott</h2>
 
     <form id="brott-form" class="brott-form">
+      <div class="field field-bred">
+        <label for="brottsdatum">Brottet begånget</label>
+        <select id="brottsdatum">
+          <option value="ny">1 augusti 2026 eller senare</option>
+          <option value="aldre">Före 1 augusti 2026 (äldre straffskala)</option>
+        </select>
+        <span class="field-hint">Väljs per brott. De äldre skalorna gäller brott från 1 juli 2023 –
+          för ännu äldre brott kan andra skalor gälla.</span>
+      </div>
       <div class="field">
         <label for="brottstyp-sok">Brottstyp</label>
         <div class="brottstyp-combo">
@@ -68,6 +77,10 @@
       <p class="panel-note">26 kap. 2 § BrB (SFS 2026:1318, i kraft 1 aug 2026): tak = dubblerat
         maxstraff för det svåraste brottet, dock högst summan av maxstraffen eller 18 år. Golv:
         1 månad (26 kap. 1 § BrB) – den tidigare golvregeln kopplad till minimistraffen är avskaffad.</p>
+      <p class="panel-note">Brott begångna före 1 aug 2026: tak = svåraste maxstraffet plus 1 år (maxstraff
+        under 4 år), 2 år (4 år men under 8) eller 4 år (8 år eller mer), dock högst summan av maxstraffen
+        eller 18 år. Golv: det strängaste av minimistraffen, lägst 14 dagar. Blandas äldre och nya brott
+        följer taket lagens övergångsbestämmelser.</p>
       <p class="notis-kommande-reform"><strong>Kommande reform – bevaka:</strong> riksdagen
         godkände den 13 augusti 2026 en ny påföljdsreform (prop. 2025/26:297, bet. 2025/26:JuU48)
         som avskaffar mängdrabatt/asperationsprincipen i nuvarande form och ersätter den med en

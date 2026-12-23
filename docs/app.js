@@ -1,4 +1,4 @@
-import { formatManader, skalaFor, sorteradeBrott, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, ungdomsfraktion } from './calc.js';
+import { formatManader, skalaFor, skalaForBrott, sorteradeBrott, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, ungdomsfraktion } from './calc.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
 
@@ -114,7 +114,7 @@ function renderStraffskalorFakta() {
     dt.textContent = `${s.namn} (${s.paragraf})`;
     const dd = document.createElement('dd');
     dd.innerHTML = `
-      ${s.skala_text}
+      ${s.skala_text}${s.aldre && s.aldre.skala_text ? `<br>Före 1 aug 2026: ${s.aldre.skala_text}` : ''}
       <details class="lagtext-details">
         <summary>Visa lagtext</summary>
         <p>${s.lagtext}</p>
@@ -283,13 +283,17 @@ function markeraAktivtBrottstypAlternativ(alternativ) {
 // som användaren själv skrivit lämnas orört.
 let forifylltStraffvarde = null;
 
+function arForeReform() {
+  return document.getElementById('brottsdatum').value === 'aldre';
+}
+
 function uppdateraSkalaHint() {
   const typId = document.getElementById('brottstyp').value;
-  const skala = skalaFor(state.straffskalor, typId);
+  const skala = skalaForBrott(state.straffskalor, { typId, foreReform: arForeReform() });
   const hint = document.getElementById('skala-hint');
   const input = document.getElementById('straffvarde');
   if (skala) {
-    hint.textContent = `Tillåtet intervall: ${skala.min_manader}–${skala.max_manader} månader`;
+    hint.textContent = `Tillåtet intervall: ${String(skala.min_manader).replace('.', ',')}–${skala.max_manader} månader`;
     input.min = skala.min_manader;
     input.max = skala.max_manader;
     if (!input.value || input.value === forifylltStraffvarde) {
@@ -301,6 +305,8 @@ function uppdateraSkalaHint() {
 }
 
 function bindForm() {
+  document.getElementById('brottsdatum').addEventListener('change', uppdateraSkalaHint);
+
   // Webbläsarens inbyggda valideringspopup ("Value must be less than or equal to 6")
   // visas på användarens webbläsarspråk, inte appens - blev engelska mitt i en annars
   // helt svensk sida. Constraint Validation API:ets setCustomValidity() låter oss byta
@@ -331,12 +337,13 @@ function bindForm() {
   document.getElementById('brott-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const typId = document.getElementById('brottstyp').value;
-    const skala = skalaFor(state.straffskalor, typId);
+    const foreReform = arForeReform();
+    const skala = skalaForBrott(state.straffskalor, { typId, foreReform });
     const input = document.getElementById('straffvarde');
     let manader = Number(input.value);
     if (Number.isNaN(manader)) return;
     manader = Math.min(skala.max_manader, Math.max(skala.min_manader, manader));
-    state.brott.push({ instId: nextInstId++, typId, manader });
+    state.brott.push({ instId: nextInstId++, typId, manader, foreReform });
     input.value = '';
     rakenOmOchRendera();
     // Flytta fokus tillbaka till brottstyp-sökningen, redo för nästa brott - annars
@@ -409,7 +416,7 @@ function renderBrottLista() {
     li.innerHTML = `
       <span><span class="brott-rank">${i + 1}</span>
         <span class="brott-namn">${skala.namn}</span>
-        <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})</span>
+        <span class="brott-meta"> — ${formatManader(b.manader)} (${skala.paragraf})${b.foreReform ? ' · före 1 aug 2026' : ''}</span>
       </span>
     `;
     const btn = document.createElement('button');
@@ -491,7 +498,7 @@ function renderResultat(res) {
   const { mangdrabattManader, mangdrabattProcent } = avrundaMangdrabatt(res.renKumulation, res.justeratResultat);
   const golvNotis = mangdrabattManader < 0
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> mängdrabatten är negativ eftersom golvet
-        (${formatManader(res.golvManader)}, 26 kap. 1 § BrB) höjer det justerade resultatet över den
+        (${formatManader(res.golvManader)}, ${res.takRegel === 'aldre' ? '26 kap. 1–2 §§ BrB, äldre lydelse' : '26 kap. 1 § BrB'}) höjer det justerade resultatet över den
         ursprungliga straffvärdessumman. Det inträffar bara vid ovanligt låga, manuellt inställda vikter
         för ett enstaka lågt straffvärde – inte en straffskärpning i sig, bara golvets nedre gräns som
         slår igenom.</p>`
@@ -509,6 +516,13 @@ function renderResultat(res) {
         <span class="varde">${formatManader(res.straffmatningsvarde)}</span>
       </div>`
     : '';
+  // SFS 2026:1528 (10 sep 2026) skärpte ungdomsreduktionen. För äldre brott gäller den
+  // mildare, tidigare ordningen, som appen inte räknar på.
+  const ungdomsNotis = res.alderVidBrott != null && res.alderVidBrott < 21 && res.sorterade.some((b) => b.foreReform)
+    ? `<p class="resultat-notis-golv"><strong>Observera:</strong> ungdomsreduktionen räknas här enbart enligt
+        reglerna från 10 september 2026. För brott begångna dessförinnan ska normalt de äldre, mildare
+        reglerna användas (reduktion upp till 21 år) – räkna den delen manuellt.</p>`
+    : '';
   container.innerHTML = `
     <div class="resultat-rad">
       <span class="label">a) Ren kumulation (summa av alla straffvärden)</span>
@@ -519,8 +533,9 @@ function renderResultat(res) {
       <span class="varde">${formatManader(res.halveringssumma)}</span>
     </div>
     <div class="resultat-rad warn">
-      <span class="label">c) Tak enligt 26 kap. 2 § BrB (dubblerat maxstraff, dock högst summan av
-        maxstraffen/18 år) — tak ${formatManader(res.takManader)}, golv ${formatManader(res.golvManader)}
+      <span class="label">c) Tak enligt 26 kap. 2 § BrB (${res.takRegel === 'aldre'
+        ? 'äldre lydelse: svåraste maxstraffet plus 1, 2 eller 4 år'
+        : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, golv ${formatManader(res.golvManader)}
         (svåraste brott: ${res.svarasteTyp ? res.svarasteTyp.namn : '–'})</span>
       <span class="varde">${formatManader(res.justeratResultat)}</span>
     </div>
@@ -529,6 +544,7 @@ function renderResultat(res) {
       <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1)}%)</span>
     </div>
     ${ungdomsRad}
+    ${ungdomsNotis}
     ${golvNotis}
     <p class="resultat-not">Justerat resultat = ${modellLabelGenitiv} summa, begränsat till intervallet [golv, tak].
       Mängdrabatten (d) är a) minus c) räknat på de avrundade talen ovan, så att siffrorna går ihop

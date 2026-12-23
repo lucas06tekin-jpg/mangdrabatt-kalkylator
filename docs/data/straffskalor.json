@@ -18,6 +18,9 @@
       "lagtext": "Den som olovligen tager vad annan tillhör med uppsåt att tillägna sig det, dömes, om tillgreppet innebär skada, för stöld till fängelse i högst två år.",
       "min_manader": 1,
       "max_manader": 24,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 2 år"
     },
     {
@@ -28,6 +31,11 @@
       "lagtext": "Är brott som avses i 1 § att anse som grovt, döms för grov stöld till fängelse i lägst ett och högst sex år.",
       "min_manader": 12,
       "max_manader": 72,
+      "aldre": {
+        "min_manader": 6,
+        "max_manader": 72,
+        "skala_text": "Fängelse i lägst 6 månader och högst 6 år"
+      },
       "skala_text": "Fängelse i lägst 1 år och högst 6 år"
     },
     {
@@ -58,6 +66,9 @@
       "lagtext": "Den som medelst vilseledande förmår någon till handling eller underlåtenhet, som innebär vinning för gärningsmannen och skada för den vilseledde eller någon i vars ställe denne är, dömes för bedrägeri till fängelse i högst två år.",
       "min_manader": 1,
       "max_manader": 24,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 2 år"
     },
     {
@@ -68,6 +79,11 @@
       "lagtext": "Är brott som avses i 1 § att anse som grovt, döms för grovt bedrägeri till fängelse i lägst ett och högst sex år.",
       "min_manader": 12,
       "max_manader": 72,
+      "aldre": {
+        "min_manader": 6,
+        "max_manader": 72,
+        "skala_text": "Fängelse i lägst 6 månader och högst 6 år"
+      },
       "skala_text": "Fängelse i lägst 1 år och högst 6 år"
     },
     {
@@ -88,6 +104,9 @@
       "lagtext": "Den som 1. på ett sätt som är ägnat att försvåra ett återställande tar befattning med något som är frånhänt annan genom brott, 2. bereder sig otillbörlig vinning av annans brottsliga förvärv, eller 3. genom krav, överlåtelse eller på annat liknande sätt hävdar genom brott tillkommen fordran döms för häleri till fängelse i högst två år.",
       "min_manader": 1,
       "max_manader": 24,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 2 år"
     },
     {
@@ -98,6 +117,11 @@
       "lagtext": "Är brott som avses i första eller andra stycket grovt, döms för grovt häleri till fängelse i lägst ett och högst sex år.",
       "min_manader": 12,
       "max_manader": 72,
+      "aldre": {
+        "min_manader": 6,
+        "max_manader": 72,
+        "skala_text": "Fängelse i lägst 6 månader och högst 6 år"
+      },
       "skala_text": "Fängelse i lägst 1 år och högst 6 år"
     },
     {
@@ -138,6 +162,9 @@
       "lagtext": "Den som genom olaga tvång förmår någon till handling eller underlåtenhet som innebär vinning för gärningsmannen och skada för den tvingade eller någon i vars ställe denne är döms, om inte brottet är att anse som rån eller grovt rån, för utpressning till fängelse i högst tre år.",
       "min_manader": 1,
       "max_manader": 36,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 3 år"
     },
     {
@@ -168,6 +195,11 @@
       "lagtext": "Är brottet grovt, döms för grovt ocker till fängelse i lägst ett och högst sex år.",
       "min_manader": 12,
       "max_manader": 72,
+      "aldre": {
+        "min_manader": 6,
+        "max_manader": 48,
+        "skala_text": "Fängelse i lägst 6 månader och högst 4 år"
+      },
       "skala_text": "Fängelse i lägst 1 år och högst 6 år"
     },
     {
@@ -208,6 +240,11 @@
       "lagtext": "Är brottet grovt, döms för grov trolöshet mot huvudman till fängelse i lägst ett och högst sex år.",
       "min_manader": 12,
       "max_manader": 72,
+      "aldre": {
+        "min_manader": 6,
+        "max_manader": 72,
+        "skala_text": "Fängelse i lägst 6 månader och högst 6 år"
+      },
       "skala_text": "Fängelse i lägst 1 år och högst 6 år"
     },
     {
@@ -228,6 +265,9 @@
       "lagtext": "Den som tillfogar en annan person kroppsskada, sjukdom eller smärta eller försätter honom eller henne i vanmakt eller något annat sådant tillstånd, döms för misshandel till fängelse i högst två år eller, om brottet är ringa, till böter eller fängelse i högst sex månader.",
       "min_manader": 1,
       "max_manader": 24,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 2 år"
     },
     {
@@ -238,6 +278,11 @@
       "lagtext": "Är brott som avses i 5 § att anse som grovt, döms för grov misshandel till fängelse i lägst ett år och sex månader och högst sju år.",
       "min_manader": 18,
       "max_manader": 84,
+      "aldre": {
+        "min_manader": 18,
+        "max_manader": 72,
+        "skala_text": "Fängelse i lägst 1 år 6 månader och högst 6 år"
+      },
       "skala_text": "Fängelse i lägst 1 år 6 månader och högst 7 år"
     },
     {
@@ -248,6 +293,11 @@
       "lagtext": "Är brottet att anse som synnerligen grovt, döms för synnerligen grov misshandel till fängelse i lägst sex och högst tolv år.",
       "min_manader": 72,
       "max_manader": 144,
+      "aldre": {
+        "min_manader": 60,
+        "max_manader": 120,
+        "skala_text": "Fängelse i lägst 5 år och högst 10 år"
+      },
       "skala_text": "Fängelse i lägst 6 år och högst 12 år"
     },
     {
@@ -288,6 +338,9 @@
       "lagtext": "Den som olovligen överlåter narkotika, framställer narkotika som är avsedd för missbruk, förvärvar narkotika i överlåtelsesyfte, eller innehar, brukar eller tar annan befattning med narkotika döms för narkotikabrott till fängelse i högst tre år (första stycket). Den som säljer narkotika eller annars befattar sig med narkotika som är avsedd att säljas, eller bjuder ut narkotika till försäljning, döms till fängelse i lägst sex månader och högst tre år (andra och tredje styckena). Denna straffskala använder första styckets vidare intervall (0-3 år) som en förenkling - försäljningsrelaterade gärningar har i praktiken ett golv på 6 månader som inte återges separat här.",
       "min_manader": 1,
       "max_manader": 36,
+      "aldre": {
+        "min_manader": 0.5
+      },
       "skala_text": "Fängelse i högst 3 år (försäljning: lägst 6 månader)"
     },
     {

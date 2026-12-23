@@ -26,6 +26,9 @@
 // 2016/17:131, samma som skärpte grovt bedrägeri). Rån korsverifierat mot NJA 2025:12
 // ("Jackan"), som citerar 8 kap. 5 § fjärde stycket ordagrant.
 
+// `aldre` = avvikande värden för brott begångna FÖRE 1 aug 2026 (lydelsen närmast före
+// SFS 2026:1318, verifierad mot konsoliderad BrB t.o.m. SFS 2025:328). För brott med enbart
+// fängelse i skalan var minimum då 14 dagar (26 kap. 1 § BrB), här avrundat till 0,5 månad.
 export const STRAFFSKALOR = [
   {
     id: "ringa_stold",
@@ -50,6 +53,7 @@ export const STRAFFSKALOR = [
       "dömes, om tillgreppet innebär skada, för stöld till fängelse i högst två år.",
     min_manader: 1,
     max_manader: 24,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 2 år",
   },
   {
@@ -62,6 +66,7 @@ export const STRAFFSKALOR = [
       "fängelse i lägst ett och högst sex år.",
     min_manader: 12,
     max_manader: 72,
+    aldre: { min_manader: 6, max_manader: 72, skala_text: "Fängelse i lägst 6 månader och högst 6 år" },
     skala_text: "Fängelse i lägst 1 år och högst 6 år",
   },
   {
@@ -100,6 +105,7 @@ export const STRAFFSKALOR = [
       "i vars ställe denne är, dömes för bedrägeri till fängelse i högst två år.",
     min_manader: 1,
     max_manader: 24,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 2 år",
   },
   {
@@ -112,6 +118,7 @@ export const STRAFFSKALOR = [
       "fängelse i lägst ett och högst sex år.",
     min_manader: 12,
     max_manader: 72,
+    aldre: { min_manader: 6, max_manader: 72, skala_text: "Fängelse i lägst 6 månader och högst 6 år" },
     skala_text: "Fängelse i lägst 1 år och högst 6 år",
   },
   {
@@ -139,6 +146,7 @@ export const STRAFFSKALOR = [
       "döms för häleri till fängelse i högst två år.",
     min_manader: 1,
     max_manader: 24,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 2 år",
   },
   {
@@ -151,6 +159,7 @@ export const STRAFFSKALOR = [
       "till fängelse i lägst ett och högst sex år.",
     min_manader: 12,
     max_manader: 72,
+    aldre: { min_manader: 6, max_manader: 72, skala_text: "Fängelse i lägst 6 månader och högst 6 år" },
     skala_text: "Fängelse i lägst 1 år och högst 6 år",
   },
   {
@@ -208,6 +217,7 @@ export const STRAFFSKALOR = [
       "utpressning till fängelse i högst tre år.",
     min_manader: 1,
     max_manader: 36,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 3 år",
   },
   {
@@ -249,6 +259,7 @@ export const STRAFFSKALOR = [
       "Är brottet grovt, döms för grovt ocker till fängelse i lägst ett och högst sex år.",
     min_manader: 12,
     max_manader: 72,
+    aldre: { min_manader: 6, max_manader: 48, skala_text: "Fängelse i lägst 6 månader och högst 4 år" },
     skala_text: "Fängelse i lägst 1 år och högst 6 år",
   },
   {
@@ -303,6 +314,7 @@ export const STRAFFSKALOR = [
       "och högst sex år.",
     min_manader: 12,
     max_manader: 72,
+    aldre: { min_manader: 6, max_manader: 72, skala_text: "Fängelse i lägst 6 månader och högst 6 år" },
     skala_text: "Fängelse i lägst 1 år och högst 6 år",
   },
   {
@@ -331,6 +343,7 @@ export const STRAFFSKALOR = [
       "böter eller fängelse i högst sex månader.",
     min_manader: 1,
     max_manader: 24,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 2 år",
   },
   {
@@ -343,6 +356,7 @@ export const STRAFFSKALOR = [
       "fängelse i lägst ett år och sex månader och högst sju år.",
     min_manader: 18,
     max_manader: 84,
+    aldre: { min_manader: 18, max_manader: 72, skala_text: "Fängelse i lägst 1 år 6 månader och högst 6 år" },
     skala_text: "Fängelse i lägst 1 år 6 månader och högst 7 år",
   },
   {
@@ -355,6 +369,7 @@ export const STRAFFSKALOR = [
       "till fängelse i lägst sex och högst tolv år.",
     min_manader: 72,
     max_manader: 144,
+    aldre: { min_manader: 60, max_manader: 120, skala_text: "Fängelse i lägst 5 år och högst 10 år" },
     skala_text: "Fängelse i lägst 6 år och högst 12 år",
   },
   {
@@ -413,6 +428,7 @@ export const STRAFFSKALOR = [
       "6 månader som inte återges separat här.",
     min_manader: 1,
     max_manader: 36,
+    aldre: { min_manader: 0.5 },
     skala_text: "Fängelse i högst 3 år (försäljning: lägst 6 månader)",
   },
   {

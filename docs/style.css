@@ -85,7 +85,7 @@ body {
 .panel-full { grid-column: 1 / -1; }
 
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .panel {
@@ -148,6 +148,8 @@ body {
   outline: 2px solid var(--gold-500);
   outline-offset: 1px;
 }
+.field-bred { grid-column: 1 / -1; }
+.field-bred select { max-width: 100%; }
 .field-hint { display: block; font-size: 0.72rem; line-height: 1.5; color: var(--ink-soft); min-height: 1em; }
 
 .brottstyp-combo { position: relative; }
@@ -252,6 +254,7 @@ body {
   margin-bottom: 1rem;
   font-size: 0.85rem;
 }
+.model-controls select { min-width: 0; flex-shrink: 1; }
 .model-controls label { font-weight: 600; color: var(--ink-soft); }
 .model-controls input { width: 5rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
 
