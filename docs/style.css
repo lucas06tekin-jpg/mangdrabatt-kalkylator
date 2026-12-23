@@ -71,7 +71,7 @@ body {
 .disclaimer strong { display: block; margin-bottom: 0.25rem; color: #5c4a15; }
 
 /* PM-huvudet som ersätter topbaren i utskrift - se @media print. Dolt på skärmen. */
-.skriv-ut-rubrik { display: none; }
+.skriv-ut-rubrik, .endast-utskrift { display: none; }
 .skriv-ut-falt { display: inline-block; min-width: 8rem; }
 
 .layout {
@@ -474,14 +474,17 @@ body {
   .layout { display: block; max-width: none; margin: 0; padding: 0; }
   .panel { border: none; padding: 0; margin-bottom: 1.5rem; background: none; }
   .panel h2 {
-    font-size: 13pt; color: #000; border-bottom: 1px solid #000; padding-bottom: 0.25rem;
+    display: block; font-size: 13pt; color: #000; border-bottom: 1px solid #000; padding-bottom: 0.25rem;
     margin-bottom: 0.6rem;
   }
+  /* En rubrik ska aldrig stå ensam längst ner på en sida */
+  .panel h2, .panel-refs > .panel-note { break-after: avoid; }
+  .endast-utskrift { display: inline; }
   .panel h2 .badge { display: none; }
   .panel-note { color: #000; font-size: 9.5pt; }
 
   button, .brott-form, .fasta-fakta, .model-controls, #vikt-lista, #trappa,
-  #trappa-rubrik, #refs-status, #refs-ovriga-details, #principdomar-details, .footer, .ref-ej-relevant {
+  .ej-utskrift, #vikt-lista-details, #trappa-rubrik, #refs-status, #refs-ovriga-details, #principdomar-details, .footer, .ref-ej-relevant {
     display: none !important;
   }
 
@@ -495,7 +498,7 @@ body {
   .resultat { gap: 0; }
   .resultat-rad { background: none; border: none; border-bottom: 1px dotted #000; padding: 0.4rem 0; }
   .resultat-rad .label, .resultat-rad .varde { color: #000; }
-  .resultat-rad.warn { background: none; }
+  .resultat-rad.warn { background: none; border-color: #000; }
   .resultat-rad.highlight {
     background: none; border-top: 1px solid #000; border-bottom: 3px double #000;
     font-weight: 700; margin-top: 0.3rem; padding-top: 0.5rem;
@@ -507,7 +510,7 @@ body {
   .resultat-notis-golv strong { color: #000; }
 
   /* 3. Referensdomar - numrerad lista i stället för kort */
-  .refs-lista { gap: 0; counter-reset: refnr; }
+  .refs-lista { display: block; counter-reset: refnr; }
   .refs-lista li { background: none; border: none; border-top: 1px solid #000; padding: 0.6rem 0; counter-increment: refnr; }
   .refs-lista li:first-child { border-top: none; }
   .ref-id, .ref-meta, .ref-sammanfattning { color: #000; }
@@ -517,5 +520,5 @@ body {
   .ref-link { color: #000; text-decoration: none; }
   .ref-link::after { content: " (" attr(href) ")"; font-weight: normal; font-size: 8.5pt; }
 
-  .resultat-rad, .refs-lista li, .brott-lista li { page-break-inside: avoid; }
+  .resultat-rad, .resultat-notis-golv, .refs-lista li, .brott-lista li { break-inside: avoid; }
 }

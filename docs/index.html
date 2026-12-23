@@ -35,7 +35,7 @@
 <main class="layout">
 
   <section class="panel panel-input" aria-labelledby="input-heading">
-    <h2 id="input-heading">1. Lägg till brott</h2>
+    <h2 id="input-heading"><span class="ej-utskrift">1. Lägg till brott</span><span class="endast-utskrift">1. Brott</span></h2>
 
     <form id="brott-form" class="brott-form">
       <div class="field field-bred">
@@ -121,12 +121,12 @@
       <label for="alder-brott">Ålder vid brottstillfället (frivilligt)</label>
       <input type="number" id="alder-brott" min="14" max="100" step="1" placeholder="t.ex. 16">
     </div>
-    <p class="panel-note">Unga ska få ett lägre straff än vuxna (29 kap. 7 § BrB). Brottsdatumet avgör hur
+    <p class="panel-note" id="ungdom-beskrivning">Unga ska få ett lägre straff än vuxna (29 kap. 7 § BrB). Brottsdatumet avgör hur
       mycket. <strong>Från 10 september 2026:</strong> 15–17 år, 40–80 % av en vuxens straff (SFS 2026:1528).
       <strong>Före:</strong> 15–20 år, 20–80 %, men ingen reduktion för 18–20-åringar vid allvarligare brott.
       Kvoterna är riktmärken från praxis och förarbeten, inte lagtext. En 14-åring kan bara dömas för brott med
-      minst 4 års fängelse i straffskalan, begångna från 10 september 2026 (1 kap. 6 § BrB). Lämna fältet tomt
-      för att räkna utan ungdomsreduktion.</p>
+      minst 4 års fängelse i straffskalan, begångna från 10 september 2026 (1 kap. 6 § BrB). <span class="ej-utskrift">Lämna
+      fältet tomt för att räkna utan ungdomsreduktion.</span></p>
 
     <details id="vikt-lista-details" class="bakgrund-details">
       <summary id="vikt-lista-summary">Justera vikter manuellt (avancerat)</summary>

@@ -441,14 +441,17 @@ function renderModellVal() {
   const arAndelsmodell = state.modell === 'andelsmodell';
   document.getElementById('golv-procent-wrap').hidden = arAndelsmodell;
   document.getElementById('vikt-lista-details').hidden = arAndelsmodell;
-  document.getElementById('modell-beskrivning').textContent = arAndelsmodell
+  // Texten om unga skrivs bara ut när en ålder som kan ge ungdomsreduktion är angiven.
+  document.getElementById('ungdom-beskrivning').classList
+    .toggle('ej-utskrift', state.alderVidBrott == null || state.alderVidBrott >= 21);
+  document.getElementById('modell-beskrivning').innerHTML = arAndelsmodell
     ? 'Enligt SOU 2023:1 (s. 130), som beskriver detta som redan etablerad domstolspraxis: ' +
       'hälften av varje ytterligare brotts straffvärde läggs till om det svåraste brottets ' +
-      'straffvärde är högst 1 år 6 månader, annars en tredjedel. Vikterna går inte att ' +
-      'justera för hand i detta läge - de följer regeln automatiskt. Tänk på gränsen vid 18 ' +
+      'straffvärde är högst 1 år 6 månader, annars en tredjedel. <span class="ej-utskrift">Vikterna går inte att ' +
+      'justera för hand i detta läge - de följer regeln automatiskt. </span>Tänk på gränsen vid 18 ' +
       'månader: när det svåraste brottet passerar den minskar tillägget för de andra brotten, ' +
       'så summan kan bli lägre trots att ett brott är grövre.'
-    : 'Vikterna är en förenklad illustration, inte en lagfäst formel – justera fritt.';
+    : 'Vikterna är en förenklad illustration, inte en lagfäst formel<span class="ej-utskrift"> – justera fritt</span>.';
 }
 
 function renderBrottLista({ viktade }) {
@@ -782,7 +785,7 @@ function renderReferensdomar() {
     tomNotis.hidden = true;
     bristNotis.hidden = false;
     bristNotis.innerHTML = '<strong>Inga referensdomar täcker dina tillagda brottstyper ännu.</strong> ' +
-      'Fäll ut listan nedan för att se samtliga referensdomar som jämförelsematerial.';
+      '<span class="ej-utskrift">Fäll ut listan nedan för att se samtliga referensdomar som jämförelsematerial.</span>';
   } else {
     tomNotis.hidden = true;
     bristNotis.hidden = true;
