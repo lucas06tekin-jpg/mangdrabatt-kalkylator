@@ -242,10 +242,10 @@ normalgraden lämnades då uttryckligen oförändrat - se doktrinkällan nedan.
 
 Tre nya referensdomar tillkom:
 
-- **NJA 1994 s. 732** - Högsta domstolen underkände hovrättens grova rubricering (attrapper
-  användes, inget fysiskt våld) och fastslog att en tillräckligt kraftfull reaktion kan
-  beslutas inom straffskalan för rån av normalgraden. Två tilltalade, vardera dömda för
-  TVÅ fall av rån - ett genuint flerfaldighetsexempel, om än från 1994 (innan 2017 års
+- **NJA 1994 s. 732** - Högsta domstolen fastställde hovrättens bedömning som rån av
+  normalgraden (attrapper användes, inget fysiskt våld) och fastslog att en tillräckligt
+  kraftfull reaktion kan beslutas inom den straffskalan. En av de två dömdes för två rån,
+  den andre för ett - ett genuint flerfaldighetsexempel, om än från 1994 (innan 2017 års
   minimistraffhöjning för grovt rån, som inte är relevant här eftersom fallet stannade
   vid normalgraden).
 - **RH 2006:31** - Svea hovrätt fördubblade tingsrättens straff till fängelse 6 år för
@@ -326,8 +326,8 @@ värdefullt MOTEXEMPEL till förskingringsfallens brottsenhets-mönster: en pers
 19 separata överföringar (sammanlagt ca 26,45 miljoner kr) och hovrätten slog uttryckligen
 fast att "var och en av de ... gjorda 19 överföringarna utgör ett fullbordat brott vilket
 får till följd att det rör sig om flerfaldig brottslighet" - alltså 19 räknade brott, inte
-ett sammanhållet. Straffvärde: 2 år 6 månader; utdömd påföljd 9 månader efter kraftig
-reduktion för medverkan i utredningen. Dömt enligt paragrafens lydelse före 1 juli 2016,
+ett sammanhållet. Straffvärde: 2 år 6 månader, sänkt till 2 år för medverkan i
+utredningen; utdömt straff 9 månader efter avräkning för redan genomgången skyddstillsyn. Dömt enligt paragrafens lydelse före 1 juli 2016,
 men grundstrukturen är oförändrad.
 
 **Ingen referensdom hittades för ocker vid det här tillfället.** Den enda ordentligt
@@ -395,8 +395,8 @@ Tre nya brottsfamiljer, samtliga med genuina flerfaldighetsexempel:
   mord (en skolattack) - inte ett renodlat olaga hot-mål, men de 13 räknade fallen är
   en genuin flerfaldighet av just den brottstypen.
 - **RH 2003:11** - tre fall av misshandel mot en sammanboende, klassade som
-  normalgraden trots "jämförelsevis begränsad omfattning" av våldet - upprepningen och
-  den nära relationen hindrade en ringa-klassning.
+  normalgraden trots "jämförelsevis begränsad omfattning" av våldet. Åtalet gällde grov
+  kvinnofridskränkning, vilket hovrätten inte ansåg uppfyllt.
 - **RH 2011:9** - två fall av olaga hot plus häleri i samma mål.
 
 **Ingen renodlad grov misshandel-referensdom hittades** - täcks av en Lawline-doktrinkälla
@@ -610,9 +610,8 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   - **NJA 1986 s. 374**, "De stulna silverföremålen" - fyllde häleriförseelse-luckan
     (se "Källtäckning" ovan, där en tidigare uttömmande sökning specifikt efter
     flerfaldighets-/blandfall inte gav träff) med ett gränsdragningsmål i stället: HD
-    fann att en inköpare som köpt stulet antikt silver för en bråkdel av värdet haft
-    "skälig anledning antaga" att godset var stulet men inte styrkt faktisk vetskap -
-    därför häleriförseelse, inte häleri.
+    friade en inköpare som köpt stulet antikt silver efter metallvärdet - varken häleri
+    eller häleriförseelse.
   Flera andra sökta luckor (grov misshandel, olovligt förfogande, grovt rån, ringa
   utpressning) gav inga användbara träffar den här omgången - antingen för att sökträffar
   visade sig gälla helt andra brott vid närmare läsning (t.ex. NJA 2011 s. 524, som
@@ -630,7 +629,7 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     denna brottstyp.
   - **NJA 2018 s. 767** ("Rånet i guldsmedsbutiken") - fyllde grovt rån-luckan med ett
     gränsdragningsmål: HD nedgraderade ett tvåmannaöverfall med dödshot och en (oladdad)
-    startpistol från grovt rån till rån av normalgraden (straffvärde 4 år 8 månader) -
+    startpistol från grovt rån till rån av normalgraden (fängelse 4 år) -
     visar att ribban för grovt rån är förvånansvärt hög.
   - **NJA 1995 s. 430** - fyllde ocker-luckan (normalgraden): en kreditgivares
     företrädare dömd för tre separata ockerlån till olika låntagare, påföljd 50
@@ -691,9 +690,9 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   ALLA brottstyper. Detta gav:
   - **NJA 2011 s. 675** ny referensdom för grovt narkotikabrott - ett gränsdragningsmål
     där HD nedgraderade åtta fall av (av hovrätten bedömt) grovt narkotikabrott/grov
-    narkotikasmuggling till normalgraden, med hänvisning till att den etablerade
-    mängdtabellen för den aktuella syntetiska drogen (MDPV) övervärderade dess
-    farlighet. Straffvärdet föll från hovrättens 7 år till HD:s 1 år.
+    narkotikasmuggling till normalgraden, eftersom köpen berodde på eget missbruk, saknade
+    vinstsyfte och inte avsåg tillräckliga mängder. Fyra beställningar à 6 månader gav
+    tillsammans 1 år. Straffvärdet föll från hovrättens 7 år till HD:s 1 år.
   - **Grovt olovligt förfogande bekräftat en genuint tom lucka**: lagen.nu:s eget
     begreppsindex för termen innehåller exakt noll rättsfall - bara lagtextens egen
     definition. Rimligt, eftersom gradindelningen är ny (SFS 2017:442) och sällan
@@ -715,8 +714,8 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   eget hem över en timme), OCH ett genuint flerfaldighetsexempel med fyra olika
   brottstyper (grovt rån + rån + misshandel + ringa narkotikabrott, samlat
   straffvärde 6 år för en vuxen) OCH en verklig tillämpning av just den
-  ungdomsreduktion appen implementerar (16-åring, sluten ungdomsvård 1 år - en kvot
-  som matchar kalkylatorns egen 16-års-faktor på ungefär en fjärdedel).
+  ungdomsreduktion appen implementerar (16-åring: 6 år blev 1 år 6 månader, en fjärdedel, som matchar
+  kalkylatorns 16-årsfaktor; sluten ungdomsvård sattes till två tredjedelar av det, 1 år).
   Slutligen tillkom **NJA 2000 s. 652** - en andra häleriförseelse-referens (köp av en
   stulen fritidsbåt värd ca 350 000 kr), som visar att gränsdragningen mot häleri
   gäller lika mycket vid högt värde som vid NJA 1986 s. 374:s lågvärdesexempel.
@@ -891,6 +890,10 @@ Samtliga 94 rättsfall på lagen.nu/dom/nja/2025 jämfördes med databasen. 35 �
 ### HD:s domar 2020-2024 och 2026 kontrollerade (2026-12-23)
 
 Alla rättsfall på lagen.nu för åren (497 stycken, varav 152 brottmål) jämfördes med databasen. 20 fanns redan. Tillagda: elva referensdomar och sex principdomar. Övriga gäller frågor utanför kalkylatorn, t.ex. utlämning, bevisning, rättegångsfel, förverkande och sexualbrott. Uppgifterna är hämtade ur HD:s slutliga dom, inte ur föredragandens förslag.
+
+### De 42 äldsta referensdomarna kontrollerade (2026-12-23)
+
+Varje post jämfördes med domens originaltext (för sju domar finns bara pressmeddelande eller nyhetsartikel). 38 texter ändrades, varav ungefär hälften innehöll sakfel. De allvarligaste: NJA 1986 s. 374 (HD friade, posten angav 60 dagsböter), NJA 2018 s. 767 (4 år, inte 4 år 8 månader, som var föredragandens förslag), RH 2006:49 (1 år 3 månader, inte 13 månader) och hovrättens dom B 379-26 (posten angav tingsrättens straff).
 
 ## Testa
 
