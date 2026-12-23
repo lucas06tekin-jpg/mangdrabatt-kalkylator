@@ -73,6 +73,9 @@ function analyseraFiler() {
   fakta = analysera(lage.filer, koppling.underlag().straffskalor);
 }
 
+// Används av AI-panelen i den lokala servern (backend/privat).
+export const inlastaFiler = () => lage.filer;
+
 // ---- Rendering ----
 
 function visaFalt() {

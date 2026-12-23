@@ -49,7 +49,8 @@ har inget eget byggsteg, den serverar bara det som ligger i `docs/`.
   - `src/scraper.js` – kontrollerar (respekterar robots.txt via `robots.js`) att de manuellt
     verifierade käll-URL:erna i `seedSources.js` fortfarande svarar, och uppdaterar `cache.db`.
   - `src/exportStatic.js` / `build.js` – skriver cachens innehåll till `docs/data/*.json`.
-  - `server.js` – enkel statisk förhandsgranskningsserver för `docs/` under utveckling.
+  - `server.js` – lokal server: `docs/` som på sajten, plus AI-chatten (`src/lokalApp.js`,
+    `src/chatt.js`, `privat/`). Lyssnar bara på den egna datorn.
   - `test/calc.test.js`, `test/pm.test.js` – Node-tester mot `docs/calc.js` och `docs/pm.js`
     (körs med `npm test`).
   - `test/robots.test.js` – Node-tester mot `src/robots.js`, med fixturer byggda på de
@@ -561,6 +562,24 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   - `docs/utkast.js` sätter ihop texten och `docs/dokument.js` sköter panelen.
   - Text och utkast sparas i webbläsarens IndexedDB tills användaren rensar. Sidans
     Content-Security-Policy stoppar anrop till andra adresser, så innehållet kan inte skickas iväg.
+- **AI-chatt** (2026-12-23, panel 5): beskriv ett fall, så letar Claude upp liknande domar i
+  databasen och förklarar vad som talar för och emot. Finns bara i den lokala servern. Den
+  publika sajten innehåller ingen kod för den.
+  1. Logga in hos Anthropic. Det kräver ett konto i Claude Console, som betalas separat från
+     claude.ai. Antingen `ant auth login` (CLI:
+     https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) eller en API-nyckel i
+     miljövariabeln `ANTHROPIC_API_KEY`. Lägg aldrig nyckeln i projektmappen.
+  2. Kör `node server.js` i `backend` och öppna http://localhost:8000. (`npm start` gör samma sak
+     men stoppas av PowerShells standardinställning.)
+  - Texten anonymiseras på datorn (samma funktion som för skrivförlagorna) och visas för
+    granskning. Först därefter skickas den till Anthropic, som sparar den i 30 dagar.
+    Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
+  - Hela databasen skickas med varje fråga och cachas i fem minuter. Första frågan kostar
+    ungefär 2–3 kr och följdfrågor under 1 kr. Kostnaden visas efter varje svar. Priserna står i
+    `PRIS` i `src/chatt.js`.
+  - Domar i svaret som inte finns i databasen flaggas som möjligen påhittade.
+  - Avböjer modellen en fråga tar en annan av Anthropics modeller över (`fallbacks`).
+  - Samtalen ligger bara i serverns minne. Andra webbplatser kan inte anropa servern.
 - **Skrivförlagor** (2026-12-23, `backend/src/forlagor.js`): lokal databas med gamla handlingar
   som visar hur juridiska texter brukar skrivas. Den ligger i `mangdrabatt-forlagor` i
   användarmappen, utanför repot och OneDrive, och används inte av sajten.

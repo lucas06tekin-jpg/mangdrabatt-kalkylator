@@ -45,6 +45,7 @@ CREATE INDEX IF NOT EXISTS avsnitt_typ ON avsnitt (typ, brottstyp);
 // ---- Anonymisering ----
 
 const NAMNORD = "\\p{Lu}[\\p{L}'’]+(?:-\\p{Lu}[\\p{L}'’]+)*";
+const STORT_ORD = "\\p{Lu}\\p{Ll}[\\p{L}'’]*(?:-\\p{Lu}\\p{Ll}+)*";
 const PARTIKEL = "(?:(?:von|van|af|de|la|al|el|bin)[ \\t]+)?";
 const HELT_NAMN = `${NAMNORD}(?:,?[ \\t]+${PARTIKEL}${NAMNORD}){1,3}`;
 const PNR = "(?<!\\d)(?:19|20)?\\d{6}[ \\t]?[-–+][ \\t]?(?:\\d{4}|[xX]{4})(?!\\d)";
@@ -69,7 +70,9 @@ const VANLIGA = new Set(`den det de detta denna dessa en ett han hon hen man jag
   kriminalvården migrationsverket försäkringskassan skatteverket januari februari mars april maj juni juli augusti september oktober
   november december måndag tisdag onsdag torsdag fredag lördag söndag stämningsansökan yttrande plädering överklagande svaromål
   grov grovt ringa försök medhjälp anstiftan förhör förhöret handlingarna utredningen ja nej ansökan stämning kammare kammaren
-  särskilt ärende ärendenummer kammaråklagare chefsåklagare målsägandebiträde brb rb hd hovrätt tingsrätt domstol sakframställning omständigheter staten statens justitiekanslern`.split(/\s+/)
+  särskilt ärende ärendenummer kammaråklagare chefsåklagare målsägandebiträde brb rb hd hovrätt tingsrätt domstol sakframställning omständigheter staten statens justitiekanslern
+  hur vad varför vem vilka vilken vilket var finns kan ska skulle borde är har hade gäller erkänner förnekar ge visa jämför
+  förklara skriv hitta tidigare ostraffad åtalad hans hennes hens nu tack rånet stölden`.split(/\s+/)
   .concat(STRAFFSKALOR.flatMap((s) => s.namn.toLowerCase().split(/[\s,]+/))));
 
 const arVanligt = (ord) => VANLIGA.has(ord.toLowerCase());
@@ -105,6 +108,13 @@ export function anonymisera(original, doljOcksa = []) {
   }
   for (const m of original.matchAll(new RegExp(`(${HELT_NAMN})[,;\\s(]+${PNR}`, "gu"))) laggTill("PERSON", m[1]);
 
+  // Övriga för- och efternamn, så att samma person får samma etikett i hela texten.
+  for (const m of original.matchAll(new RegExp(`(?<![\\p{L}-])${STORT_ORD}(?:[ \\t]+${PARTIKEL}${STORT_ORD})+(?!\\p{L})`, "gu"))) {
+    const ord = m[0].split(/[ \t]+/);
+    while (ord.length > 0 && arVanligt(ord[0])) ord.shift();
+    if (!/^[ \t]+(?:tingsrätt|hovrätt|åklagarkammare)/.test(original.slice(m.index + m[0].length))) laggTill("PERSON", ord.join(" "));
+  }
+
   let text = original;
   for (const [re, ny] of NUMMER) text = text.replace(re, ny);
   for (const ord of doljOcksa) {
@@ -134,8 +144,7 @@ export function anonymisera(original, doljOcksa = []) {
 
   // Övriga egennamn: flera ord med stor bokstav i rad, eller ett sådant ord mitt i en mening.
   const kanda = new Set();
-  const stortOrd = "\\p{Lu}\\p{Ll}[\\p{L}'’]*(?:-\\p{Lu}\\p{Ll}+)*";
-  text = text.replace(new RegExp(`(?<![\\p{L}\\[-])${stortOrd}(?:[ \\t]+${PARTIKEL}${stortOrd})+(?![\\p{L}\\]])`, "gu"), (traff) => {
+  text = text.replace(new RegExp(`(?<![\\p{L}\\[-])${STORT_ORD}(?:[ \\t]+${PARTIKEL}${STORT_ORD})+(?![\\p{L}\\]])`, "gu"), (traff) => {
     const ord = traff.split(/([ \t]+)/);
     let start = 0;
     while (start < ord.length && arVanligt(ord[start])) start += 2;
@@ -144,7 +153,7 @@ export function anonymisera(original, doljOcksa = []) {
     rest.filter((d) => /^\p{Lu}/u.test(d) && !arVanligt(d)).forEach((d) => kanda.add(d));
     return `${ord.slice(0, start).join("")}[NAMN]`;
   });
-  text = text.replace(new RegExp(`(?<=[\\p{Ll}\\d,;:)\\]][ \\t]*\\n?[ \\t]*(?<=\\s))${stortOrd}(?![\\p{L}\\]])`, "gu"), (ord, index) => {
+  text = text.replace(new RegExp(`(?<=[\\p{Ll}\\d,;:)\\]][ \\t]*\\n?[ \\t]*(?<=\\s))${STORT_ORD}(?![\\p{L}\\]])`, "gu"), (ord, index) => {
     // Efter en kort rad är ordet oftast en rubrik eller ett nytt stycke. Efter en lång rad fortsätter meningen.
     const fore = text.slice(0, index).split("\n");
     const radstart = !fore.at(-1).trim();
@@ -155,7 +164,7 @@ export function anonymisera(original, doljOcksa = []) {
   });
   byt([...kanda].filter((d) => d.length > 2), () => "[EGENNAMN]");
 
-  const osakra = new Set((text.match(new RegExp(`(?<![\\p{L}\\[-])${stortOrd}(?![\\p{L}\\]])`, "gu")) ?? [])
+  const osakra = new Set((text.match(new RegExp(`(?<![\\p{L}\\[-])${STORT_ORD}(?![\\p{L}\\]])`, "gu")) ?? [])
     .filter((d) => !arVanligt(d) && !gemener.has(d.toLowerCase())));
   return { text, osakra: [...osakra].sort((a, b) => a.localeCompare(b, "sv")) };
 }

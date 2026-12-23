@@ -37,6 +37,12 @@ test("anonymisera: namn, nummer och adresser försvinner men språket är kvar",
   assert.match(text, /8 kap\. 1 § brottsbalken/);
 });
 
+test("anonymisera: samma person får samma etikett även utan angiven roll", () => {
+  const { text, osakra } = anonymisera("Kim Exempel slog Anna Testberg. Kim gick. Enligt Anna Testberg var Kim arg.\nVarför gjorde Kim så?");
+  assert.equal(text, "[PERSON 1] slog [PERSON 2]. [PERSON 1] gick. Enligt [PERSON 2] var [PERSON 1] arg.\nVarför gjorde [PERSON 1] så?");
+  assert.deepEqual(osakra, []);
+});
+
 test("anonymisera: egna ord döljs, och osäkra ord listas", () => {
   const { text, osakra } = anonymisera("Zorro uppger att han var hemma. Klubben brann, sa han om klubben.", ["klubben"]);
   assert.equal(text, "Zorro uppger att han var hemma. [DOLT] brann, sa han om [DOLT].");

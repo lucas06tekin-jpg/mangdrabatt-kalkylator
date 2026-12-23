@@ -1,0 +1,14 @@
+#ai-panel label { display: block; font-weight: 600; font-size: 0.85rem; margin: 0.8rem 0 0.3rem; }
+#ai-text { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: var(--radius); font: inherit; resize: vertical; }
+#ai-panel .btn-secondary:hover { border-color: var(--gold-600); color: var(--gold-600); }
+#ai-panel button:disabled { opacity: 0.6; cursor: default; }
+.ai-rad { margin: 0.8rem 0; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); overflow-wrap: anywhere; }
+.ai-rad > :first-child { margin-top: 0; }
+.ai-rad > :last-child { margin-bottom: 0; }
+.ai-fraga { background: var(--paper); margin-left: clamp(0rem, 8vw, 5rem); white-space: pre-line; }
+.ai-svar h3 { margin: 1.1rem 0 0.4rem; }
+.ai-svar ul { padding-left: 1.2rem; }
+.ai-svar li { margin-bottom: 0.5rem; }
+.ai-vantar { color: var(--ink-soft); }
+.ai-varning { border-color: var(--danger); color: var(--danger); }
+.ai-okand { color: var(--danger); text-decoration: underline wavy; }
