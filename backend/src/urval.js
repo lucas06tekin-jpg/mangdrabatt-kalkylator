@@ -5,9 +5,9 @@ import fs from "node:fs";
 
 export const URVALSMODELL = "claude-haiku-5-5";
 
-// Följer alltid med: hur mängdrabatten räknas ut och hur beloppet påverkar förmögenhetsbrott.
+// Följer alltid med: hur mängdrabatten räknas ut, påföljdsvalet och hur beloppet påverkar förmögenhetsbrott.
 // Urvalsmodellen missar dem lätt, eftersom de sällan liknar fallet i sak.
-export const FASTA = ["nja-2019s238", "nja-2018s378", "nja-2020s703", "nja-2025s1167", "nja-2006s510", "NJA 2009 s. 485",
+export const FASTA = ["nja-2019s238", "nja-2018s378", "nja-2020s703", "nja-2025s1167", "nja-2006s510", "NJA 2009 s. 485", "NJA 2008 s. 359",
   "sou-2023-1-flerfaldig-brottslighet", "NJA 2013 s. 654"];
 
 const INSTRUKTION = `Du väljer ut underlag åt en svensk brottmålsadvokat. Nedan finns en databas med domar och källor. Användaren beskriver ett fall eller en sökning. Välj de cirka 50 poster som bäst hjälper en jurist att bedöma fallet, eller färre om användaren anger det. Ta hellre med en för mycket än missar en.
