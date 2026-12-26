@@ -1,7 +1,7 @@
 // Bygger det PM som skrivs ut i stället för själva hemsidan (se @media print i style.css).
 // Ren funktion utan DOM-anrop, så att innehållet kan testas i backend/test/pm.test.js.
 
-import { escapaHtml as esc, formatManader, formatTal, skalaFor, avrundaMangdrabatt } from './calc.js';
+import { escapaHtml as esc, formatManader, formatTal, skalaFor, avrundaMangdrabatt, golvForPlats, LANG_SERIE_ANTAL } from './calc.js';
 
 const TALORD = ['noll', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'];
 const talord = (n) => TALORD[n] ?? String(n);
@@ -32,14 +32,15 @@ function begangetText(b) {
   return b.foreUngdomsreform ? '1 aug–9 sep 2026' : 'från 10 sep 2026';
 }
 
-function modellText({ modell, golvProcent, egnaVikter }) {
+function modellText({ modell, golvProcent, egnaVikter, antal }) {
   if (modell === 'andelsmodell') {
     return `Det svåraste brottet räknas fullt ut. Är dess straffvärde högst 1 år 6 månader läggs hälften av varje
       ytterligare brotts straffvärde till, annars en tredjedel. Modellen beskrivs som etablerad praxis i
       SOU 2023:1 s. 130.`;
   }
   return `Det svåraste brottet räknas fullt ut, det näst svåraste till hälften, nästa till en fjärdedel och så vidare,
-    dock minst ${formatTal(golvProcent)} % per brott. Det är en förenklad modell av asperationsprincipen och följer inte
+    dock minst ${formatTal(golvProcent)} % per brott${antal > LANG_SERIE_ANTAL
+      ? ` för de ${LANG_SERIE_ANTAL} svåraste och ${formatTal(golvForPlats(LANG_SERIE_ANTAL, golvProcent))} % för resten` : ''}. Det är en förenklad modell av asperationsprincipen och följer inte
     direkt av lag.${egnaVikter ? ' Andelen för ett eller flera brott har ändrats för hand i den här beräkningen.' : ''}`;
 }
 
@@ -101,7 +102,8 @@ export function byggPm({ res, straffskalor, golvProcent, egnaVikter = false, not
   const sammanfattning = [
     `Beräkningen gäller ${talord(antal)} brott: ${esc(brottenText(res.sorterade, straffskalor))}.`,
     flera
-      ? `Det samlade straffvärdet beräknas till <strong>${manaderText(res.justeratResultat)}</strong>. Om straffvärdena
+      ? `Det samlade straffvärdet beräknas till <strong>${manaderText(res.justeratResultat)}</strong>${res.spann
+          ? `, med ett troligt spann på ${formatTal(res.spann.min)}–${formatTal(res.spann.max)} månader` : ''}. Om straffvärdena
          i stället hade lagts samman hade det blivit ${manaderText(res.renKumulation)}.`
       : `Straffvärdet beräknas till <strong>${manaderText(res.justeratResultat)}</strong>. Med bara ett brott blir det
          ingen mängdrabatt.`,
@@ -153,7 +155,7 @@ export function byggPm({ res, straffskalor, golvProcent, egnaVikter = false, not
     </table>
 
     <h2>Beräkningen</h2>
-    ${stycke(modellText({ modell: res.modell, golvProcent, egnaVikter }))}
+    ${stycke(modellText({ modell: res.modell, golvProcent, egnaVikter, antal }))}
     ${stycke(`Straffet får inte överstiga ${takText}, summan av brottens maxstraff eller 18 år. Taket är här
       ${manaderText(res.takManader)}. ${res.golvManader > 0
         ? `Det lägsta straffet är ${res.golvManader === 0.5 ? '14 dagar' : manaderText(res.golvManader)}.`
@@ -163,6 +165,7 @@ export function byggPm({ res, straffskalor, golvProcent, egnaVikter = false, not
         ${rad('a', 'Summan av alla straffvärden', formatManader(res.renKumulation))}
         ${rad('b', 'Viktad summa', formatManader(res.halveringssumma))}
         ${rad('c', 'Straffvärde inom tak och golv', formatManader(res.justeratResultat), 'pm-viktig')}
+        ${res.spann ? `<tr><td></td><td>Troligt spann för c, efter jämförelse med domar</td><td class="pm-tal">${formatTal(res.spann.min)}–${formatManader(res.spann.max)}</td></tr>` : ''}
         ${rad('d', 'Mängdrabatt (a minus c)', `${formatManader(mangdrabattManader)} (${formatTal(mangdrabattProcent)} %)`)}
         ${harUngdomsreduktion ? rad('e', `Efter ungdomsreduktion (29 kap. 7 § BrB), ${spann(procent(res.ungdomsfraktionMin), procent(res.ungdomsfraktion))} % av c`,
           spann(formatTal(res.straffmatningsvardeMin), formatManader(res.straffmatningsvarde)), 'pm-viktig') : ''}

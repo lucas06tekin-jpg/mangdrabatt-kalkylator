@@ -85,7 +85,37 @@ export const ANDELSMODELL_ANDEL_OVER_TROSKEL = 1 / 3;
 // Halveringsmodellens vikt i procent för brottet på plats i (0 = svåraste). `manuell` är
 // användarens egen vikt, null/undefined betyder automatisk halvering. Golvet gäller båda.
 export function viktProcent(i, manuell, golvProcent) {
-  return Math.min(100, Math.max(golvProcent, manuell ?? Math.pow(0.5, i) * 100));
+  return Math.min(100, Math.max(golvForPlats(i, golvProcent), manuell ?? Math.pow(0.5, i) * 100));
+}
+
+// Med samma golv för alla brott växer summan utan gräns i långa serier: 100 förfalskningar à
+// 3 månader gav drygt 5 år, HD stannade vid 1 år 6 månader (NJA 2018 s. 378). Därför räknas
+// brotten efter de 25 svåraste nästan inte alls. Gränsen är vald efter fyra domar, se README.
+export const LANG_SERIE_ANTAL = 25;
+export const LANG_SERIE_GOLV_PROCENT = 2;
+
+export function golvForPlats(i, golvProcent) {
+  return i < LANG_SERIE_ANTAL ? golvProcent : Math.min(golvProcent, LANG_SERIE_GOLV_PROCENT);
+}
+
+// Hur mycket domstolens samlade straffvärde brukar skilja sig från halveringsmodellens.
+// Med de här andelarna hamnar 48 av 53 jämförda beräkningar i domar inom spannet, se README.
+const SPANN_ANDEL_FA_BROTT = 0.15; // 2-3 brott
+const SPANN_ANDEL_FLERA_BROTT = 0.2; // 4 eller fler
+
+// Troligt spann i månader, avrundat till halva månader under ett år och annars hela. Det är
+// aldrig lägre än det svåraste brottets straffvärde eller högre än summan av alla. Null när
+// det inte finns något att visa: ett brott, andelsmodellen (inte prövad) eller inget utrymme.
+export function troligtSpann({ sorterade, halveringssumma, renKumulation, golvManader, takManader, modell }) {
+  if (sorterade.length < 2 || modell !== "halvering") return null;
+  const andel = sorterade.length <= 3 ? SPANN_ANDEL_FA_BROTT : SPANN_ANDEL_FLERA_BROTT;
+  const avrunda = (m) => (m < 12 ? Math.round(m * 2) / 2 : Math.round(m));
+  const lagst = Math.max(golvManader, sorterade[0].manader);
+  const hogst = Math.min(takManader, renKumulation);
+  const inom = (m) => Math.max(lagst, Math.min(hogst, avrunda(m)));
+  const min = inom(halveringssumma * (1 - andel));
+  const max = inom(halveringssumma * (1 + andel));
+  return min < max ? { min, max } : null;
 }
 
 function viktaBrott(sorterade, { modell, vikter, golvProcent }) {
@@ -234,6 +264,7 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
   return {
     sorterade, viktade, renKumulation, halveringssumma,
     golvManader, takManader, takRegel, svarasteTyp, justeratResultat,
+    spann: troligtSpann({ sorterade, halveringssumma, renKumulation, golvManader, takManader, modell }),
     mangdrabattManader, mangdrabattProcent, modell,
     alderVidBrott, ungdomsfraktion: ungdomsfraktionMax, ungdomsfraktionMin, straffmatningsvarde, straffmatningsvardeMin, ejStraffbara,
     livstidMojligt: livstidMojligt(sorterade, straffskalor, alderVidBrott),

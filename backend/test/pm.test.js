@@ -29,6 +29,14 @@ test("byggPm: sammanfattningen har samma siffror som beräkningen", () => {
   assert.equal(pm([]), "");
 });
 
+test("byggPm: spannet och regeln för långa serier framgår", () => {
+  assert.match(pm([["ran", 20], ["stold", 10]]), /med ett troligt spann på 21–29 månader\./);
+  assert.doesNotMatch(pm([["ran", 20]]), /spann/);
+  assert.doesNotMatch(pm([["ran", 20], ["stold", 10]]), /för resten/);
+  const lang = pm(Array.from({ length: 26 }, () => ["stold", 3]), {}, { golvProcent: 20 }).replaceAll("\u00a0", " ");
+  assert.match(lang, /minst 20 % per brott för de 25 svåraste och 2 % för resten\./);
+});
+
 test("byggPm: ett brott, flera av samma typ, och livstid", () => {
   assert.match(pm([["stold", 5]]), /ett brott: stöld\..*Med bara ett brott blir det ingen mängdrabatt/);
   const html = pm([["synnerligen_grov_misshandel", 100], ["synnerligen_grov_misshandel", 90], ["stold", 5]]);

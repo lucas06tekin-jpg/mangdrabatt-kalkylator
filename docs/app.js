@@ -1,5 +1,5 @@
 import {
-  formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna,
+  formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna, LANG_SERIE_ANTAL, LANG_SERIE_GOLV_PROCENT,
   avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
   escapaHtml as esc, sokBrottstyper, entydigBrottstyp,
 } from './calc.js';
@@ -470,7 +470,8 @@ function renderModellVal() {
       'månader: när det svåraste brottet passerar den minskar tillägget för de andra brotten, ' +
       'så summan kan bli lägre trots att ett brott är grövre.'
     : 'Det svåraste brottet räknas fullt, nästa till hälften, nästa till en fjärdedel. Övriga räknas ' +
-      'till minst golvet nedan. 20 % är valt efter jämförelse med riktiga domar. Det är ingen ' +
+      `till minst golvet nedan, men brott efter de ${LANG_SERIE_ANTAL} svåraste bara till ${LANG_SERIE_GOLV_PROCENT} %. ` +
+      '20 % är valt efter jämförelse med riktiga domar. Det är ingen ' +
       'lagfäst formel, och resultatet är osäkrare vid fyra eller fler brott.';
 }
 
@@ -669,7 +670,18 @@ function renderResultat(res) {
   }
   const ungdomsNotis = ungdomsNotiser
     .map((text) => `<p class="resultat-notis-golv"><strong>Observera:</strong> ${text}</p>`).join('');
-  const notiser = [livstidNotis, botesNotis, alderNotis, ungdomsNotis, grovtBrottNotis, golvNotis];
+  const langSerieNotis = !arAndelsmodell && res.sorterade.length > LANG_SERIE_ANTAL
+    ? `<p class="resultat-notis-golv"><strong>Osäkert resultat:</strong> här finns fler än ${LANG_SERIE_ANTAL} brott. Det
+        finns få domar att jämföra med vid så många brott, så resultatet är en grov uppskattning. Jämför med
+        liknande domar.</p>`
+    : '';
+  const spannRad = res.spann
+    ? `<div class="resultat-rad">
+        <span class="label">Troligt spann för c${visaUngdomsRad ? ', före ungdomsreduktion' : ''} — domstolar bedömer olika</span>
+        <span class="varde">${formatTal(res.spann.min)}–${formatManader(res.spann.max)}</span>
+      </div>`
+    : '';
+  const notiser = [langSerieNotis, livstidNotis, botesNotis, alderNotis, ungdomsNotis, grovtBrottNotis, golvNotis];
   senasteResultat.notiser = notiser;
   container.innerHTML = `
     <div class="resultat-rad">
@@ -687,6 +699,7 @@ function renderResultat(res) {
         (svåraste brott: ${res.svarasteTyp ? esc(res.svarasteTyp.namn) : '–'})</span>
       <span class="varde">${formatManader(res.justeratResultat)}</span>
     </div>
+    ${spannRad}
     <div class="resultat-rad highlight">
       <span class="label">d) Mängdrabatt (ren kumulation → justerat resultat)</span>
       <span class="varde">${formatManader(mangdrabattManader)} (${mangdrabattProcent.toFixed(1).replace('.', ',')} %)</span>
@@ -696,7 +709,9 @@ function renderResultat(res) {
     <p class="resultat-not">Justerat resultat = ${modellLabelGenitiv} summa, begränsat till intervallet [golv, tak].
       Mängdrabatten (d) är a) minus c) räknat på de avrundade talen ovan, så att siffrorna går ihop
       vid kontrollräkning. Förenklad modell — den faktiska straffmätningen görs av domstolen utifrån
-      samtliga omständigheter i det enskilda fallet.${visaUngdomsRad
+      samtliga omständigheter i det enskilda fallet.${res.spann
+        ? ' Spannet bygger på en jämförelse med riktiga domar, där domstolens straffvärde hamnade inom spannet i ungefär nio av tio jämförelser (med 20&nbsp;% golv).'
+        : ''}${visaUngdomsRad
         ? ' Ungdomsreduktionen (e) är en vägledande praxis-skala, inte en lagfäst tabell — det enskilda fallet kan motivera avvikelse.'
         : ''}</p>
   `;

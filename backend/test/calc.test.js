@@ -9,7 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent, livstidMojligt, entydigBrottstyp, escapaHtml } from "../../docs/calc.js";
+import { troligtSpann, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent, livstidMojligt, entydigBrottstyp, escapaHtml } from "../../docs/calc.js";
 import { STRAFFSKALOR as ALLA_STRAFFSKALOR } from "../src/straffskalor.js";
 
 const ANDELSMODELL = "andelsmodell";
@@ -187,6 +187,38 @@ test("viktProcent: automatiska vikter följer golvet, egna vikter hålls mellan 
   assert.equal(viktProcent(1, 500, 3), 100);
   assert.equal(viktProcent(1, 0, 3), 3);
   assert.equal(viktProcent(1, 70, 3), 70);
+});
+
+test("viktProcent: brott efter de 25 svåraste räknas till högst 2 %, om vikten inte ändrats för hand", () => {
+  assert.deepEqual([24, 25, 99].map((i) => viktProcent(i, null, 20)), [20, 2, 2]);
+  assert.equal(viktProcent(30, null, 1), 1); // ett lägre eget golv gäller fortfarande
+  assert.equal(viktProcent(30, 50, 20), 50);
+  // NJA 2018 s. 378: minst 100 förfalskningar à 2-4 månader, samlat 18 månader.
+  const res = berakning({ brott: Array.from({ length: 100 }, (_, i) => brott("bedrageri", 3, i)), golvProcent: 20 });
+  assert.ok(res.justeratResultat > 18 && res.justeratResultat < 24, String(res.justeratResultat));
+});
+
+test("troligtSpann: ±15 % vid 2-3 brott, ±20 % vid fler, inget vid ett brott eller andelsmodellen", () => {
+  const spann = (varden, extra) => berakning({ brott: varden.map((m, i) => brott("grov_stold", m, i)), golvProcent: 20, ...extra }).spann;
+  assert.deepEqual(spann([60, 48]), { min: 71, max: 97 }); // NJA 2011 s. 799, hovrätten: 84
+  assert.deepEqual(spann([20, 20, 20, 20]), { min: 31, max: 47 }); // 39 ± 20 %
+  assert.equal(spann([20]), null);
+  assert.equal(spann([20, 20], { modell: "andelsmodell" }), null);
+});
+
+test("troligtSpann: innehåller resultatet och håller sig mellan svåraste brottet, summan och taket", () => {
+  for (let a = 0.5; a <= 60; a += 0.5) {
+    for (const antal of [2, 3, 4, 30]) {
+      const sorterade = Array.from({ length: antal }, () => ({ manader: a }));
+      const halveringssumma = sorterade.reduce((s, b, i) => s + a * viktProcent(i, null, 20) / 100, 0);
+      const renKumulation = a * antal;
+      const s = troligtSpann({ sorterade, halveringssumma, renKumulation, golvManader: 0.5, takManader: 72, modell: "halvering" });
+      if (!s) continue;
+      assert.ok(s.min >= a && s.max <= Math.min(72, renKumulation), `${a} x ${antal}`);
+      const resultat = Math.min(72, halveringssumma);
+      assert.ok(s.min <= resultat && resultat <= s.max, `${a} x ${antal}: ${resultat} utanför ${s.min}-${s.max}`);
+    }
+  }
 });
 
 test("berakna: ändrat golv per brott slår igenom på redan tillagda brott", () => {

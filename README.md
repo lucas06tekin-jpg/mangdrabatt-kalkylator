@@ -507,9 +507,17 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     med ett redigerbart golv per brott (default 20 %, 1-50; var 3 % till
     december 2026). Värdet är prövat mot 33 beräkningar i domar: vid fyra eller fler brott
     sjönk snittfelet från cirka 26 % till 14 %, vid två eller tre ändrades inget. Underlaget är
-    litet. Långa serier (RH 2006:68, NJA 2025 s. 1114) blir för höga. Vikterna kan justeras i appen upp
+    litet. Serier av likadana brott (t.ex. NJA 2025 s. 1114) kan bli för höga.
+    Brott efter de 25 svåraste räknas bara till 2 % (december 2026), annars växer summan utan
+    gräns: NJA 2018 s. 378, minst 100 förfalskningar, gav drygt 5 år mot HD:s 1 år 6 månader.
+    Gränsen är vald efter fyra domar (RH 2006:68, RH 2012:70, NJA 2008 s. 359, NJA 2018 s. 378),
+    så appen varnar vid fler än 25 brott. Vikterna kan justeras i appen upp
     till 100 %. En vikt som inte ändrats för hand följer golvet, och ett tömt fält går
     tillbaka till automatisk vikt.
+  - **Troligt spann** (`troligtSpann` i `docs/calc.js`): ±15 % vid 2-3 brott och ±20 % vid
+    fler, aldrig under det svåraste brottets straffvärde eller över summan. I 48 av 53
+    beräkningar i domar låg domstolens straffvärde inom spannet. Andelarna är valda efter samma
+    domar, så räkna med något sämre träff på nya fall. Visas bara för halveringsmodellen.
   - **Andelsmodell (SOU 2023:1)**: brott 1 = 100 %, alla ytterligare brott får samma
     fasta andel - 50 % om det svåraste brottets straffvärde är högst 1 år 6 månader
     (18 månader), annars en tredjedel. Vikterna går inte att justera för hand i detta
