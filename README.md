@@ -504,7 +504,10 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
 - **Viktningen - två väljarbara lägen** (väljare i panel 2, `docs/calc.js`s
   `berakna({ modell })`-parameter):
   - **Halveringsmodell** (standard): brott 1 = 100 %, brott 2 = 50 %, brott 3 = 25 % osv.,
-    med ett redigerbart golv per brott (default 3 %, 1-50). Vikterna kan justeras i appen upp
+    med ett redigerbart golv per brott (default 20 %, 1-50; var 3 % till
+    december 2026). Värdet är prövat mot 33 beräkningar i domar: vid fyra eller fler brott
+    sjönk snittfelet från cirka 26 % till 14 %, vid två eller tre ändrades inget. Underlaget är
+    litet. Långa serier (RH 2006:68, NJA 2025 s. 1114) blir för höga. Vikterna kan justeras i appen upp
     till 100 %. En vikt som inte ändrats för hand följer golvet, och ett tömt fält går
     tillbaka till automatisk vikt.
   - **Andelsmodell (SOU 2023:1)**: brott 1 = 100 %, alla ytterligare brott får samma

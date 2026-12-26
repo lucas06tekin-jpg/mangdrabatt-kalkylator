@@ -13,7 +13,7 @@ const state = {
   takAllmantManader: 216,
   allmantGolvManader: 1,
   brott: [], // { instId, typId, manader, foreReform, foreUngdomsreform }
-  golvProcent: 3,
+  golvProcent: 20, // prövat mot domar, se README
   vikter: [], // egna vikter i procent per rangordning, null = automatisk (bara modell "halvering")
   modell: 'halvering', // 'halvering' | 'andelsmodell'
   alderVidBrott: null, // år vid gärningstillfället - 29 kap. 7 § BrB, null = ingen ungdomsreduktion
@@ -39,7 +39,7 @@ function sparaState() {
       STORAGE_KEY,
       JSON.stringify({
         brott: state.brott, golvProcent: state.golvProcent, vikter: state.vikter,
-        modell: state.modell, alderVidBrott: state.alderVidBrott, nextInstId, version: 2,
+        modell: state.modell, alderVidBrott: state.alderVidBrott, nextInstId, version: 3,
       })
     );
   } catch (e) {
@@ -57,12 +57,14 @@ function laddaSparadState() {
     if (!raw) return;
     const sparat = JSON.parse(raw);
     if (Array.isArray(sparat.brott)) state.brott = sparat.brott;
-    if (typeof sparat.golvProcent === 'number') state.golvProcent = begransaGolv(sparat.golvProcent);
+    // Före version 3 var standardgolvet 3 %. Det värdet byts mot det nya; egna val behålls.
+    const gammaltStandardgolv = !(sparat.version >= 3) && sparat.golvProcent === 3;
+    if (typeof sparat.golvProcent === 'number' && !gammaltStandardgolv) state.golvProcent = begransaGolv(sparat.golvProcent);
     if (Array.isArray(sparat.vikter)) {
       // Före version 2 sparades även de automatiska vikterna som tal. De ska följa golvet
       // och räknas därför om till null - bara vikter användaren själv ändrat behålls.
       state.vikter = sparat.vikter.map((v, i) => {
-        const automatisk = sparat.version !== 2 && v === Math.max(sparat.golvProcent, Math.pow(0.5, i) * 100);
+        const automatisk = !(sparat.version >= 2) && v === Math.max(sparat.golvProcent, Math.pow(0.5, i) * 100);
         return typeof v === 'number' && !automatisk ? v : null;
       });
     }
@@ -467,7 +469,9 @@ function renderModellVal() {
       'justera för hand i detta läge - de följer regeln automatiskt. Tänk på gränsen vid 18 ' +
       'månader: när det svåraste brottet passerar den minskar tillägget för de andra brotten, ' +
       'så summan kan bli lägre trots att ett brott är grövre.'
-    : 'Vikterna är en förenklad illustration, inte en lagfäst formel – justera fritt.';
+    : 'Det svåraste brottet räknas fullt, nästa till hälften, nästa till en fjärdedel. Övriga räknas ' +
+      'till minst golvet nedan. 20 % är valt efter jämförelse med riktiga domar. Det är ingen ' +
+      'lagfäst formel, och resultatet är osäkrare vid fyra eller fler brott.';
 }
 
 function renderBrottLista({ viktade }) {
