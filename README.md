@@ -597,10 +597,15 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     granskning. Först därefter skickas den till Anthropic, som sparar den i 30 dagar.
     Ändras texten efter granskningen måste den granskas igen.
     Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
-  - Hela databasen skickas med varje fråga och cachas i fem minuter. Med 294 domar
-    kostar första frågan ungefär 4–5 kr och följdfrågor inom fem minuter under 1 kr. Efter en
-    längre paus kostar nästa fråga ungefär som den första. Uppskattningen före sändning följer
-    databasens storlek, och kostnaden visas efter varje svar. Priserna står i `PRIS` i `src/chatt.js`.
+  - Två modeller delar på arbetet (`src/urval.js`). Haiku läser hela databasen och väljer ut
+    ungefär 50 poster. Opus läser bara dem och skriver svaret. Domarna i `FASTA` följer alltid
+    med. Första frågan kostar ungefär 1,50 kr och följdfrågor inom fem minuter under 1 kr.
+    Byter en följdfråga ämne kan Opus be om en ny sökning, högst två per fråga.
+  - Haiku kan missa en dom. Kryssa i **Sök i hela databasen** för viktiga fall. Då läser Opus
+    allt, och första frågan kostar ungefär 5–6 kr.
+  - Kostnaden uppskattas före sändning och visas efter varje svar. Priserna står i `PRIS` i
+    `src/chatt.js`.
+  - Nämner frågan en NJA- eller RH-dom kontrollerar appen själv om den finns i databasen.
   - Domar i svaret som inte finns i databasen flaggas som möjligen påhittade.
   - Avböjer modellen en fråga tar en annan av Anthropics modeller över (`fallbacks`).
   - Samtalen ligger bara i serverns minne. Andra webbplatser kan inte anropa servern.

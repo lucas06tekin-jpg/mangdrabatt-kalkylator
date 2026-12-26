@@ -17,6 +17,10 @@ document.getElementById('dok-panel').insertAdjacentHTML('afterend', `
     <div id="ai-samtal" role="log" aria-label="Samtal"></div>
     <label for="ai-text" id="ai-etikett">Beskriv fallet</label>
     <textarea id="ai-text" rows="7"></textarea>
+    <div id="ai-hela-falt" class="ai-hela">
+      <label><input type="checkbox" id="ai-hela" aria-describedby="ai-hela-hint"> Sök i hela databasen</label>
+      <p id="ai-hela-hint" class="panel-note">Dyrare. Annars väljer en billigare AI först ut de domar som passar bäst, och kan då missa någon.</p>
+    </div>
     <p id="ai-status" class="panel-note" role="status"></p>
     <div class="dok-knappar">
       <button type="button" id="ai-skicka" class="btn-primary">Granska före sändning</button>
@@ -34,6 +38,8 @@ let samtalsId = null;
 let granskad = null; // den text som användaren har fått granska
 let skickat = ''; // det som skickats i samtalet, så att nya namn får nya nummer
 let upptagen = false;
+let priser = null; // uppskattad kostnad för den granskade texten, med och utan hela databasen
+let osakraNamn = [];
 
 const status = (text, arFel = false) => {
   el('ai-status').textContent = text;
@@ -48,6 +54,8 @@ function visaLage() {
   el('ai-skicka').disabled = upptagen;
   el('ai-ny').hidden = !el('ai-samtal').hasChildNodes();
   el('ai-filer').hidden = samtalsId !== null;
+  el('ai-hela-falt').hidden = samtalsId !== null;
+  el('ai-hela').disabled = upptagen;
   el('ai-etikett').textContent = samtalsId ? 'Ställ en följdfråga' : 'Beskriv fallet';
   el('ai-text').placeholder = samtalsId ? 'Till exempel: Vilken av domarna talar starkast emot oss?' : EXEMPEL;
   el('ai-text').rows = samtalsId && granskad === null ? 3 : 7;
@@ -60,17 +68,20 @@ async function anropa(vag, data) {
 }
 
 const kostnadText = (kronor) => (kronor < 1 ? 'under 1 kr' : `ca ${Math.round(kronor)} kr`);
+const visaGranskning = () => status(`Läs igenom texten och ta bort allt som kan peka ut någon.${osakraNamn.length > 0 ? ` Kan vara namn: ${osakraNamn.join(', ')}.` : ''} Uppskattad kostnad: ${kostnadText(el('ai-hela').checked ? priser.kronorHela : priser.kronor)}.`);
 
 // Anonymiserar texten och visar den. Följdfrågor där inget behövde ändras skickas direkt.
 async function granska() {
   const fore = el('ai-text').value;
-  const { text, osakra, kronor } = await (await anropa('api/anonymisera', { text: fore, tidigare: skickat, id: samtalsId })).json();
+  const { text, osakra, ...pris } = await (await anropa('api/anonymisera', { text: fore, tidigare: skickat, id: samtalsId })).json();
   const oandrad = text === fore && osakra.length === 0;
   el('ai-text').value = text;
   // Läses tillbaka ur rutan, eftersom webbläsaren kan ändra radbrytningar.
   granskad = el('ai-text').value;
   if (samtalsId && oandrad) return skicka();
-  status(`Läs igenom texten och ta bort allt som kan peka ut någon.${osakra.length > 0 ? ` Kan vara namn: ${osakra.join(', ')}.` : ''} Uppskattad kostnad: ${kostnadText(kronor)}.`);
+  priser = pris;
+  osakraNamn = osakra;
+  visaGranskning();
   el('ai-text').focus();
 }
 
@@ -86,19 +97,22 @@ async function skicka() {
   const text = granskad.trim();
   const fraga = laggTill('ai-fraga', text.length > 600
     ? `<details><summary>${esc(text.slice(0, 200))} …</summary><p>${esc(text)}</p></details>` : `<p>${esc(text)}</p>`);
-  const ruta = laggTill('ai-svar', '<p class="ai-vantar">AI:n läser fallet och databasen …</p>');
+  const ruta = laggTill('ai-svar', `<p class="ai-vantar">${samtalsId ? 'AI:n läser frågan' : el('ai-hela').checked ? 'AI:n läser fallet och databasen' : 'Väljer ut domar som passar fallet'} …</p>`);
   status('');
   let svar = '';
   let klar = null;
   let rader = '';
   try {
-    const strom = (await anropa('api/chatt', { id: samtalsId, text })).body.pipeThrough(new TextDecoderStream()).getReader();
+    const strom = (await anropa('api/chatt', { id: samtalsId, text, hela: el('ai-hela').checked })).body.pipeThrough(new TextDecoderStream()).getReader();
     for (let del = await strom.read(); !del.done; del = await strom.read()) {
       rader += del.value;
       const hela = rader.split('\n');
       rader = hela.pop();
       for (const rad of hela.filter(Boolean).map((r) => JSON.parse(r))) {
         if (rad.typ === 'fel') throw new Error(rad.text);
+        if (rad.typ === 'steg' && !svar.trim()) {
+          ruta.innerHTML = `<p class="ai-vantar">${rad.sokning ? 'Söker efter fler domar' : `AI:n läser ${rad.antal} utvalda domar och källor`} …</p>`;
+        }
         if (rad.typ === 'text') svar += rad.text;
         if (rad.typ === 'klar') klar = rad;
       }
@@ -116,8 +130,9 @@ async function skicka() {
   skickat += `${text}\n`;
   el('ai-text').value = '';
   if (klar.avklippt) laggTill('ai-varning', '<p>Svaret blev för långt och klipptes av. Be om fortsättningen.</p>');
+  if (klar.saknas.length > 0) laggTill('ai-varning', `<p><strong>Obs:</strong> ${esc(klar.saknas.join(', '))}, som du nämnde, finns inte i databasen. Läs domen själv.</p>`);
   if (klar.okanda.length > 0) laggTill('ai-varning', `<p><strong>Kontrollera:</strong> ${esc(klar.okanda.join(', '))} finns inte i databasen och kan vara påhittat.</p>`);
-  status(`Svaret kostade ca ${klar.kronor.toFixed(1).replace('.', ',')} kr.`);
+  status(`Svaret kostade ca ${klar.kronor.toFixed(1).replace('.', ',')} kr och bygger på ${klar.antal} av databasens ${klar.av} domar och källor.`);
 }
 
 async function korNar(gor) {
@@ -145,6 +160,7 @@ el('ai-text').addEventListener('input', () => {
   if (nastaSteg(el('ai-text').value, granskad) === 'granska-igen') status('Du har ändrat texten. Den måste granskas igen innan den kan skickas.');
   visaLage();
 });
+el('ai-hela').addEventListener('change', () => { if (nastaSteg(el('ai-text').value, granskad) === 'skicka') visaGranskning(); });
 el('ai-filer').addEventListener('click', () => {
   const filer = inlastaFiler();
   if (filer.length === 0) { status('Inga filer är inlästa. Lägg in dem i panel 4 först.', true); return; }

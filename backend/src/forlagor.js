@@ -72,7 +72,7 @@ const VANLIGA = new Set(`den det de detta denna dessa en ett han hon hen man jag
   kriminalvården migrationsverket försäkringskassan skatteverket januari februari mars april maj juni juli augusti september oktober
   november december måndag tisdag onsdag torsdag fredag lördag söndag stämningsansökan yttrande plädering överklagande svaromål
   grov grovt ringa försök medhjälp anstiftan förhör förhöret handlingarna utredningen ja nej ansökan stämning kammare kammaren
-  särskilt ärende ärendenummer kammaråklagare chefsåklagare målsägandebiträde brb rb hd hovrätt tingsrätt domstol sakframställning omständigheter staten statens justitiekanslern
+  särskilt ärende ärendenummer kammaråklagare chefsåklagare målsägandebiträde nja rh brb rb hd hovrätt tingsrätt domstol sakframställning omständigheter staten statens justitiekanslern
   personalia personbevis hörd hörs
   hur vad varför vem vilka vilken vilket var finns kan ska skulle borde är har hade gäller erkänner förnekar ge visa jämför
   förklara skriv hitta tidigare ostraffad åtalad hans hennes hens nu tack rånet stölden`.split(/\s+/)

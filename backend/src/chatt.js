@@ -1,23 +1,30 @@
-// AI-chatten: skickar en anonymiserad beskrivning av ett fall tillsammans med hela databasen
-// till Claude och strömmar tillbaka svaret. Finns bara i den lokala servern, aldrig på den
+// AI-chatten: skickar en anonymiserad beskrivning av ett fall tillsammans med de poster ur
+// databasen som passar bäst (urval.js) till Claude och strömmar tillbaka svaret. Finns bara i den lokala servern, aldrig på den
 // publika sajten: där skulle vem som helst kunna ställa frågor på ägarens bekostnad.
 
 import Anthropic, { AnthropicError, APIConnectionError, APIError, AuthenticationError, CredentialsError, PermissionDeniedError, RateLimitError } from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
-import fs from "node:fs";
+
+import { FASTA, lasDatabas, namndaDomar, tolkaUrval, URVALSMODELL } from "./urval.js";
 
 export const MODELL = "claude-opus-5-6";
 export const MAX_TECKEN = 300_000;
 const MAX_SAMTAL = 20;
 
-// Dollar per miljon tokens för MODELL (december 2026) och en ungefärlig växelkurs.
-const PRIS = { input: 4, cacheSkriv: 5, cacheLas: 0.2, output: 20 };
+// Dollar per miljon tokens (december 2026) och en ungefärlig växelkurs.
+const PRIS = {
+  [MODELL]: { input: 4, cacheSkriv: 5, cacheLas: 0.2, output: 20 },
+  [URVALSMODELL]: { input: 0.1, cacheSkriv: 0.125, cacheLas: 0.01, output: 0.5 },
+};
+// Urvalsmodellen är fem gånger dyrare när frågan är längre än så här.
+const LANG_FRAGA_TOKENS = 100_000;
 const KRONOR_PER_DOLLAR = 10;
-// Till uppskattningen före sändning. Hellre lite för högt än för lågt.
-const TECKEN_PER_TOKEN = 2.5;
+// Till uppskattningen före sändning. Uppmätt på databasen med båda modellerna: 2,05.
+const TECKEN_PER_TOKEN = 2;
+const URVAL_TECKEN = 30_000; // ett vanligt urval, cirka 55 poster
 const CACHETID_MS = 5 * 60 * 1000;
 
-const INSTRUKTION = `Du hjälper en svensk brottmålsadvokat att hitta relevanta avgöranden. Du får en anonymiserad beskrivning av ett fall och svarar utifrån databasen nedan, som innehåller sammanfattningar av domar och förklarande källor.
+const INSTRUKTION = `Du hjälper en svensk brottmålsadvokat att hitta relevanta avgöranden. Du får en anonymiserad beskrivning av ett fall och svarar utifrån posterna nedan, som innehåller sammanfattningar av domar och förklarande källor.
 
 Så arbetar du:
 - Använd bara avgöranden och källor som finns i databasen. Nämn inga andra domar, inte ens om du känner till dem. Saknas något relevant säger du det rakt ut.
@@ -36,20 +43,6 @@ De uppgifter som saknas och som skulle påverka bedömningen mest.
 
 Följdfrågor besvarar du direkt, utan den uppdelningen. Skriv enkel och rak svenska. Formatera bara med ##-rubriker, punktlistor med - och **fetstil**.`;
 
-const lasJson = (namn) => JSON.parse(fs.readFileSync(new URL(`../../docs/data/${namn}`, import.meta.url), "utf8"));
-
-export function lasDatabas() {
-  const domar = lasJson("referensdomar.json").referensdomar;
-  const kallor = lasJson("forklarande-kallor.json").forklarande_kallor;
-  const text = [
-    "# Domar",
-    ...domar.map((d) => `[[${d.id}]] ${d.domstol}\nBrott: ${d.brottstyper.join(", ")}\n${d.brott_sammanfattning}\nUtfall: ${d.straffvarde_text ?? "ej angivet"}`),
-    "# Förklarande källor",
-    ...kallor.map((k) => `[[${k.id}]] ${k.titel} (${k.kalla})\n${k.sammanfattning}`),
-  ].join("\n\n");
-  return { text, idn: new Set([...domar, ...kallor].map((r) => r.id)) };
-}
-
 // Hänvisningar i svaret som inte finns i databasen. De kan vara påhittade.
 export function okandaHanvisningar(svar, { text, idn }) {
   const MONSTER = /(?:NJA|RH) \d{4}(?: s\. ?\d+|:\d+)/g;
@@ -63,22 +56,24 @@ export function okandaHanvisningar(svar, { text, idn }) {
   return [...new Set(okanda)];
 }
 
-export function kostnadKronor(u) {
-  const dollar = (u.input_tokens * PRIS.input + (u.cache_creation_input_tokens ?? 0) * PRIS.cacheSkriv
-    + (u.cache_read_input_tokens ?? 0) * PRIS.cacheLas + u.output_tokens * PRIS.output) / 1e6;
-  return dollar * KRONOR_PER_DOLLAR;
+export function kostnadKronor(u, modell = MODELL) {
+  const pris = PRIS[modell];
+  const fraga = u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+  const dollar = (u.input_tokens * pris.input + (u.cache_creation_input_tokens ?? 0) * pris.cacheSkriv
+    + (u.cache_read_input_tokens ?? 0) * pris.cacheLas + u.output_tokens * pris.output) / 1e6;
+  return dollar * KRONOR_PER_DOLLAR * (modell === URVALSMODELL && fraga > LANG_FRAGA_TOKENS ? 5 : 1);
 }
 
-// Uppskattar vad nästa fråga kostar. databas, historik och fraga anges i tecken. varm: databasen
+// Uppskattar vad ett anrop kostar. underlag, historik och fraga anges i tecken. varm: underlaget
 // ligger kvar i Anthropics cache sedan en fråga de senaste fem minuterna.
-export function uppskattaKronor({ databas, historik = 0, fraga, varm }) {
+export function uppskattaKronor({ underlag, historik = 0, fraga, varm, modell = MODELL, svar = historik > 0 ? 2000 : 4000 }) {
   const tokens = (tecken) => tecken / TECKEN_PER_TOKEN;
   return kostnadKronor({
     input_tokens: 0,
-    cache_read_input_tokens: varm ? tokens(databas + historik) : 0,
-    cache_creation_input_tokens: tokens(varm ? fraga : databas + historik + fraga),
-    output_tokens: historik > 0 ? 2000 : 4000,
-  });
+    cache_read_input_tokens: varm ? tokens(underlag + historik) : 0,
+    cache_creation_input_tokens: tokens(varm ? fraga : underlag + historik + fraga),
+    output_tokens: svar,
+  }, modell);
 }
 
 // Efter ett byte till reservmodellen får den första modellens tankeblock inte skickas tillbaka.
@@ -98,65 +93,158 @@ function felmeddelande(e) {
   return "Något gick fel i den lokala servern.";
 }
 
+const SOKVERKTYG = {
+  name: "sok_databasen",
+  description: "Söker i hela databasen och lämnar de poster som passar bäst och inte redan finns i underlaget. Använd det bara när frågan gäller något som underlaget inte täcker, till exempel när en följdfråga byter ämne. Varje sökning kostar pengar och tid, så sök högst två gånger per fråga.",
+  input_schema: {
+    type: "object",
+    properties: { beskrivning: { type: "string", description: "Vad som söks, i en till tre meningar som går att förstå utan samtalet." } },
+    required: ["beskrivning"],
+  },
+};
+const MAX_SOKNINGAR = 2;
+
+class Avbrott extends Error {}
+const textUr = (innehall) => innehall.filter((b) => b.type === "text").map((b) => b.text).join("");
+const langd = (m) => (typeof m.content === "string" ? m.content.length
+  : m.content.reduce((summa, b) => summa + (b.text ?? (typeof b.content === "string" ? b.content : "")).length, 0));
+
 // skapaKlient byts ut i testerna. Utan argument hittar SDK:n själv nyckel eller inloggning.
 export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
   const databas = lasDatabas();
   // Samtalen ligger bara i minnet och försvinner när servern stängs.
   const samtal = new Map();
   let klient;
-  let senasteFraga = -Infinity;
+  // senast: när texten senast skickades, alltså om den kan ligga kvar i cachen.
+  const urvalsval = { system: databas.urvalsprompt, senast: -Infinity };
+  const allt = { system: `${INSTRUKTION}\n\n${databas.poster.map((p) => p.text).join("\n\n")}`, senast: -Infinity, idn: databas.idn };
+  const varm = (underlag) => Date.now() - underlag.senast < CACHETID_MS;
 
-  // Anropar skicka({ typ: "text" | "klar" | "fel", ... }) allt eftersom svaret kommer.
-  async function fraga({ id, text, skicka, signal }) {
-    const historik = samtal.get(id) ?? [];
+  async function valjPoster(text, signal, kostnad) {
+    const start = Date.now();
+    const svar = await klient.messages.stream({
+      model: URVALSMODELL,
+      max_tokens: 12000,
+      output_config: { effort: "medium" },
+      system: [{ type: "text", text: urvalsval.system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: text }],
+    }, { signal }).finalMessage();
+    urvalsval.senast = start;
+    kostnad.push(kostnadKronor(svar.usage, URVALSMODELL));
+    return tolkaUrval(textUr(svar.content), databas);
+  }
+
+  async function skapaUnderlag(text, hittade, signal, kostnad) {
+    const valda = await valjPoster(text, signal, kostnad);
+    // Tyst reserv till hela databasen skulle ge en mycket dyrare fråga än den som visades.
+    if (valda.length === 0) throw new Avbrott("Det gick inte att välja ut domar. Försök igen, eller kryssa i Sök i hela databasen.");
+    const idn = new Set([...valda, ...FASTA, ...hittade]);
+    const poster = databas.poster.filter((p) => idn.has(p.id));
+    return {
+      idn, senast: -Infinity,
+      system: `${INSTRUKTION}\n\nPosterna nedan är ett urval på ${poster.length} av ${databas.poster.length} i databasen, valt för fallet. Saknas något i dem skriver du att det inte finns i urvalet. Skriv att något saknas i databasen bara när appen har meddelat det.\n\n${poster.map((p) => p.text).join("\n\n")}`,
+    };
+  }
+
+  async function sok(beskrivning, idn, signal, kostnad) {
+    const nya = (await valjPoster(`Välj högst 15 poster för den här sökningen:\n${beskrivning}`, signal, kostnad)).filter((id) => !idn.has(id)).slice(0, 15);
+    nya.forEach((id) => idn.add(id));
+    return databas.poster.filter((p) => nya.includes(p.id)).map((p) => p.text).join("\n\n") || "Inga fler poster hittades.";
+  }
+
+  // Det appen vet om domar som användaren nämner i frågan.
+  function appensNotis({ hittade, saknas }, idn) {
+    const nya = databas.poster.filter((p) => hittade.includes(p.id) && !idn.has(p.id));
+    nya.forEach((p) => idn.add(p.id));
+    return [
+      saknas.length > 0 && `[Appen har kontrollerat: ${saknas.join(", ")} finns inte i databasen.]`,
+      nya.length > 0 && `[Ur databasen, eftersom de nämns i frågan:]\n\n${nya.map((p) => p.text).join("\n\n")}`,
+    ].filter(Boolean).join("\n\n");
+  }
+
+  // Anropar skicka({ typ: "steg" | "text" | "klar" | "fel", ... }) allt eftersom svaret kommer.
+  // hela: läs hela databasen i stället för ett urval. Gäller samtalets första fråga.
+  async function fraga({ id, text, hela = false, skicka, signal }) {
     if (id && !samtal.has(id)) {
       skicka({ typ: "fel", text: "Samtalet finns inte kvar, troligen för att servern har startats om. Börja om med Nytt fall." });
       return;
     }
-    const meddelanden = [...historik, { role: "user", content: text }];
-    const start = Date.now();
+    const kostnad = [];
     try {
       klient ??= skapaKlient();
-      const strom = klient.beta.messages.stream({
-        model: MODELL,
-        max_tokens: 16000,
-        output_config: { effort: "medium" },
-        // Avböjer modellen frågan, vilket kan hända med grova brott, tar en annan modell över.
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        // Databasen är lika i varje fråga och blir därför billig att skicka igen.
-        system: [{ type: "text", text: `${INSTRUKTION}\n\n${databas.text}`, cache_control: { type: "ephemeral" } }],
-        cache_control: { type: "ephemeral" },
-        messages: meddelanden,
-      }, { signal });
-      strom.on("text", (del) => skicka({ typ: "text", text: del }));
-      const svar = await strom.finalMessage();
-      senasteFraga = start;
-      if (svar.stop_reason === "refusal") {
-        skicka({ typ: "fel", text: "AI:n avböjde att svara på frågan. Prova att formulera om den." });
-        return;
+      const namnda = namndaDomar(text, databas);
+      const underlag = samtal.get(id)?.underlag ?? (hela ? allt : await skapaUnderlag(text, namnda.hittade, signal, kostnad));
+      const idn = new Set(samtal.get(id)?.idn ?? underlag.idn);
+      if (underlag !== allt) skicka({ typ: "steg", antal: idn.size });
+      const notis = appensNotis(namnda, idn);
+      const meddelanden = [...(samtal.get(id)?.meddelanden ?? []),
+        { role: "user", content: notis ? [{ type: "text", text }, { type: "text", text: notis }] : text }];
+
+      let helText = "";
+      let svar;
+      for (let sokningar = 0; ;) {
+        const start = Date.now();
+        const strom = klient.beta.messages.stream({
+          model: MODELL,
+          max_tokens: 16000,
+          output_config: { effort: "medium" },
+          // Avböjer modellen frågan, vilket kan hända med grova brott, tar en annan modell över.
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          ...(underlag !== allt && { tools: [SOKVERKTYG] }),
+          // Underlaget är lika i hela samtalet och blir därför billigt att skicka igen.
+          system: [{ type: "text", text: underlag.system, cache_control: { type: "ephemeral" } }],
+          cache_control: { type: "ephemeral" },
+          messages: meddelanden,
+        }, { signal });
+        strom.on("text", (del) => skicka({ typ: "text", text: del }));
+        svar = await strom.finalMessage();
+        underlag.senast = start;
+        kostnad.push(kostnadKronor(svar.usage));
+        if (svar.stop_reason === "refusal") throw new Avbrott("AI:n avböjde att svara på frågan. Prova att formulera om den.");
+        helText += textUr(svar.content);
+        const klart = svar.stop_reason !== "tool_use";
+        // En avklippt sökning får inte ligga kvar utan svar i historiken.
+        meddelanden.push({ role: "assistant", content: tillHistorik(svar.content).filter((b) => !klart || b.type !== "tool_use") });
+        if (klart) break;
+        if (sokningar > MAX_SOKNINGAR) throw new Avbrott("AI:n fastnade i sökningar. Försök igen.");
+        if (textUr(svar.content)) { helText += "\n\n"; skicka({ typ: "text", text: "\n\n" }); }
+        const resultat = [];
+        for (const b of svar.content.filter((x) => x.type === "tool_use")) {
+          const beskrivning = b.input?.beskrivning;
+          const fel = typeof beskrivning !== "string" || !beskrivning.trim() ? "Beskrivning saknas."
+            : sokningar >= MAX_SOKNINGAR ? "Inga fler sökningar för den här frågan. Svara utifrån det du har." : null;
+          sokningar += 1;
+          if (!fel) skicka({ typ: "steg", sokning: true });
+          resultat.push({ type: "tool_result", tool_use_id: b.id, content: fel ?? await sok(beskrivning, idn, signal, kostnad), ...(fel && { is_error: true }) });
+        }
+        meddelanden.push({ role: "user", content: resultat });
       }
+
       const nyttId = id ?? randomUUID();
-      samtal.set(nyttId, [...meddelanden, { role: "assistant", content: tillHistorik(svar.content) }]);
+      samtal.set(nyttId, { underlag, idn, meddelanden });
       if (samtal.size > MAX_SAMTAL) samtal.delete(samtal.keys().next().value);
-      const helText = svar.content.filter((b) => b.type === "text").map((b) => b.text).join("");
       skicka({
-        typ: "klar", id: nyttId, kronor: kostnadKronor(svar.usage),
-        okanda: okandaHanvisningar(helText, databas), avklippt: svar.stop_reason === "max_tokens",
+        typ: "klar", id: nyttId, kronor: kostnad.reduce((a, b) => a + b, 0),
+        antal: idn.size, av: databas.poster.length, saknas: namnda.saknas,
+        okanda: okandaHanvisningar(helText, databas).filter((namn) => !namnda.saknas.includes(namn)), avklippt: svar.stop_reason === "max_tokens",
       });
     } catch (e) {
       if (signal?.aborted) return;
+      if (e instanceof Avbrott) return void skicka({ typ: "fel", text: e.message });
       if (!(e instanceof AnthropicError)) console.error(e);
       skicka({ typ: "fel", text: felmeddelande(e) });
     }
   }
 
+  // kronor för ett urval och kronorHela för hela databasen. I ett påbörjat samtal är de lika.
   function uppskatta({ id, text }) {
-    const historik = (samtal.get(id) ?? []).flatMap((m) => (typeof m.content === "string" ? [m.content] : m.content.map((b) => b.text ?? "")));
-    return uppskattaKronor({
-      databas: INSTRUKTION.length + databas.text.length, historik: historik.join("").length, fraga: text.length,
-      varm: Date.now() - senasteFraga < CACHETID_MS,
-    });
+    const pagaende = samtal.get(id);
+    const historik = (pagaende?.meddelanden ?? []).reduce((summa, m) => summa + langd(m), 0);
+    const svara = (underlag) => uppskattaKronor({ underlag: underlag.system.length, historik, fraga: text.length, varm: varm(underlag) });
+    if (pagaende) return { kronor: svara(pagaende.underlag), kronorHela: svara(pagaende.underlag) };
+    const valja = uppskattaKronor({ underlag: urvalsval.system.length, fraga: text.length, varm: varm(urvalsval), modell: URVALSMODELL });
+    return { kronor: valja + uppskattaKronor({ underlag: URVAL_TECKEN, fraga: text.length, varm: false }), kronorHela: svara(allt) };
   }
 
   return { fraga, uppskatta, glom: (id) => samtal.delete(id) };

@@ -37,16 +37,16 @@ export function skapaApp(val) {
     if (typeof req.body?.text !== "string") return res.status(400).json({ fel: "Text saknas." });
     const tidigare = typeof req.body.tidigare === "string" ? req.body.tidigare : "";
     const svar = anonymisera(req.body.text.replace(/\r\n?/g, "\n"), [], tidigare);
-    res.json({ ...svar, kronor: chatt.uppskatta({ id: req.body.id, text: svar.text }) });
+    res.json({ ...svar, ...chatt.uppskatta({ id: req.body.id, text: svar.text }) });
   });
   app.post("/api/chatt", async (req, res) => {
-    const { id, text } = req.body ?? {};
+    const { id, text, hela } = req.body ?? {};
     if (typeof text !== "string" || !text.trim() || (id != null && typeof id !== "string")) return res.status(400).json({ fel: "Text saknas." });
     if (text.length > MAX_TECKEN) return res.status(413).json({ fel: "Texten är för lång." });
     const avbryt = new AbortController();
     res.on("close", () => avbryt.abort());
     res.type("application/x-ndjson").set("Cache-Control", "no-store");
-    await chatt.fraga({ id: id ?? undefined, text, signal: avbryt.signal, skicka: (rad) => res.write(`${JSON.stringify(rad)}\n`) });
+    await chatt.fraga({ id: id ?? undefined, text, hela: hela === true, signal: avbryt.signal, skicka: (rad) => res.write(`${JSON.stringify(rad)}\n`) });
     res.end();
   });
   app.delete("/api/chatt/:id", (req, res) => {
