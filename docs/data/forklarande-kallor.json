@@ -984,6 +984,126 @@
       "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
       "tillganglig": 1,
       "auto_uppdateras": 0
+    },
+    {
+      "id": "nja-2004s176",
+      "kalla": "Högsta domstolen",
+      "titel": "Likgiltighetsuppsåt (NJA 2004 s. 176)",
+      "kalla_url": "https://lagen.nu/dom/nja/2004s176",
+      "sammanfattning": "HD förklarar uppsåtets nedre gräns. Gärningsmannen ska ha insett risken och dessutom varit likgiltig inför att följden inträffar. Att bara ta en risk räcker inte, och den som litar på att det går bra har inte uppsåt. Mycket hög insedd sannolikhet räcker normalt som bevis.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-1999s561",
+      "kalla": "Högsta domstolen",
+      "titel": "Mened och samhällstjänst (NJA 1999 s. 561)",
+      "kalla_url": "https://lagen.nu/dom/nja/1999s561",
+      "sammanfattning": "Mened ger normalt fängelse på grund av brottets art, men hur starkt det väger beror på omständigheterna. En 16-åring som ljugit av rädsla fick villkorlig dom med samhällstjänst. Den 20-årige anstiftaren fick skyddstillsyn med samhällstjänst. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2015s1024",
+      "kalla": "Högsta domstolen",
+      "titel": "\"28:3-fängelset\" (NJA 2015 s. 1024)",
+      "kalla_url": "https://lagen.nu/dom/nja/2015s1024",
+      "sammanfattning": "En 18-åring fick skyddstillsyn med 3 månaders fängelse i stället för 1 års fängelse. HD: kombinationen är främst till för unga och kan användas när alternativet är fängelse i ungefär 1 år till 1 år 6 månader. Straffet efter avdrag för ungdom avgör om fängelse är utgångspunkten.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-1994s143",
+      "kalla": "Högsta domstolen",
+      "titel": "Småbrott före en lång dom (NJA 1994 s. 143)",
+      "kalla_url": "https://lagen.nu/dom/nja/1994s143",
+      "sammanfattning": "En man dömd till 4 års fängelse åtalades för snatteri, olovligt brukande och grovt rattfylleri från tiden före domen. HD: brotten saknade nämnvärd betydelse vid sidan av den tidigare domen, som fick gälla även dem. OBS: äldre dom. 34 kap. brottsbalken har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2012s1038",
+      "kalla": "Högsta domstolen",
+      "titel": "Avdrag för långsam handläggning (NJA 2012 s. 1038)",
+      "kalla_url": "https://lagen.nu/dom/nja/2012s1038",
+      "sammanfattning": "HD: ett års dröjsmål hos polis, åklagare eller domstol motsvarar ungefär en månads fängelse, ofta mer vid allvarliga brott. Avdraget ska redovisas öppet och hållas isär från lindring för att brottet är gammalt. En smugglare med straffvärdet 10 månader fick först 7 och sedan 4 månader.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2016s95",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Förarprovet\" (NJA 2016 s. 95)",
+      "kalla_url": "https://lagen.nu/dom/nja/2016s95",
+      "sammanfattning": "En man gjorde körprov åt en annan med dennes legitimation. HD: om ett brott är grovt avgörs främst av de yttre omständigheterna, men även syftet kan väga tungt. Missbruket av urkund var grovt med straffvärde 4 månader. Med två andra brott blev det sammanlagt 6 månader: villkorlig dom och dagsböter.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2000s195",
+      "kalla": "Högsta domstolen",
+      "titel": "Artbrott med sex månaders straffvärde (NJA 2000 s. 195)",
+      "kalla_url": "https://lagen.nu/dom/nja/2000s195",
+      "sammanfattning": "Grovt bokföringsbrott med straffvärde 6 månader. HD: vid artbrott på den nivån krävs alldeles särskilda skäl för villkorlig dom med samhällstjänst. Fängelsestraffet stod fast. En domare var skiljaktig. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2016s553",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Pistolen på Tellusgatan\" (NJA 2016 s. 553)",
+      "kalla_url": "https://lagen.nu/dom/nja/2016s553",
+      "sammanfattning": "En drogpåverkad man bar en laddad pistol på allmän plats. Straffvärdet var 1 år 2 månader, och det ringa narkotikabrottet höjde det inte nämnvärt. HD drog av 4 månader för den skyddstillsyn han hunnit genomföra: fängelse 10 månader. OBS: straffen för vapenbrott har skärpts sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2016s859",
+      "kalla": "Högsta domstolen",
+      "titel": "\"Flyttkartongen\" (NJA 2016 s. 859)",
+      "kalla_url": "https://lagen.nu/dom/nja/2016s859",
+      "sammanfattning": "En man transporterade 133 000 enheter dopningsmedel mot 5 000 kr. HD: mängden är bara en faktor, och dopningsbrott bedöms mildare än narkotikabrott. Brottet var grovt med straffvärde 8 månader. Påföljden blev skyddstillsyn med 1 månads fängelse.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
+    },
+    {
+      "id": "nja-2001s464",
+      "kalla": "Högsta domstolen",
+      "titel": "Vapensmuggling: ett eller två brott (NJA 2001 s. 464)",
+      "kalla_url": "https://lagen.nu/dom/nja/2001s464",
+      "sammanfattning": "En man tog in en laddad pistol genom tullens gröna filter. HD: innehavet ingår i smugglingen och ger inget eget vapenbrott, men gör smugglingen grov. Brottet är fullbordat redan när man går in i det gröna filtret. Fängelse 6 månader. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [],
+      "granskningsdjup": "fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1,
+      "auto_uppdateras": 1
     }
   ]
 }

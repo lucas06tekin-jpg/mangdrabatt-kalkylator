@@ -903,7 +903,7 @@ async function laddaForklaringar() {
     const antalPrincip = rader.filter(arPrincipdom).length;
     document.getElementById('principdomar-details').hidden = antalPrincip === 0;
     document.getElementById('principdomar-summary').textContent =
-      `Så räknar HD mängdrabatt: ${antalPrincip} vägledande domar`;
+      `HD om mängdrabatt, påföljd och uppsåt: ${antalPrincip} vägledande domar`;
     for (const f of rader) {
       const div = document.createElement('div');
       div.className = 'forklaring-item';

@@ -4596,7 +4596,638 @@
       "verifieringsstatus": "manuell_fulltext",
       "senast_kontrollerad": "2026-12-23T20:20:02.316Z",
       "tillganglig": 1
+    },
+    {
+      "id": "NJA 2000 s. 314",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2000s314",
+      "domstol": "Högsta domstolen (mål B 3231-99, 2000-06-22)",
+      "brott_sammanfattning": "\"SOCIALKONTORSFALLET\" - en 20-åring höll en chef instängd i två timmar med en startpistol och hotade flera anställda. HD: hade ungdomen gett under ett års fängelse finns ingen presumtion för fängelse, trots att straffvärdet är ett år.",
+      "straffvarde_text": "Straffvärde 1 år, tänkt fängelse 8 månader. Skyddstillsyn med samhällstjänst. Två domare var skiljaktiga. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_olaga_hot",
+        "olaga_hot"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1994 s. 153",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1994s153",
+      "domstol": "Högsta domstolen (mål B 5053-93, 1994-03-25)",
+      "brott_sammanfattning": "GATURÅN - tre unga män, 18-19 år, sparkade och slog en man och tog hans klocka. HD: sådana rån bör normalt ge minst skyddstillsyn med ett kort fängelse. Samhällstjänst räcker inte ensam.",
+      "straffvarde_text": "Skyddstillsyn med samhällstjänst fick ändå stå kvar, eftersom de redan hade hunnit göra en del av den. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "ran"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2000 s. 17",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2000s17",
+      "domstol": "Högsta domstolen (mål B 1330-99 m.fl., 2000-01-05)",
+      "brott_sammanfattning": "MISSHANDEL AV FLICKVÄN - måttliga skador. HD: misshandel leder ofta till fängelse, och utrymmet för samhällstjänst är mindre vid våld mot närstående, men det finns. Målet gällde också grovt rattfylleri.",
+      "straffvarde_text": "Villkorlig dom med 50 timmars samhällstjänst i stället för 1 månads fängelse. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1999 s. 269",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1999s269",
+      "domstol": "Högsta domstolen (mål B 5297-98, 1999-05-18)",
+      "brott_sammanfattning": "ÖLGLASET - en 19-åring kastade ett ölglas i ansiktet på en annan gäst, som fick ett fyra centimeter långt sår. HD: utgångspunkten är fängelse, men åldern och omständigheterna gav utrymme för samhällstjänst.",
+      "straffvarde_text": "Villkorlig dom med 60 timmars samhällstjänst i stället för 2 månaders fängelse. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1990 s. 84",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1990s84",
+      "domstol": "Högsta domstolen (mål B 673-89, B 431-89, 1990-03-07)",
+      "brott_sammanfattning": "TVÅ MISSHANDELSFALL - HD: misshandel av normalgraden leder oftast till fängelse, men omständigheterna vid brottet och personens situation kan ge villkorlig dom. I det ena fallet gällde det flera knytnävsslag.",
+      "straffvarde_text": "Villkorlig dom i båda, med 100 respektive 120 dagsböter. Två domare ville döma till 1 månads fängelse i det andra fallet. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1988 s. 413",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1988s413",
+      "domstol": "Högsta domstolen (mål B 667-88, 1988-08-17)",
+      "brott_sammanfattning": "VÅRD I STÄLLET FÖR FÄNGELSE - en kvinna med långvarigt missbruk dömdes för grovt narkotikabrott (375 gram amfetamin), tre stölder, häleri och andra brott. HD: kontraktsvård kan ersätta även ett tvåårigt fängelse om vårdplanen är krävande nog.",
+      "straffvarde_text": "Skyddstillsyn med kontraktsvård. Alternativet var fängelse 2 år. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "stold",
+        "haleri"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2014 s. 245",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2014s245",
+      "domstol": "Högsta domstolen (mål B 4080-13, 2014-04-07)",
+      "brott_sammanfattning": "STRAFFET VAR REDAN AVTJÄNAT - en man dömd för häleri, narkotikabrott och vapenbrott hade av misstag avtjänat ett fängelsestraff innan domen var slutlig. HD: ingen ny påföljd ska läggas på när resultatet annars blir uppenbart oskäligt.",
+      "straffvarde_text": "Påföljdseftergift.",
+      "brottstyper": [
+        "haleri",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2001 s. 500",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2001s500",
+      "domstol": "Högsta domstolen (mål B 1299-01, 2001-06-28)",
+      "brott_sammanfattning": "UTVISNING OCH STRAFF - en utländsk man tog in 1,46 kg amfetamin. HD: utvisning och spärr i hela Schengen sänker inte straffet för den som saknar anknytning hit och till de andra länderna.",
+      "straffvarde_text": "Fängelse 5 år och återreseförbud i 10 år. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1990 s. 210",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1990s210",
+      "domstol": "Högsta domstolen (mål B 717-89, 1990-04-11)",
+      "brott_sammanfattning": "KNIV MOT FÖRFÖLJARE - en man jagades och slogs av en grupp och skar en av dem med en kniv. HD: åklagaren måste motbevisa ett påstått nödvärn så att det framstår som obefogat. Våldet var för stort, men mannen kunde svårligen besinna sig.",
+      "straffvarde_text": "Frikänd från grov misshandel (nödvärnsexcess).",
+      "brottstyper": [
+        "grov_misshandel",
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1994 s. 48",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1994s48",
+      "domstol": "Högsta domstolen (mål B 1641-93, 1994-02-16)",
+      "brott_sammanfattning": "BILÄGAREN OCH TJUVEN - en man tacklade en biltjuv med en dykarkniv i handen och skadade honom, och höll sedan kniven mot hans hals. HD: den som tar tillbaka stulet gods på bar gärning har nödvärnsrätt, men kniven var för mycket.",
+      "straffvarde_text": "Frikänd för skadan (nödvärnsexcess). Dömd för olaga hot: 30 dagsböter. Två domare var skiljaktiga.",
+      "brottstyper": [
+        "olaga_hot",
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2005 s. 732",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2005s732",
+      "domstol": "Högsta domstolen (mål B 1598-04, 2005-11-11)",
+      "brott_sammanfattning": "KNUFFEN - en person knuffade undan en annan, som föll och skadades. HD: likgiltighetsuppsåt kräver att man är medveten om risken. Det räcker inte att man borde ha förstått den.",
+      "straffvarde_text": "Frikänd från misshandel. Ofredande och vållande till kroppsskada: 60 dagsböter.",
+      "brottstyper": [
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2003 s. 229",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2003s229",
+      "domstol": "Högsta domstolen (mål B 4597-01, 2003-06-06)",
+      "brott_sammanfattning": "SPARKAR MOT LIGGANDE - två män slog och sparkade en man utan anledning, även när han låg ner. HD: misshandeln var grov trots begränsade skador, eftersom de var två mot en som inte kunde värja sig.",
+      "straffvarde_text": "Fängelse 1 år respektive 1 år 7 månader (även andra brott). Tre domare mot två. OBS: äldre dom. Straffskalan för grov misshandel har skärpts sedan dess.",
+      "brottstyper": [
+        "grov_misshandel",
+        "misshandel"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2000 s. 612",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2000s612",
+      "domstol": "Högsta domstolen (mål B 2976-00, 2000-11-28)",
+      "brott_sammanfattning": "VÅLD MOT LITET BARN - ett kraftigt slag gav en fyraåring en livshotande bukskada. HD: offrets utsatthet och det missbrukade förtroendet är försvårande, men den övre delen av skalan är till för undantagsfall.",
+      "straffvarde_text": "Grov misshandel: fängelse 3 år. OBS: äldre dom. Straffskalan för grov misshandel har skärpts sedan dess.",
+      "brottstyper": [
+        "grov_misshandel",
+        "synnerligen_grov_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2001 s. 627",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2001s627",
+      "domstol": "Högsta domstolen (mål B 3016-00, 2001-10-18)",
+      "brott_sammanfattning": "BOMBHOTEN - tre ungdomar låg bakom falska larm och ett hot om bomber. HD: olaga hot är grovt bara om det skiljer sig klart från vanliga fall, till exempel genom upprepade allvarliga hot eller ett särskilt skyddslöst offer.",
+      "straffvarde_text": "Brotten bedömdes som normalgrad, inte grova. Påföljderna ändrades inte. Två domare var skiljaktiga. OBS: äldre dom. Reglerna om grovt olaga hot har ändrats sedan dess.",
+      "brottstyper": [
+        "olaga_hot",
+        "grovt_olaga_hot"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2013 s. 397",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2013s397",
+      "domstol": "Högsta domstolen (mål B 5689-12, 2013-05-28)",
+      "brott_sammanfattning": "\"VADET\" I SKOLAN - elever tejpade fast och duschade en klasskamrat som sa att han gick med på det. HD: ett ja som lämnas under press är inget giltigt samtycke. Hela händelsen blev ett enda brott, ofredande, och den lindriga smärtan vägdes in.",
+      "straffvarde_text": "Straffvärde 3 månader. Ungdomstjänst 30-40 timmar eller ungdomsvård. En elev som inte visste om pressen frikändes.",
+      "brottstyper": [
+        "misshandel",
+        "ringa_misshandel"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2021 s. 687",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2021s687",
+      "domstol": "Högsta domstolen (mål B 5960-20, 2021-09-10)",
+      "brott_sammanfattning": "OBOTLIGT SJUK - en man med livshotande cancer dömdes för 4,4 kg cannabis. HD: dålig hälsa sänker straffet om fängelset skulle drabba honom oskäligt hårt. Vid korta straff bör avdraget normalt vara någon månad, vid långa kan det bli större.",
+      "straffvarde_text": "Straffvärde 1 år 8 månader. Fängelse 1 år.",
+      "brottstyper": [
+        "narkotikabrott",
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2004 s. 354",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2004s354",
+      "domstol": "Högsta domstolen (mål B 1699-03, 2004-06-08)",
+      "brott_sammanfattning": "FÖRVARADE ÅT EN KAMRAT - en man förvarade tillfälligt 788 ecstasytabletter. HD: mängden får inte ensam avgöra om narkotikabrottet är grovt. Rollen, vinstsyftet och organisationen ska också vägas in. Brottet var ändå grovt.",
+      "straffvarde_text": "Samlat straffvärde med häleri och ringa narkotikabrott: fängelse 2 år 6 månader (hovrätten 4 år 6 månader). OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "haleri",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1998 s. 512",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1998s512",
+      "domstol": "Högsta domstolen (mål B 2521-98, 1998-09-08)",
+      "brott_sammanfattning": "HEMODLINGEN - en man odlade 3,5 kg cannabis i sitt hus. HD: marijuana bedöms i princip som hasch. Halten THC spelar bara roll om den är särskilt hög eller låg, och växtdelar som inte går att använda räknas inte.",
+      "straffvarde_text": "Grovt narkotikabrott och vapenbrott: fängelse 2 år 3 månader. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1997 s. 193",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1997s193",
+      "domstol": "Högsta domstolen (mål B 4379-96, 1997-03-26)",
+      "brott_sammanfattning": "TRE DOSER HEROIN - innehav av 0,17 gram för eget bruk. HD: innehav av heroin är ringa bara när mängden är helt obetydlig, så detta var normalgrad.",
+      "straffvarde_text": "Skyddstillsyn, eftersom en behandling pågick. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1997 s. 522",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1997s522",
+      "domstol": "Högsta domstolen (mål B 5045-96, 1997-07-11)",
+      "brott_sammanfattning": "ÅTTA GRAM AMFETAMIN - innehav för eget bruk. HD: brottet var inte ringa, och narkotikabrott av normalgraden ska normalt ge fängelse på grund av brottets art.",
+      "straffvarde_text": "Fängelse 2 månader, även för ringa narkotikabrott. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2003 s. 339",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2003s339",
+      "domstol": "Högsta domstolen (mål B 2399-03, 2003-09-05)",
+      "brott_sammanfattning": "8 993 ROHYPNOL - två män smugglade in tabletterna. HD: preparatet är farligare än man tidigare trott. Räknat bara på mängden går gränsen för grovt brott vid omkring 1 000 tabletter.",
+      "straffvarde_text": "Grov narkotikasmuggling: fängelse 2 år 6 månader, och 2 år för den som var under 21. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2002 s. 365",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2002s365",
+      "domstol": "Högsta domstolen (mål B 1193-02, 2002-06-17)",
+      "brott_sammanfattning": "GHB-TILLVERKNINGEN - två män tillverkade 13,4 liter GHB och hade kemikalier till hundratals liter till. HD: GHB är minst lika farligt som ecstasy. En dos är omkring en centiliter.",
+      "straffvarde_text": "Grovt narkotikabrott och förberedelse till grovt narkotikabrott: fängelse 7 år var. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1992 s. 679",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1992s679",
+      "domstol": "Högsta domstolen (mål B 3064-92, 1992-11-26)",
+      "brott_sammanfattning": "POLISEN HADE REDAN TAGIT KOKAINET - flera personer försökte hämta 39 kg som polisen hade beslagtagit. HD: det är ändå ett straffbart försök, eftersom det bara berodde på tillfälligheter att brottet inte kunde lyckas.",
+      "straffvarde_text": "Försök till grovt narkotikabrott, i stället för förberedelse.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1992 s. 108",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1992s108",
+      "domstol": "Högsta domstolen (mål B 818-91, 1992-02-18)",
+      "brott_sammanfattning": "23 GRAM HASCH - två innehav för eget bruk, 0,15 gram och 23 gram. HD: båda var ringa brott, trots att mannen hade dömts tidigare.",
+      "straffvarde_text": "60 dagsböter. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1983 s. 754",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1983s754",
+      "domstol": "Högsta domstolen (mål B 407-83, B 813-83, 1983-11-23)",
+      "brott_sammanfattning": "FÖRMEDLADE KOKAIN - en person förmedlade 25 gram och hade 5 gram för eget bruk. HD: kokain är minst lika farligt som amfetamin, men den begränsade rollen gjorde att brottet inte var grovt.",
+      "straffvarde_text": "Fängelse 1 år. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "narkotikabrott_forsaljning"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1989 s. 564",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1989s564",
+      "domstol": "Högsta domstolen (mål B 320-89, 1989-10-18)",
+      "brott_sammanfattning": "ENSAM MED ETT BARN - en kvinna levererade 4-5 kg hasch åt en säljare. Hon hade slutat med droger, gick i terapi och var ensam med en tioårig dotter. HD: skälen räckte tillsammans för att undvika ett långt fängelse.",
+      "straffvarde_text": "Skyddstillsyn med 3 månaders fängelse. Två domare ville döma till fängelse. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2007 s. 1037",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2007s1037",
+      "domstol": "Högsta domstolen (mål B 5039-06, 2007-12-28)",
+      "brott_sammanfattning": "DEN STULNA TAVLAN - polisen låtsades vara köpare och fick tre män att ta fram en stulen Rembrandt. HD: den som polisen har lockat till ett brott som annars inte hade begåtts får inte dömas, eftersom rättegången inte blir rättvis (artikel 6 Europakonventionen).",
+      "straffvarde_text": "Åtalen för grovt häleri ogillades. Vid mildare provokation kan straffet i stället sänkas.",
+      "brottstyper": [
+        "grovt_haleri",
+        "haleri"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2006:61",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2006:61",
+      "domstol": "Hovrätten över Skåne och Blekinge (mål B 1061-06, 2006-10-17)",
+      "brott_sammanfattning": "SVAG CANNABIS - fyra outvecklade plantor, 71 gram med bara 2 procent THC. Hovrätten: den låga halten halverade straffvärdet, och brottet blev ringa.",
+      "straffvarde_text": "110 dagsböter, även för eget bruk. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "ringa_narkotikabrott",
+        "narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2007:45",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2007:45",
+      "domstol": "Hovrätten för Övre Norrland (mål B 813-06, 2006-12-22)",
+      "brott_sammanfattning": "SUBUTEX - en man hanterade 218 tabletter vid tolv narkotikabrott och hjälpte till vid sju bedrägerier. Hovrätten: en dos är 2 mg, och gränsen för grovt brott går vid omkring 300 tabletter om 8 mg.",
+      "straffvarde_text": "Samlat, med hänsyn till en tidigare dom: fängelse 1 år 9 månader. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott",
+        "bedrageri"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2008:69",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2008:69",
+      "domstol": "Svea hovrätt (mål B 7430-08, 2008-11-13)",
+      "brott_sammanfattning": "UTSPÄTT KOKAIN - 107 gram för försäljning, men bara 8 procent var kokain. Hovrätten: den mycket låga halten gjorde att brottet inte var grovt, men mängden höjde ändå straffvärdet.",
+      "straffvarde_text": "Fängelse 1 år 8 månader för samtliga brott i målet. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "narkotikabrott_forsaljning",
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2010:54",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2010:54",
+      "domstol": "Hovrätten över Skåne och Blekinge (mål B 2310-09, 2009-12-03)",
+      "brott_sammanfattning": "SMUGGLING ELLER NARKOTIKABROTT - två personer tog 4,5 kg kokain över gränsen med tåg och greps på första stationen. Hovrätten: den korta transporten efter gränsen ingår i smugglingen och är inget eget narkotikabrott.",
+      "straffvarde_text": "Dömda bara för grov narkotikasmuggling, i stället för två brott.",
+      "brottstyper": [
+        "grovt_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "RH 2011:29",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/rh/2011:29",
+      "domstol": "Svea hovrätt (mål B 3344-10, 2011-02-25)",
+      "brott_sammanfattning": "ODLING ÄR VÄRRE ÄN INNEHAV - en man odlade 21 gram cannabis dolt i ett garage. Hovrätten: att framställa narkotika är allvarligare än att ha samma mängd, så brottet var inte ringa. Han dömdes också för hasch i en jacka och för eget bruk.",
+      "straffvarde_text": "Samlat straffvärde och straff: fängelse 2 månader. OBS: äldre dom. Praxis för narkotikabrott har ändrats sedan dess.",
+      "brottstyper": [
+        "narkotikabrott",
+        "ringa_narkotikabrott"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1990 s. 743",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1990s743",
+      "domstol": "Högsta domstolen (mål B 384-90, 1990-12-06)",
+      "brott_sammanfattning": "KLÄDER FÖR 716 KR - stöld i ett varuhus. HD: gränsen mellan snatteri och stöld i butik höjdes till omkring 800 kr eftersom pengarna hade tappat i värde.",
+      "straffvarde_text": "Snatteri (i dag ringa stöld): 100 dagsböter. OBS: äldre dom. Värdegränsen har höjts flera gånger sedan dess.",
+      "brottstyper": [
+        "ringa_stold",
+        "stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1994 s. 699",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1994s699",
+      "domstol": "Högsta domstolen (mål B 1414-94, 1994-12-09)",
+      "brott_sammanfattning": "KLÄDER FÖR 928 KR - stöld i en butik. HD: gränsen mellan snatteri och stöld ska höjas i tydliga steg, inte löpande. Att stölden var en impuls är vanligt och gör den inte mildare.",
+      "straffvarde_text": "Stöld: villkorlig dom och 60 dagsböter. OBS: äldre dom. Värdegränsen har höjts flera gånger sedan dess.",
+      "brottstyper": [
+        "stold",
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1995 s. 561",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1995s561",
+      "domstol": "Högsta domstolen (mål B 308-95, 1995-10-09)",
+      "brott_sammanfattning": "PENGAR UR HANDVÄSKOR - en man tog 40 och 100 kr ur två väskor på en dansrestaurang. HD: att ta pengar ur någons väska kränker integriteten och är normalt stöld, även när beloppet är litet.",
+      "straffvarde_text": "Stöld: villkorlig dom. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "stold",
+        "ringa_stold"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 2007 s. 774",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/2007s774",
+      "domstol": "Högsta domstolen (mål B 2231-06, 2007-10-30)",
+      "brott_sammanfattning": "KORTLÄSAREN - en man beställde utrustning för att kopiera bankkort. HD: utrustningen skulle bara användas för att skaffa information och göra falska kort, inte till själva bedrägeriet. Förberedelse till förberedelse är inte straffbart.",
+      "straffvarde_text": "Frikänd från förberedelse till grovt bedrägeri. OBS: äldre dom. Reglerna om förberedelse har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_bedrageri"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1997 s. 781",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1997s781",
+      "domstol": "Högsta domstolen (mål B 1044-97, 1997-11-19)",
+      "brott_sammanfattning": "KASSÖREN I FÖRENINGEN - en man dömdes för grov förskingring och grov trolöshet mot huvudman. HD: straffvärdet talade för fängelse, men hans sjukdom och ansvaret för sonen vägde tyngre.",
+      "straffvarde_text": "Straffvärde omkring 1 år. Villkorlig dom utan böter. Två domare ville döma till fängelse. OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grov_troloshet_mot_huvudman",
+        "troloshet_mot_huvudman"
+      ],
+      "flerfaldighetsexempel": 1,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1985 s. 796",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1985s796",
+      "domstol": "Högsta domstolen (mål B 448-84, 1985-12-13)",
+      "brott_sammanfattning": "TIO ÅR EFTER STÖLDEN - en man stal en silversamling och flyttade och gömde den i över tio år. HD: tjuven döms inte dessutom för häleri av samma gods. När stölden är preskriberad är även den senare hanteringen det.",
+      "straffvarde_text": "Åtalet för häleri ogillades.",
+      "brottstyper": [
+        "haleri",
+        "grovt_haleri",
+        "grov_stold"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1992 s. 190",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1992s190",
+      "domstol": "Högsta domstolen (mål B 237-92, 1992-03-26)",
+      "brott_sammanfattning": "PÅHITTAT INBROTT - en man försökte få ut omkring 200 000 kr av sitt försäkringsbolag. HD: försäkringsbedrägeri är inget brott som av sin art ska ge fängelse, och straffvärdet krävde det inte heller.",
+      "straffvarde_text": "Försök till grovt bedrägeri: villkorlig dom och 80 dagsböter (tingsrätten: fängelse 6 månader). OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "grovt_bedrageri",
+        "bedrageri"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
+    },
+    {
+      "id": "NJA 1985 s. 594",
+      "kalla": "lagen.nu",
+      "kalla_url": "https://lagen.nu/dom/nja/1985s594",
+      "domstol": "Högsta domstolen (mål B 204-85, 1985-09-16)",
+      "brott_sammanfattning": "FALSKA SJUKANMÄLNINGAR - en man fick ut 23 679 kr genom oriktiga anmälningar under tre år. HD: brottet var allvarligt, men en kännbar bot räckte eftersom fängelse riskerade hans psykiska hälsa.",
+      "straffvarde_text": "Bedrägeri: villkorlig dom och 100 dagsböter (tingsrätten: fängelse 1 månad). OBS: äldre dom. Reglerna om straffmätning och påföljd har ändrats sedan dess.",
+      "brottstyper": [
+        "bedrageri"
+      ],
+      "flerfaldighetsexempel": 0,
+      "verifieringsstatus": "manuell_fulltext",
+      "senast_kontrollerad": "2026-12-26T15:13:28.668Z",
+      "tillganglig": 1
     }
   ],
-  "antal": 294
+  "antal": 334
 }
