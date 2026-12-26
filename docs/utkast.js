@@ -85,6 +85,10 @@ function yrkanden({ val, argument, ctx, res, straffskalor }) {
   }
   if (res.sorterade.length > 0) ut.push(`Straffvärdet ska inte i något fall bedömas högre än ${manaderText(res.justeratResultat)}.`);
   else if (har('straffvarde')) ut.push(`Straffvärdet ska inte i något fall bedömas högre än ${fyll('antal månader')}.`);
+  const under = [...new Set(res.sorterade.filter((b) => b.underMinimum).map((b) => esc(skalaFor(straffskalor, b.typId).namn.toLowerCase())))];
+  if (under.length > 0) {
+    ut.push(`Straffet för ${uppraknat(under)} ska bestämmas under straffskalans minimum. ${fyll('Ange skälet: försök, förberedelse, medhjälp i mindre mån (23 kap. BrB) eller förmildrande omständigheter (29 kap. 3 § BrB).')}`);
+  }
   if (har('straffmatning')) ut.push('Straffet ska sättas lägre än straffvärdet av de skäl som anges nedan.');
   const pafoljder = [har('villkorlig') && 'villkorlig dom, gärna med samhällstjänst', har('skyddstillsyn') && 'skyddstillsyn med behandling'].filter(Boolean);
   if (pafoljder.length > 0) ut.push(`Påföljden ska bestämmas till ${pafoljder.join(', eller ')}.`);

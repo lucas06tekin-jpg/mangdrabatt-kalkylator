@@ -37,6 +37,11 @@ test("byggPm: spannet och regeln för långa serier framgår", () => {
   assert.match(lang, /minst 20 % per brott för de 25 svåraste och 2 % för resten\./);
 });
 
+test("byggPm: brott under minimistraffet märks ut", () => {
+  assert.match(pm([["ran", 8, { underMinimum: true }]]), /under minimistraffet.*Straffet kan stanna vid böter/);
+  assert.doesNotMatch(pm([["ran", 20]]), /under minimistraffet/);
+});
+
 test("byggPm: ett brott, flera av samma typ, och livstid", () => {
   assert.match(pm([["stold", 5]]), /ett brott: stöld\..*Med bara ett brott blir det ingen mängdrabatt/);
   const html = pm([["synnerligen_grov_misshandel", 100], ["synnerligen_grov_misshandel", 90], ["stold", 5]]);

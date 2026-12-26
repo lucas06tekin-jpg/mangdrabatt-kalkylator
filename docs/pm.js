@@ -123,7 +123,7 @@ export function byggPm({ res, straffskalor, golvProcent, egnaVikter = false, not
 
   const brottsrader = res.viktade.map((b, i) => {
     const skala = skalaFor(straffskalor, b.typId);
-    return `<tr><td>${i + 1}</td><td>${esc(skala.namn)}<br><small>${esc(skala.paragraf)}</small></td>
+    return `<tr><td>${i + 1}</td><td>${esc(skala.namn)}<br><small>${esc(skala.paragraf)}${b.underMinimum ? ', under minimistraffet' : ''}</small></td>
       <td>${begangetText(b)}</td><td class="pm-tal">${formatManader(b.manader)}</td>
       <td class="pm-tal">${formatManader(b.viktatVarde)}<br><small>${procent(b.vikt)} %</small></td></tr>`;
   }).join('');
@@ -159,7 +159,7 @@ export function byggPm({ res, straffskalor, golvProcent, egnaVikter = false, not
     ${stycke(`Straffet får inte överstiga ${takText}, summan av brottens maxstraff eller 18 år. Taket är här
       ${manaderText(res.takManader)}. ${res.golvManader > 0
         ? `Det lägsta straffet är ${res.golvManader === 0.5 ? '14 dagar' : manaderText(res.golvManader)}.`
-        : 'Böter ingår i straffskalan, så det finns inget lägsta fängelsestraff.'}`)}
+        : 'Straffet kan stanna vid böter, så det finns inget lägsta fängelsestraff.'}`)}
     <table class="pm-tabell pm-resultat">
       <tbody>
         ${rad('a', 'Summan av alla straffvärden', formatManader(res.renKumulation))}

@@ -39,7 +39,7 @@ Gärningen var planerad. Kim erkänner inte att det fanns en kniv.`,
 };
 const IDAG = "2026-12-23";
 const rakna = (brott, extra = {}) => berakna({
-  brott: brott.map(([typId, manader], i) => ({ instId: i + 1, typId, manader })),
+  brott: brott.map(([typId, manader, falt = {}], i) => ({ instId: i + 1, typId, manader, ...falt })),
   vikter: [], golvProcent: 3, straffskalor: STRAFFSKALOR, takAllmantManader: 216, allmantGolvManader: 1, ...extra,
 });
 
@@ -53,6 +53,11 @@ function utkast({ filer = [FIL], res = rakna([]), val = {}, valj = (a) => a.fore
     kallor: new Map([...referensdomar, ...forklarande].map((r) => [r.id, { namn: r.id, url: r.kalla_url }])),
   }).replace(/\s+/g, " ");
 }
+
+test("byggUtkast: straffvärde under minimistraffet kräver att skälet fylls i", () => {
+  assert.match(utkast({ res: rakna([["ran", 8, { underMinimum: true }]]) }), /Straffet för rån ska bestämmas under straffskalans minimum\. <mark>\[Ange skälet/);
+  assert.doesNotMatch(utkast({ res: rakna([["ran", 20]]) }), /straffskalans minimum/);
+});
 
 test("argumentbanken: varje dom finns i databasen och brottstyperna i straffskalorna", () => {
   const ids = new Set([...referensdomar, ...forklarande].map((r) => r.id));

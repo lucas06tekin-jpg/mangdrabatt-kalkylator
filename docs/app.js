@@ -1,9 +1,9 @@
 import {
-  formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, viktProcent, berakna, LANG_SERIE_ANTAL, LANG_SERIE_GOLV_PROCENT,
+  formatManader, formatTal, skalaFor, skalaForBrott, giltigaBrott, minstaStraffvarde, viktProcent, berakna, LANG_SERIE_ANTAL, LANG_SERIE_GOLV_PROCENT,
   avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
   escapaHtml as esc, sokBrottstyper, entydigBrottstyp,
 } from './calc.js';
-import { byggPm } from './pm.js';
+import { byggPm, uppraknat } from './pm.js';
 import { startaDokument, uppdateraDokument } from './dokument.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
@@ -12,7 +12,7 @@ const state = {
   straffskalor: [],
   takAllmantManader: 216,
   allmantGolvManader: 1,
-  brott: [], // { instId, typId, manader, foreReform, foreUngdomsreform }
+  brott: [], // { instId, typId, manader, foreReform, foreUngdomsreform, underMinimum }
   golvProcent: 20, // prövat mot domar, se README
   vikter: [], // egna vikter i procent per rangordning, null = automatisk (bara modell "halvering")
   modell: 'halvering', // 'halvering' | 'andelsmodell'
@@ -361,9 +361,15 @@ function uppdateraSkalaHint() {
   const skala = skalaForBrott(state.straffskalor, { typId, foreReform: arForeReform() });
   const hint = document.getElementById('skala-hint');
   const input = document.getElementById('straffvarde');
+  const kryss = document.getElementById('under-minimum');
+  const kanSankas = Boolean(skala) && minstaStraffvarde(skala, true) < skala.min_manader;
+  document.getElementById('under-minimum-falt').hidden = !kanSankas;
+  if (!kanSankas) kryss.checked = false;
+  document.getElementById('under-minimum-hint').hidden = !kryss.checked;
   if (skala) {
-    hint.textContent = `Tillåtet intervall: ${String(skala.min_manader).replace('.', ',')}–${skala.max_manader} månader`;
-    input.min = skala.min_manader;
+    const minst = minstaStraffvarde(skala, kryss.checked);
+    hint.textContent = `Tillåtet intervall: ${String(minst).replace('.', ',')}–${skala.max_manader} månader`;
+    input.min = minst;
     input.max = skala.max_manader;
     // Ett felmeddelande från den förra brottstypen får inte ligga kvar och spärra formuläret.
     input.setCustomValidity('');
@@ -376,6 +382,7 @@ function uppdateraSkalaHint() {
 
 function bindForm() {
   document.getElementById('brottsdatum').addEventListener('change', uppdateraSkalaHint);
+  document.getElementById('under-minimum').addEventListener('change', uppdateraSkalaHint);
 
   // Webbläsarens inbyggda valideringspopup ("Value must be less than or equal to 6")
   // visas på användarens webbläsarspråk, inte appens - blev engelska mitt i en annars
@@ -387,7 +394,9 @@ function bindForm() {
     if (v.rangeOverflow) {
       straffvardeInput.setCustomValidity(`Värdet får vara högst ${straffvardeInput.max} månader för den valda brottstypen.`);
     } else if (v.rangeUnderflow) {
-      straffvardeInput.setCustomValidity(`Värdet måste vara minst ${straffvardeInput.min} månader för den valda brottstypen.`);
+      straffvardeInput.setCustomValidity(`Värdet måste vara minst ${straffvardeInput.min.replace('.', ',')} månader för den valda brottstypen.${
+        document.getElementById('under-minimum-falt').hidden || document.getElementById('under-minimum').checked
+          ? '' : ' Kryssa i rutan under fältet om straffet kan bli lägre, t.ex. vid försök eller medhjälp.'}`);
     } else if (v.valueMissing) {
       straffvardeInput.setCustomValidity('Ange ett straffvärde i månader.');
     } else if (v.stepMismatch || v.badInput) {
@@ -412,9 +421,14 @@ function bindForm() {
     const input = document.getElementById('straffvarde');
     let manader = Number(input.value);
     if (Number.isNaN(manader)) return;
-    manader = Math.min(skala.max_manader, Math.max(skala.min_manader, manader));
+    const kryss = document.getElementById('under-minimum');
+    manader = Math.min(skala.max_manader, Math.max(minstaStraffvarde(skala, kryss.checked), manader));
+    const underMinimum = manader < skala.min_manader;
     const foreUngdomsreform = document.getElementById('brottsdatum').value !== 'ny';
-    state.brott.push({ instId: nextInstId++, typId, manader, foreReform, foreUngdomsreform });
+    state.brott.push({ instId: nextInstId++, typId, manader, foreReform, foreUngdomsreform, underMinimum });
+    input.value = '';
+    kryss.checked = false; // gäller bara det brott som just lades till
+    uppdateraSkalaHint();
     input.value = '';
     rakenOmOchRendera();
     // Flytta fokus tillbaka till brottstyp-sökningen, redo för nästa brott - annars
@@ -492,7 +506,7 @@ function renderBrottLista({ viktade }) {
     li.innerHTML = `
       <span><span class="brott-rank">${i + 1}</span>
         <span class="brott-namn">${esc(skala.namn)}</span>
-        <span class="brott-meta"> — ${formatManader(b.manader)} (${esc(skala.paragraf)})${datumText(b)}</span>
+        <span class="brott-meta"> — ${formatManader(b.manader)} (${esc(skala.paragraf)})${datumText(b)}${b.underMinimum ? ' · under minimistraffet' : ''}</span>
         ${b.vikt < 1 ? `<span class="brott-meta"> · räknas med ${formatManader(b.viktatVarde)} (${Math.round(b.vikt * 100)} %)</span>` : ''}
       </span>
     `;
@@ -675,13 +689,22 @@ function renderResultat(res) {
         finns få domar att jämföra med vid så många brott, så resultatet är en grov uppskattning. Jämför med
         liknande domar.</p>`
     : '';
+  const under = res.sorterade.filter((b) => b.underMinimum);
+  // 23 kap. 1 § tredje stycket BrB: försök kan inte ge böter om minimistraffet är minst två år.
+  const minstTvaAr = under.some((b) => skalaForBrott(state.straffskalor, b).min_manader >= 24);
+  const underNotis = under.length > 0
+    ? `<p class="resultat-notis-golv"><strong>Under minimistraffet:</strong> straffvärdet för ${uppraknat([...new Set(under.map((b) =>
+        esc(skalaFor(state.straffskalor, b.typId).namn.toLowerCase())))])} är lägre än straffskalan. Det
+        förutsätter till exempel försök, medhjälp i mindre mån eller förmildrande omständigheter (23 kap. och
+        29 kap. 3 § BrB).${minstTvaAr ? ' Försök till brott med minst 2 års minimistraff kan inte ge böter.' : ''}</p>`
+    : '';
   const spannRad = res.spann
     ? `<div class="resultat-rad">
         <span class="label">Troligt spann för c${visaUngdomsRad ? ', före ungdomsreduktion' : ''} — domstolar bedömer olika</span>
         <span class="varde">${formatTal(res.spann.min)}–${formatManader(res.spann.max)}</span>
       </div>`
     : '';
-  const notiser = [langSerieNotis, livstidNotis, botesNotis, alderNotis, ungdomsNotis, grovtBrottNotis, golvNotis];
+  const notiser = [underNotis, langSerieNotis, livstidNotis, botesNotis, alderNotis, ungdomsNotis, grovtBrottNotis, golvNotis];
   senasteResultat.notiser = notiser;
   container.innerHTML = `
     <div class="resultat-rad">
@@ -695,7 +718,7 @@ function renderResultat(res) {
     <div class="resultat-rad warn">
       <span class="label">c) Tak enligt 26 kap. 2 § BrB (${res.takRegel === 'aldre'
         ? 'äldre lydelse: svåraste maxstraffet plus 1, 2 eller 4 år'
-        : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, ${res.golvManader > 0 ? `golv ${formatManader(res.golvManader)}` : 'inget golv eftersom böter ingår i skalan'}
+        : 'dubblerat maxstraff'}, dock högst summan av maxstraffen/18 år) — tak ${formatManader(res.takManader)}, ${res.golvManader > 0 ? `golv ${formatManader(res.golvManader)}` : 'inget golv eftersom straffet kan stanna vid böter'}
         (svåraste brott: ${res.svarasteTyp ? esc(res.svarasteTyp.namn) : '–'})</span>
       <span class="varde">${formatManader(res.justeratResultat)}</span>
     </div>

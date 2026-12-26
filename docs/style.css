@@ -151,6 +151,11 @@ body {
 }
 .field-bred { grid-column: 1 / -1; }
 .field-bred select { width: 100%; }
+/* Före knappen i koden (tabbordning och mobil), men på egen rad under fälten på bred skärm. */
+#under-minimum-falt { order: 1; }
+.field .kryssrad { display: flex; align-items: center; gap: 0.5rem; width: fit-content; font-size: 0.85rem; cursor: pointer; }
+.field .kryssrad input { width: 1.05rem; height: 1.05rem; padding: 0; flex: none; accent-color: var(--navy-900); }
+.field[hidden], .field-hint[hidden] { display: none; }
 .field-hint { display: block; font-size: 0.72rem; line-height: 1.5; color: var(--ink-soft); min-height: 1em; }
 
 .brottstyp-combo { position: relative; }
@@ -437,6 +442,7 @@ body {
 
 @media (max-width: 560px) {
   .brott-form { grid-template-columns: 1fr; }
+  #under-minimum-falt { order: 0; }
   .btn-primary { height: auto; padding: 0.7rem 1.1rem; }
   /* Sida vid sida (label/värde) trängs ihop på smala skärmar när en lång rad (t.ex.
      ungdomsreduktionens rad e, med både paragrafhänvisning och ålder/faktor i etiketten)

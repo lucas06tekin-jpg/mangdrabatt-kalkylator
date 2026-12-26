@@ -532,6 +532,12 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   straffet inte fick underskrida det strängaste minimistraffet bland brotten avskaffades i
   samma reform. (Innan denna kontroll byggdes verifierades lagtexten mot den promulgerade
   SFS-texten, inte bara mot allmän kunskap om äldre rätt – se `backend/src/straffskalor.js`.)
+- **Straffvärde under minimistraffet**: en kryssruta per brott tillåter värden ner till 0,5
+  månader. Lagen tillåter det vid försök, förberedelse och medverkan i mindre mån (23 kap. 1, 2
+  och 5 §§ BrB) och vid förmildrande omständigheter (29 kap. 3 § andra stycket). Brottet märks i
+  listan, i utskriften och i utkastet, där skälet ska fyllas i. Taket ändras inte. Ett sådant
+  brott höjer inte golvet, eftersom straffet kan stanna vid böter. Undantag: försök till brott
+  med minst 2 års minimistraff kan inte ge böter, vilket appen bara upplyser om.
 - **Mängdrabatt**: skillnaden mellan ren kumulation och det tak/golv-justerade resultatet,
   i månader och procent.
 

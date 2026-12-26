@@ -9,7 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { troligtSpann, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent, livstidMojligt, entydigBrottstyp, escapaHtml } from "../../docs/calc.js";
+import { minstaStraffvarde, troligtSpann, berakna, avrundaMangdrabatt, relevansPoang, analyseraTackning, sorteradeBrott, skalaFor, skalaForBrott, ungdomsfraktion, formatManader, giltigaBrott, viktProcent, livstidMojligt, entydigBrottstyp, escapaHtml } from "../../docs/calc.js";
 import { STRAFFSKALOR as ALLA_STRAFFSKALOR } from "../src/straffskalor.js";
 
 const ANDELSMODELL = "andelsmodell";
@@ -233,6 +233,24 @@ test("giltigaBrott: okända brottstyper och trasiga värden sorteras bort, värd
   const kvar = giltigaBrott(sparade, STRAFFSKALOR);
   assert.deepEqual(kvar.map((b) => [b.instId, b.manader]), [[2, 24], [3, 12]]);
   assert.doesNotThrow(() => berakning({ brott: kvar }));
+});
+
+test("under minimistraffet: värdet behålls bara när brottet är markerat", () => {
+  const sparade = [{ ...brott("grov_stold", 4, 1), underMinimum: true }, brott("grov_stold", 4, 2), { ...brott("grov_stold", 0, 3), underMinimum: true }];
+  assert.deepEqual(giltigaBrott(sparade, STRAFFSKALOR).map((b) => b.manader), [4, 12, 0.5]);
+  assert.equal(minstaStraffvarde({ min_manader: 0 }, true), 0); // böter i skalan: inget att sänka
+});
+
+test("under minimistraffet: golvet höjer inte straffet, taket är oförändrat", () => {
+  const under = { ...brott("grov_stold", 4, 1), underMinimum: true };
+  const ny = berakning({ brott: [under] });
+  assert.deepEqual([ny.justeratResultat, ny.golvManader, ny.takManader], [4, 0, 72]);
+  // Äldre regler: det svåraste minimistraffet styr golvet, men inte från det markerade brottet.
+  const aldre = berakning({ brott: [{ ...under, foreReform: true }, { ...brott("stold", 1, 2), foreReform: true }] });
+  assert.equal(aldre.golvManader, 0.5);
+  assert.equal(aldre.justeratResultat, 4.5);
+  // Ett omarkerat fängelsebrott har kvar det allmänna golvet på en månad.
+  assert.equal(berakning({ brott: [under, brott("stold", 1, 2)] }).golvManader, 1);
 });
 
 test("formatManader: svenskt decimalkomma", () => {

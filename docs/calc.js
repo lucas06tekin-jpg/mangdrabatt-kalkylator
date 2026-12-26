@@ -21,6 +21,15 @@ export function skalaForBrott(straffskalor, { typId, foreReform }) {
   return foreReform && skala && skala.aldre ? { ...skala, ...skala.aldre } : skala;
 }
 
+// Lägsta straffvärde som får anges. Vid försök, förberedelse, medverkan i mindre mån (23 kap. 1,
+// 2 och 5 §§ BrB) och förmildrande omständigheter (29 kap. 3 § andra stycket) får straffet bli
+// lindrigare än skalan. Ligger skalans minimum på 14 dagar eller böter finns inget att sänka.
+export const LAGST_UNDER_MINIMUM_MANADER = 0.5;
+
+export function minstaStraffvarde(skala, underMinimum) {
+  return underMinimum ? Math.min(LAGST_UNDER_MINIMUM_MANADER, skala.min_manader) : skala.min_manader;
+}
+
 // Sparade brott från en tidigare version av appen kan ha en brottstyp som inte finns längre
 // eller ett straffvärde utanför dagens skala. Okända typer sorteras bort, värden begränsas.
 export function giltigaBrott(brott, straffskalor) {
@@ -28,7 +37,7 @@ export function giltigaBrott(brott, straffskalor) {
     .filter((b) => b && Number.isFinite(b.manader) && skalaFor(straffskalor, b.typId))
     .map((b) => {
       const skala = skalaForBrott(straffskalor, b);
-      return { ...b, manader: Math.min(skala.max_manader, Math.max(skala.min_manader, b.manader)) };
+      return { ...b, manader: Math.min(skala.max_manader, Math.max(minstaStraffvarde(skala, b.underMinimum), b.manader)) };
     });
 }
 
@@ -217,6 +226,8 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
   if (sorterade.length > 0) {
     const typerMedd = sorterade.map((b) => skalaForBrott(straffskalor, b));
     svarasteTyp = typerMedd.reduce((max, s) => (s.max_manader > max.max_manader ? s : max), typerMedd[0]);
+    // Ett brott med straffvärde under minimistraffet kan stanna vid böter och höjer inte golvet.
+    const minimum = typerMedd.map((s, i) => (sorterade[i].underMinimum ? 0 : s.min_manader));
     const summaMax = typerMedd.reduce((sum, s) => sum + s.max_manader, 0);
     // 26 kap. 2 § BrB, lydelse efter SFS 2026:1318 (i kraft 1 aug 2026): taket är det
     // högsta maximistraffet bland brotten, dubblerat - men aldrig mer än summan av
@@ -234,11 +245,11 @@ export function berakna({ brott, vikter, golvProcent, straffskalor, takAllmantMa
     if (sorterade.every((b) => b.foreReform)) {
       takRegel = 'aldre';
       // Äldre golv: 14 dagar, och det svåraste av de lägsta straffen får inte underskridas.
-      golvManader = Math.max(0.5, ...typerMedd.map((s) => s.min_manader));
+      golvManader = Math.max(0.5, ...minimum);
     }
-    // Golvet gäller fängelse. Har alla brott böter i skalan kan straffet stanna vid böter,
+    // Golvet gäller fängelse. Kan alla brott ge böter kan straffet stanna vid böter,
     // och då ska ett lågt straffvärde inte höjas till en månads fängelse.
-    if (typerMedd.every((s) => s.min_manader === 0)) golvManader = 0;
+    if (minimum.every((m) => m === 0)) golvManader = 0;
   }
 
   const justeratResultat = sorterade.length > 0
