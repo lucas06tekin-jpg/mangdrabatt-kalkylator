@@ -44,6 +44,23 @@ export function lasDatabas() {
 export const tolkaUrval = (svar, { efterNorm }) =>
   [...new Set([...svar.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => efterNorm.get(norm(m[1]))).filter(Boolean))];
 
+// Vilka av appens domar som nämns i samma avgörande. Byggs av hanvisningar.js.
+const GRUPPER = JSON.parse(fs.readFileSync(new URL("hanvisningar.json", import.meta.url), "utf8"));
+
+// De domar som domstolarna oftast nämner tillsammans med de valda, till exempel om påföljd och
+// straffvärde. Urvalsmodellen missar dem ofta, eftersom de kan gälla ett helt annat brott.
+export function ofteTillsammans(valda, antal = 10, grupper = GRUPPER) {
+  const redan = new Set([...valda, ...FASTA]);
+  // De valda står i ordning med det viktigaste först och väger därför olika.
+  const vikt = new Map(valda.map((id, i) => [id, 1 / (1 + i / 15)]));
+  const poang = new Map();
+  for (const grupp of grupper) {
+    const likhet = grupp.reduce((summa, id) => summa + (vikt.get(id) ?? 0), 0) / Math.sqrt(grupp.length);
+    if (likhet > 0) for (const id of grupp) if (!redan.has(id)) poang.set(id, (poang.get(id) ?? 0) + likhet);
+  }
+  return [...poang].sort((a, b) => b[1] - a[1]).slice(0, antal).map(([id]) => id);
+}
+
 // Domar som användaren själv nämner. Den som svarar ser bara ett urval och kan därför inte
 // avgöra om de finns i databasen.
 export function namndaDomar(fraga, { poster }) {

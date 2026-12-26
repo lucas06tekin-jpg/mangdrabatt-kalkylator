@@ -5,7 +5,7 @@
 import Anthropic, { AnthropicError, APIConnectionError, APIError, AuthenticationError, CredentialsError, PermissionDeniedError, RateLimitError } from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
 
-import { FASTA, lasDatabas, namndaDomar, tolkaUrval, URVALSMODELL } from "./urval.js";
+import { FASTA, lasDatabas, namndaDomar, ofteTillsammans, tolkaUrval, URVALSMODELL } from "./urval.js";
 
 export const MODELL = "claude-opus-5-6";
 export const MAX_TECKEN = 300_000;
@@ -21,7 +21,7 @@ const LANG_FRAGA_TOKENS = 100_000;
 const KRONOR_PER_DOLLAR = 10;
 // Till uppskattningen före sändning. Uppmätt på databasen med båda modellerna: 2,05.
 const TECKEN_PER_TOKEN = 2;
-const URVAL_TECKEN = 30_000; // ett vanligt urval, cirka 55 poster
+const URVAL_TECKEN = 30_000; // ett vanligt urval, cirka 60 poster
 const CACHETID_MS = 5 * 60 * 1000;
 
 const INSTRUKTION = `Du hjälper en svensk brottmålsadvokat att hitta relevanta avgöranden. Du får en anonymiserad beskrivning av ett fall och svarar utifrån posterna nedan, som innehåller sammanfattningar av domar och förklarande källor.
@@ -138,7 +138,7 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
     const valda = await valjPoster(text, signal, kostnad);
     // Tyst reserv till hela databasen skulle ge en mycket dyrare fråga än den som visades.
     if (valda.length === 0) throw new Avbrott("Det gick inte att välja ut domar. Försök igen, eller kryssa i Sök i hela databasen.");
-    const idn = new Set([...valda, ...FASTA, ...hittade]);
+    const idn = new Set([...valda, ...ofteTillsammans(valda), ...FASTA, ...hittade]);
     const poster = databas.poster.filter((p) => idn.has(p.id));
     return {
       idn, senast: -Infinity,

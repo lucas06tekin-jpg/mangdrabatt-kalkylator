@@ -7,7 +7,8 @@ import http from "node:http";
 
 import Anthropic from "@anthropic-ai/sdk";
 import { kostnadKronor, MODELL, okandaHanvisningar, tillHistorik, uppskattaKronor } from "../src/chatt.js";
-import { FASTA, lasDatabas, namndaDomar, tolkaUrval, URVALSMODELL } from "../src/urval.js";
+import { byggGrupper } from "../src/hanvisningar.js";
+import { FASTA, lasDatabas, namndaDomar, ofteTillsammans, tolkaUrval, URVALSMODELL } from "../src/urval.js";
 import { skapaApp } from "../src/lokalApp.js";
 import { tillHtml } from "../privat/format.js";
 import { nastaSteg } from "../privat/granskning.js";
@@ -70,7 +71,8 @@ test("chatten väljer ut domar, strömmar svaret och minns samtalet", async () =
   assert.equal(rader.filter((r) => r.typ === "text").map((r) => r.text).join(""), lage.text);
   const klar = rader.at(-1);
   assert.deepEqual([klar.typ, klar.okanda, klar.saknas, klar.avklippt], ["klar", ["NJA 1900 s. 1", "NJA 1901 s. 2"], [], false]);
-  assert.deepEqual([rader[0], klar.antal, klar.av], [{ typ: "steg", antal: FASTA.length + 2 }, FASTA.length + 2, lasDatabas().poster.length]);
+  const med = ["NJA 2025:67", "nja-2012s886", ...FASTA, ...ofteTillsammans(["NJA 2025:67", "nja-2012s886"])];
+  assert.deepEqual([rader[0], klar.antal, klar.av], [{ typ: "steg", antal: med.length }, med.length, lasDatabas().poster.length]);
 
   const [val, svar] = anrop;
   assert.equal(val.kropp.model, URVALSMODELL);
@@ -78,7 +80,7 @@ test("chatten väljer ut domar, strömmar svaret och minns samtalet", async () =
   assert.match(val.kropp.system[0].text, /\[\[NJA 2016 s\. 1143\]\]/);
   assert.match(svar.beta, /server-side-fallback-2026-07-01/);
   assert.deepEqual([svar.kropp.model, svar.kropp.fallbacks, svar.kropp.stream], [MODELL, "default", true]);
-  for (const id of ["NJA 2025:67", "nja-2012s886", ...FASTA]) assert.ok(svar.kropp.system[0].text.includes(`[[${id}]]`), id);
+  for (const id of med) assert.ok(svar.kropp.system[0].text.includes(`[[${id}]]`), id);
   assert.doesNotMatch(svar.kropp.system[0].text, /\[\[NJA 2016 s\. 1143\]\]/);
 
   // Följdfrågan behåller urvalet och behöver inget nytt.
@@ -150,6 +152,27 @@ test("namndaDomar och tolkaUrval: olika skrivsätt", () => {
   assert.deepEqual(tolkaUrval("[[NJA 2012 s. 886]] [[nja-2012s886]] [[NJA 1900 s. 1]]", databas), ["nja-2012s886"]);
   for (const id of FASTA) assert.ok(databas.idn.has(id), id);
   assert.equal(databas.efterNorm.size, databas.poster.length); // inga id krockar
+});
+
+test("ofteTillsammans: domar som nämns ihop med de valda, viktigast först", () => {
+  const grupper = [["a", "x", "y"], ["a", "x"], ["b", "z"], ["q", "w"], ["a", FASTA[0]]];
+  assert.deepEqual(ofteTillsammans(["a", "b"], 10, grupper), ["x", "z", "y"]);
+  assert.deepEqual(ofteTillsammans(["a", "b"], 1, grupper), ["x"]);
+  assert.deepEqual(ofteTillsammans(["okänd"], 10, grupper), []);
+  // Den riktiga filen: bara domar som finns i databasen, annars ska den byggas om.
+  const { idn } = lasDatabas();
+  assert.equal(ofteTillsammans(["NJA 2016 s. 1143"]).length, 10);
+  assert.deepEqual(ofteTillsammans([...idn], 1000), []);
+});
+
+test("byggGrupper: parallella beteckningar, titlar och egna hänvisningar", () => {
+  const poster = [{ id: "NJA 2025:67", text: "x" }, { id: "nja-2014s559", text: "[[nja-2014s559]] Kullagren (NJA 2014 s. 559)\nx" }, { id: "RH 2012:9", text: "x" }];
+  const dom = (beteckning, ar, text) => ({ beteckningar: [beteckning], ar, text });
+  assert.deepEqual(byggGrupper([
+    { beteckningar: ["NJA 2025 s. 914", "NJA 2025:67"], ar: 2025, text: "Se NJA 2014 s 559 och NJA 2025 s. 914." },
+    dom("RH 2026:1", 2026, "NJA 2025 s. 914, RH 2012: 9, NJA 1900 s. 1"),
+    dom("RH 2026:2", 2026, "bara RH 2012:9"), dom("RH 1999:1", 1999, "RH 2012:9 och NJA 2014 s. 559"),
+  ], poster), [["NJA 2025:67", "nja-2014s559"], ["NJA 2025:67", "RH 2012:9"]]);
 });
 
 test("fel och avböjda frågor ger begripliga meddelanden", async () => {

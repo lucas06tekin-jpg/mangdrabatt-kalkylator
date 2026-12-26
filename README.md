@@ -599,8 +599,12 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
     Anonymiseringen är inte helt säker. Tystnadsplikten är användarens ansvar.
   - Två modeller delar på arbetet (`src/urval.js`). Haiku läser hela databasen och väljer ut
     ungefär 50 poster. Opus läser bara dem och skriver svaret. Domarna i `FASTA` följer alltid
-    med. Första frågan kostar ungefär 1,50 kr och följdfrågor inom fem minuter under 1 kr.
-    Byter en följdfråga ämne kan Opus be om en ny sökning, högst två per fråga.
+    med, och tio domar som domstolarna brukar nämna tillsammans med de valda. Första frågan
+    kostar ungefär 1,50 kr och följdfrågor inom fem minuter under 1 kr. Byter en följdfråga ämne kan Opus be om en ny sökning, högst två per fråga.
+  - Vilka domar som nämns ihop står i `src/hanvisningar.json`, som bara innehåller beteckningar.
+    Kör `node src/hanvisningar.js` i `backend` när domar har lagts till. Det kräver den lokala
+    domdatabasen. I ett prov med 25 riktiga mål (2026-12-26) fick chatten med 77 % av de domar i
+    appen som domstolen hänvisade till, mot 61 % utan.
   - Haiku kan missa en dom. Kryssa i **Sök i hela databasen** för viktiga fall. Då läser Opus
     allt, och första frågan kostar ungefär 5–6 kr.
   - Kostnaden uppskattas före sändning och visas efter varje svar. Priserna står i `PRIS` i

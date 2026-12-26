@@ -12,6 +12,7 @@
     "export-static": "node src/exportStatic.js",
     "build": "node build.js",
     "forlagor": "node src/forlagor.js",
+    "hanvisningar": "node src/hanvisningar.js",
     "test": "node --test"
   },
   "dependencies": {
