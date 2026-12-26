@@ -3,7 +3,7 @@ import {
   avrundaMangdrabatt, relevansPoang, analyseraTackning, harAldreUngdomsregler, undantagetFranAldreReduktion,
   escapaHtml as esc, sokBrottstyper, entydigBrottstyp,
 } from './calc.js';
-import { byggPm, uppraknat } from './pm.js';
+import { byggPm, kallregister, uppraknat } from './pm.js';
 import { startaDokument, uppdateraDokument } from './dokument.js';
 
 const STORAGE_KEY = 'mangdrabatt-kalkylator:v1';
@@ -597,6 +597,7 @@ function renderPm(domar) {
     golvProcent: state.golvProcent,
     egnaVikter: state.modell === 'halvering' && state.vikter.slice(0, state.brott.length).some((v) => v != null),
     domar,
+    kallor: kallregister(state.referensdomar || [], state.forklarandeKallor || []),
     datum: new Date().toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }),
   });
   document.getElementById('pm').innerHTML = html;
@@ -646,8 +647,8 @@ function renderResultat(res) {
         ? `en 14-åring kan inte dömas till påföljd för ${[...new Set(res.ejStraffbara.map((b) =>
             esc(skalaFor(state.straffskalor, b.typId).namn.toLowerCase()) + datumText(b)))].join(', ')}. 14 år räcker bara
           för brott med minst 4 års fängelse i straffskalan, begångna från den 10 september 2026
-          (1 kap. 6 § BrB).${res.ejStraffbara.length < res.sorterade.length ? ' Ta bort de brotten för att se rätt resultat.' : ''}`
-        : 'den som var under 14 år vid brottet kan inte dömas till påföljd (1 kap. 6 § BrB). Resultatet ovan gäller en vuxen.'}</p>`
+          (1 kap. 6 § BrB).${res.ejStraffbara.length < res.sorterade.length ? ' Beräkningen stämmer först när de brotten har tagits bort.' : ''}`
+        : 'den som var under 14 år vid brottet kan inte dömas till påföljd (1 kap. 6 § BrB). Beräkningen gäller en vuxen.'}</p>`
     : '';
   const botesNotis = res.golvManader === 0 && res.justeratResultat < state.allmantGolvManader
     ? `<p class="resultat-notis-golv"><strong>Bötesnivå:</strong> straffvärdet är under en månad. Fängelse kan inte
@@ -659,11 +660,11 @@ function renderResultat(res) {
   // Skrivs ut bara när schablonen sannolikt är för mild: prop. 2025/26:293 s. 268.
   const grovtBrottNotis = visaUngdomsRad && res.sorterade.some((b) => !harAldreUngdomsregler(b) && skalaForBrott(state.straffskalor, b).max_manader >= 144)
     ? `<p class="resultat-notis-golv"><strong>Observera:</strong> för brott med minst 12 års fängelse som maxstraff ska
-        ungdomsreduktionen ofta vara mindre än schablonen. Straffet kan därför bli längre än rad e visar.</p>`
+        ungdomsreduktionen ofta vara mindre än schablonen. Straffet kan därför bli längre än beräkningen visar.</p>`
     : '';
   const livstidNotis = res.livstidMojligt
     ? `<p class="resultat-notis-golv"><strong>Livstid kan dömas ut:</strong> mer än ett av brotten har 12 års fängelse som
-        maxstraff. Rätten får då döma till livstid (26 kap. 2 § fjärde stycket BrB). Taket i rad c gäller bara
+        maxstraff. Rätten får då döma till livstid (26 kap. 2 § fjärde stycket BrB). Taket i beräkningen gäller bara
         tidsbestämda straff. För livstid krävs att brotten tillsammans är lika allvarliga som ett enskilt brott
         som ger livstid.</p>`
     : '';
@@ -672,7 +673,7 @@ function renderResultat(res) {
   const ungdomsNotiser = [];
   if (visaUngdomsRad && arSpann && blandadeDatum) {
     ungdomsNotiser.push(`brotten har begåtts både före och efter den 10 september 2026, då ungdomsreduktionen blev
-      mindre. Det lägre värdet i rad e gäller om allt bedöms enligt de äldre reglerna, det högre om allt bedöms enligt de nya.
+      mindre. Det lägre värdet efter ungdomsreduktion gäller om allt bedöms enligt de äldre reglerna, det högre om allt bedöms enligt de nya.
       Det finns ingen fast formel för hur de vägs samman. Ju mer av straffvärdet som kommer från de nyare brotten,
       desto närmare det högre värdet.`);
   }
@@ -680,7 +681,7 @@ function renderResultat(res) {
     ungdomsNotiser.push(`18–20-åringar får ingen ungdomsreduktion för brott med minst 1 års fängelse i straffskalan
       eller ett straffvärde på minst 1 år. Det gäller här ${[...new Set(undantagna.map((b) =>
         esc(skalaFor(state.straffskalor, b.typId).namn.toLowerCase())))].join(', ')}.${visaUngdomsRad && arSpann && !blandadeDatum
-        ? ' Rad e visar därför ett spann. Ju mer av straffvärdet som kommer från de brotten, desto närmare det högre värdet.' : ''}`);
+        ? ' Resultatet visas därför som ett spann. Ju mer av straffvärdet som kommer från de brotten, desto närmare det högre värdet.' : ''}`);
   }
   const ungdomsNotis = ungdomsNotiser
     .map((text) => `<p class="resultat-notis-golv"><strong>Observera:</strong> ${text}</p>`).join('');
@@ -836,8 +837,9 @@ function renderReferensdomar() {
   }
 
   const valdaTyper = new Set(state.brott.map((b) => b.typId));
+  const svaraste = senasteResultat?.res.sorterade[0]?.typId;
   const rader = state.referensdomar
-    .map((r, ursprungsindex) => ({ r, ursprungsindex, poang: relevansPoang(r, valdaTyper) }))
+    .map((r, ursprungsindex) => ({ r, ursprungsindex, poang: relevansPoang(r, valdaTyper, svaraste) }))
     .sort((a, b) => b.poang - a.poang || a.ursprungsindex - b.ursprungsindex);
 
   // Bara de faktiskt relevanta domarna visas direkt - resten (eller allihop, om inget
@@ -891,6 +893,7 @@ async function laddaForklaringar() {
     const rader = data.forklarande_kallor || [];
     state.forklarandeKallor = rader;
     renderTackning();
+    renderReferensdomar(); // utskriften hänvisar till principdomarna
     container.innerHTML = '';
     if (rader.length === 0) {
       container.innerHTML = '<p class="tom-lista">Inga förklarande källor cachade ännu.</p>';

@@ -5,6 +5,7 @@ import { escapaHtml as esc, skalaFor } from './calc.js';
 import { lasFil, saknadTextNotis, skapaDocx } from './filer.js';
 import { analysera, forKlient } from './analys.js';
 import { GRUPPER } from './argument.js';
+import { kallregister } from './pm.js';
 import { byggKontext, foreslaArgument, hittaInvandningar, byggUtkast } from './utkast.js';
 
 const el = (id) => document.getElementById(id);
@@ -176,10 +177,7 @@ export function uppdateraDokument() {
 function skrivUtkast() {
   if (!fragaOmUtkast('Du har ändrat i utkastet. Vill du skriva om det? Dina ändringar försvinner.')) return;
   const { res, straffskalor, referensdomar, forklarandeKallor } = koppling.underlag();
-  const kallor = new Map([
-    ...referensdomar.map((r) => [r.id, { namn: r.id, url: r.kalla_url }]),
-    ...forklarandeKallor.map((k) => [k.id, { namn: /\((NJA [^)]+)\)$/.exec(k.titel)?.[1] ?? k.titel, url: k.kalla_url }]),
-  ]);
+  const kallor = kallregister(referensdomar, forklarandeKallor);
   lage.html = byggUtkast({
     val: lage.val, fakta, ctx: kontext(res), argument: argument.filter(arVald),
     invandningar: hittaInvandningar(lage.filer), res, straffskalor, referensdomar, kallor,

@@ -300,3 +300,9 @@ export const INVANDNINGAR = [
     svar: 'Bemöt vad som faktiskt är visat om vapnet eller våldet, vem som använde det och vilken skada det ledde till. Det får inte räknas dubbelt om det redan har gjort brottet grovt.',
   },
 ];
+
+// Domarna till ett argument som passar brottstyperna och åldern i ctx.
+export function domarFor(a, ctx) {
+  if (a.id === 'rubricering') return RUBRICERING.filter((r) => r.typer.some((t) => ctx.typer.has(t))).map((r) => [r.id, r.text]);
+  return a.domar.filter(([, , typer, villkor]) => (!typer || typer.some((t) => ctx.typer.has(t))) && (villkor?.(ctx) ?? true));
+}

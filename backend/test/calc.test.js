@@ -512,3 +512,11 @@ test("berakna: dubblering av nytt brott används när den ger längre straff än
   const r = berakning({ straffskalor: skalor, brott: [datum("a", 10, true), datum("b", 5, false)] });
   assert.deepEqual([r.takManader, r.takRegel], [120, "ny"]); // 2x60=120 > 72+24=96
 });
+
+test("relevansPoang: domar om det svåraste brottet går före lika bra träffar om andra brott", () => {
+  const valda = new Set(["grovt_bedrageri", "stold"]);
+  const omSvaraste = { brottstyper: ["grovt_bedrageri"], flerfaldighetsexempel: false };
+  const omStold = { brottstyper: ["stold"], flerfaldighetsexempel: true };
+  assert.ok(relevansPoang(omSvaraste, valda, "grovt_bedrageri") > relevansPoang(omStold, valda, "grovt_bedrageri"));
+  assert.ok(relevansPoang(omSvaraste, valda) < relevansPoang(omStold, valda));
+});

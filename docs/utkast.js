@@ -3,7 +3,7 @@
 
 import { escapaHtml as esc, skalaFor, relevansPoang } from './calc.js';
 import { manaderText, brottenText, uppraknat, domHtml, HARDA_MELLANSLAG } from './pm.js';
-import { ARGUMENT, RUBRICERING, INVANDNINGAR, GRUPPER } from './argument.js';
+import { ARGUMENT, RUBRICERING, INVANDNINGAR, GRUPPER, domarFor } from './argument.js';
 import { hittaSignal } from './analys.js';
 
 const fyll = (text) => `<mark>[${esc(text)}]</mark>`;
@@ -45,11 +45,6 @@ export function foreslaArgument(filer, ctx) {
 
 export function hittaInvandningar(filer) {
   return INVANDNINGAR.map((i) => ({ ...i, traffar: hittaSignal(filer, i, 1) })).filter((i) => i.traffar.length > 0);
-}
-
-function domarFor(a, ctx) {
-  if (a.id === 'rubricering') return RUBRICERING.filter((r) => r.typer.some((t) => ctx.typer.has(t))).map((r) => [r.id, r.text]);
-  return a.domar.filter(([, , typer, villkor]) => (!typer || typer.some((t) => ctx.typer.has(t))) && (villkor?.(ctx) ?? true));
 }
 
 function raknaText(a, res, straffskalor) {
@@ -120,7 +115,7 @@ export function byggUtkast({ val, fakta, ctx, argument, invandningar, res, straf
   }).join('');
 
   const jamforbara = referensdomar
-    .map((r) => ({ r, poang: relevansPoang(r, ctx.typer) }))
+    .map((r) => ({ r, poang: relevansPoang(r, ctx.typer, res.sorterade[0]?.typId) }))
     .filter(({ r, poang }) => poang > 0 && !citerade.has(r.id))
     .sort((a, b) => b.poang - a.poang).slice(0, 5).map(({ r }) => r);
 

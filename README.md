@@ -563,10 +563,13 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   skriver ut ett PM i stället för själva hemsidan. PM:et byggs av `byggPm()` i
   `docs/pm.js` till det dolda elementet `#pm` varje gång beräkningen ändras, och
   `@media print` i `style.css` döljer allt annat. Upplägget följer svenska
-  processinlagor: uppgifter att fylla i, sammanfattning först, sedan brotten, beräkningen,
-  jämförbara avgöranden med källans adress i klartext, en reservation och plats för
-  underskrift. Styckena är numrerade så att det går att hänvisa till dem. Bara de domar som
-  visas direkt i panel 3 kommer med. Sidnumren kräver Chrome eller Edge 131 eller senare.
+  processinlagor (2026-12-26): löpande text i numrerade stycken och inga tabeller. Först
+  sammanfattning, brotten och beräkningen, sedan argument för ett lägre straff, invändningar
+  att räkna med, jämförbara avgöranden och plats för underskrift. Källorna står som noter sist.
+  Argumenten hämtas ur `docs/argument.js` och bygger bara på brottstyperna, siffrorna och
+  åldern. Det som beror på målet skrivs som något att utreda, aldrig som ett faktum. Bara de
+  domar som visas direkt i panel 3 kommer med bland de jämförbara, och domar om det svåraste
+  brottet får företräde. Sidnumren kräver Chrome eller Edge 131 eller senare.
 - **Utkast ur egna filer** (2026-12-23, panel 4): användaren lägger in PDF, Word eller text,
   och appen föreslår argument och skriver ett utkast till yttrande eller plädering.
   - `docs/filer.js` läser filerna och skapar Word-filen. PDF läses med Mozillas pdf.js 6.5.438
@@ -600,7 +603,8 @@ tvingade fram en doktrinkälla för grovt rån innan den kunde committas.
   - Två modeller delar på arbetet (`src/urval.js`). Haiku läser hela databasen och väljer ut
     ungefär 50 poster. Opus läser bara dem och skriver svaret. Domarna i `FASTA` följer alltid
     med, och tio domar som domstolarna brukar nämna tillsammans med de valda. Första frågan
-    kostar ungefär 1,50 kr och följdfrågor inom fem minuter under 1 kr. Byter en följdfråga ämne kan Opus be om en ny sökning, högst två per fråga.
+    kostar ungefär 1,50 kr, eller drygt 2 kr om Opus ber om fler domar. Det kan den göra högst två
+    gånger per fråga. Följdfrågor inom fem minuter kostar oftast under 1 kr.
   - Vilka domar som nämns ihop står i `src/hanvisningar.json`, som bara innehåller beteckningar.
     Kör `node src/hanvisningar.js` i `backend` när domar har lagts till. Det kräver den lokala
     domdatabasen. I ett prov med 25 riktiga mål (2026-12-26) fick chatten med 77 % av de domar i

@@ -333,7 +333,9 @@ export function analyseraTackning(referensdomar, straffskalor, forklarandeKallor
   return [...perTyp.values()];
 }
 
-export function relevansPoang(ref, valdaTyper) {
+// svarasteTypId (valfri): domar om det svåraste brottet får ett extra poäng, eftersom det brottet
+// räknas fullt ut och därför betyder mest för resultatet.
+export function relevansPoang(ref, valdaTyper, svarasteTypId) {
   const brottstyper = ref.brottstyper || [];
   if (brottstyper.length === 0 || valdaTyper.size === 0) return 0;
   const matchade = brottstyper.filter((t) => valdaTyper.has(t));
@@ -343,5 +345,6 @@ export function relevansPoang(ref, valdaTyper) {
   // en dom som bara delvis matchar. Ett litet tillägg ser till att faktiska
   // flerfaldighetsexempel (verkliga avgöranden om flera brott) rankas före
   // gränsdragningsmål/enstaka brott med samma brottstypsträff.
-  return matchade.length + matchade.length / brottstyper.length + (ref.flerfaldighetsexempel ? 0.4 : 0);
+  return matchade.length + matchade.length / brottstyper.length + (ref.flerfaldighetsexempel ? 0.4 : 0)
+    + (matchade.includes(svarasteTypId) ? 1 : 0);
 }

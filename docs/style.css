@@ -533,17 +533,6 @@ body {
   .pm .resultat-notis-golv { padding: 0; border: 0; background: none; color: #000; font-size: inherit; break-inside: avoid; }
   .pm .resultat-notis-golv strong { color: #000; }
 
-  .pm-tabell { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font-size: 10pt; line-height: 1.35; }
-  .pm-tabell th { font: 700 8.5pt Arial, sans-serif; text-align: left; border-bottom: 0.75pt solid #000; }
-  .pm-tabell th, .pm-tabell td { padding: 1.2mm 3mm 1.2mm 0; vertical-align: top; }
-  .pm-tabell td { border-bottom: 0.5pt solid #bbb; }
-  .pm-tabell tr { break-inside: avoid; }
-  .pm-tabell .pm-tal { text-align: right; padding-right: 0; padding-left: 3mm; white-space: nowrap; }
-  .pm-tabell small { font-size: 8.5pt; color: #444; }
-  .pm-tabell td:first-child { width: 7mm; }
-  .pm-resultat { margin-top: 4mm; border-top: 0.75pt solid #000; break-inside: avoid; }
-  .pm-viktig { font-weight: 700; }
-
   .pm-dom { break-inside: avoid; margin-bottom: 4.5mm; }
   .pm-dom p { margin: 0 0 1.2mm; }
   .pm-kalla { font-size: 8.5pt; color: #444; }
@@ -555,6 +544,12 @@ body {
   .pm small { font-size: 8.5pt; color: #444; }
   .pm mark { background: none; color: #000; font-style: italic; }
   .pm h1.pm-nysida { break-before: page; }
+
+  .pm sup { font-size: 7.5pt; line-height: 0; margin-left: 0.3mm; }
+  /* Källorna står som noter sist. */
+  .pm-noter { margin-top: 10mm; font-size: 8.5pt; line-height: 1.4; }
+  .pm-noter ol { margin: 0; padding-left: 6mm; }
+  .pm-noter li { margin-bottom: 1mm; overflow-wrap: anywhere; break-inside: avoid; }
 
   .pm-slut, .pm-underskrift { break-inside: avoid; }
   .pm-underskrift { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 20mm; font-size: 9pt; }
