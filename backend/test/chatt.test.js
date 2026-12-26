@@ -264,9 +264,10 @@ test("uppskattningen före sändning: urval, hela databasen, följdfråga och ef
   const ny = await lyssna(http.createServer(skapaApp({ skapaKlient: () => new Anthropic({ apiKey: "test", baseURL: ai, maxRetries: 0 }) })));
   const skicka = (vag, data) => fetch(ny + vag, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
   const pris = async (id) => (await skicka("/api/anonymisera", { text: "Två stölder", id })).json();
-  // Uppmätt med de riktiga modellerna i december 2026: 1,25-1,60 kr och 5,30 kr.
+  // Uppmätt med de riktiga modellerna i december 2026: 1,25-1,60 kr utan extra
+  // sökningar, 2,00 och 2,23 kr med två sökningar, och 5,30 kr för hela databasen.
   const forsta = await pris();
-  assert.ok(forsta.kronor > 1.2 && forsta.kronor < 2, String(forsta.kronor));
+  assert.ok(forsta.kronor > 2 && forsta.kronor < 2.4, String(forsta.kronor));
   assert.ok(forsta.kronorHela > 4.8 && forsta.kronorHela < 6.5, String(forsta.kronorHela));
   const { id } = (await (await skicka("/api/chatt", { text: "Två stölder", hela: true })).text()).trim().split("\n").map((r) => JSON.parse(r)).at(-1);
   assert.ok((await pris(id)).kronor < 1);

@@ -22,6 +22,9 @@ const KRONOR_PER_DOLLAR = 10;
 // Till uppskattningen före sändning. Uppmätt på databasen med båda modellerna: 2,05.
 const TECKEN_PER_TOKEN = 2;
 const URVAL_TECKEN = 30_000; // ett vanligt urval, cirka 60 poster
+// En extra sökning: Haiku läser databasen ur cachen, och Opus läser upp till 15 nya poster.
+// Två riktiga frågor med två sökningar var kostade 2,00 och 2,23 kr (2026-12-26).
+const SOKNING_KRONOR = 0.25;
 const CACHETID_MS = 5 * 60 * 1000;
 
 const INSTRUKTION = `Du hjälper en svensk brottmålsadvokat att hitta relevanta avgöranden. Du får en anonymiserad beskrivning av ett fall och svarar utifrån posterna nedan, som innehåller sammanfattningar av domar och förklarande källor.
@@ -244,7 +247,9 @@ export function skapaChatt({ skapaKlient = () => new Anthropic() } = {}) {
     const svara = (underlag) => uppskattaKronor({ underlag: underlag.system.length, historik, fraga: text.length, varm: varm(underlag) });
     if (pagaende) return { kronor: svara(pagaende.underlag), kronorHela: svara(pagaende.underlag) };
     const valja = uppskattaKronor({ underlag: urvalsval.system.length, fraga: text.length, varm: varm(urvalsval), modell: URVALSMODELL });
-    return { kronor: valja + uppskattaKronor({ underlag: URVAL_TECKEN, fraga: text.length, varm: false }), kronorHela: svara(allt) };
+    // Räknar med alla sökningar som Opus får göra, så att priset hellre blir för högt än för lågt.
+    const svaret = uppskattaKronor({ underlag: URVAL_TECKEN, fraga: text.length, varm: false }) + MAX_SOKNINGAR * SOKNING_KRONOR;
+    return { kronor: valja + svaret, kronorHela: svara(allt) };
   }
 
   return { fraga, uppskatta, glom: (id) => samtal.delete(id) };

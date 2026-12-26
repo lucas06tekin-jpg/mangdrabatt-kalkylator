@@ -264,9 +264,9 @@ export const REFERENSDOMAR = [
     kalla_url: "https://lagen.nu/dom/rh/2021:25",
     domstol: "Göta hovrätt (mål B 864-21, 2021-04-29)",
     brott_sammanfattning:
-      "Stöldgods från K.K. anträffades av polis vid fyra separata tillfällen/platser " +
+      "Stöldgods anträffades av polis vid fyra separata tillfällen/platser " +
       "(lägenheter) under oktober-november 2020, en del av godset spårat till samma " +
-      "förbrott. Tingsrätten (Kalmar) dömde för tre fall av grovt häleri, ett fall av " +
+      "förbrott. Tingsrätten dömde för tre fall av grovt häleri, ett fall av " +
       "häleri och en stöld. Hovrätten prövade brottsenhetsfrågan - hur många separata " +
       "häleribrott det blir när gods dyker upp vid flera tillfällen/platser - och fann " +
       "att varje nytt mottagande normalt utgör ett eget häleribrott (med hänvisning till " +
@@ -4285,6 +4285,25 @@ export const REFERENSDOMAR = [
       "Samlat: fängelse 2 år 3 månader. Leverantören, som bara dömdes för partiet, " +
       "fick 2 år.",
     brottstyper: ["grovt_narkotikabrott", "narkotikabrott", "narkotikabrott_forsaljning"],
+    flerfaldighetsexempel: true,
+    verifieringsstatus: "manuell_fulltext",
+  },
+  {
+    id: "RH 2023:53",
+    kalla: "lagen.nu",
+    kalla_url: "https://lagen.nu/dom/rh/2023:53",
+    domstol: "Hovrätten över Skåne och Blekinge (mål B 2577-23, 2023-12-12)",
+    brott_sammanfattning:
+      "OMOGEN 18-ÅRING - en berusad 18-åring högg en närstående i överkroppen med en stor " +
+      "kniv. Uppsåt att döda var inte bevisat. Han fick ingen ungdomsreduktion för grov " +
+      "misshandel, eftersom minimistraffet är minst 1 år. Hovrätten: då finns något större " +
+      "utrymme att räkna omognad som förmildrande (29 kap. 3 § BrB), om den bidrog till " +
+      "brottet och avviker från jämnåriga.",
+    straffvarde_text:
+      "Grov misshandel: 3 år, sänkt till 2 år för omognaden och att offret konfronterade " +
+      "honom. Grovt knivbrott: 6 månader. Samlat drygt 2 år. Fängelse 1 år 10 månader " +
+      "efter avdrag för påbörjad skyddstillsyn och åldern vid knivbrottet.",
+    brottstyper: ["grov_misshandel"],
     flerfaldighetsexempel: true,
     verifieringsstatus: "manuell_fulltext",
   },
